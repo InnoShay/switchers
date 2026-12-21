@@ -8,6 +8,8 @@ lists only. git is never forced.
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import re
 import time
 from collections.abc import Awaitable, Callable
@@ -40,6 +42,7 @@ from roomservice.log import get_logger
 log = get_logger("desk.actions")
 
 SAY_MAX = 200
+SCRIPT_SHOWN_MAX = 200  # of a folder's dev script, in the approval request
 IGNITE_WINDOW_S = 60.0
 WAIT_FOR_TIMEOUT_S = 45
 GIT_TIMEOUT_S = 120
@@ -48,6 +51,7 @@ HELP_TEXT = "\n".join(
     [
         "@computer <verb> ... — one command per line, max 5",
         "boot <project> · resume <project> · task <name> <project|none> · wrap",
+        "a folder not in desk.yaml asks for approval before its scripts run",
         "open <app> · close <app|all> · url <alias|https-url> · focus on|off",
         'shot [screen|page] · say "<text>" · lights on|off',
         'run <script> · commit "<msg>" · push   (asks for approval)',
@@ -78,6 +82,7 @@ class ActionContext:
     sender_name: str
     upload: Callable[[bytes, str, str], Awaitable[None]]
     approved: bool = False
+    pin: str | None = None  # what the owner approved to run from a discovered folder
 
 
 @dataclass
@@ -133,6 +138,41 @@ def _plural(n: int, word: str) -> str:
 
 def _slug(label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") or "screen"
+
+
+def _short(path: object) -> str:
+    """Show the home directory as `~`."""
+    text, home = str(path), str(Path.home())
+    return "~" + text[len(home) :] if text.startswith(home) else text
+
+
+def _package_json(path: Path) -> bytes:
+    try:
+        return (path / "package.json").read_bytes()
+    except OSError:
+        return b""
+
+
+def _run_pin(det: discover.Detected) -> str:
+    """Ties an approval to the folder, the command and the package.json the owner was shown."""
+    head = f"{det.path}\0{det.dev_argv}\0".encode()
+    return hashlib.sha256(head + _package_json(det.path)).hexdigest()
+
+
+def _run_plan(det: discover.Detected) -> str:
+    """What booting `det` would execute, for the approval request."""
+    assert det.dev_argv
+    dev = " ".join(det.dev_argv)
+    try:
+        script = json.loads(_package_json(det.path))["scripts"][det.dev_argv[-1]]
+        body = " ".join(str(script).split())
+        if len(body) > SCRIPT_SHOWN_MAX:
+            body = body[:SCRIPT_SHOWN_MAX] + "…"
+        dev += f" ({body})"
+    except (ValueError, KeyError, TypeError):
+        pass
+    steps = [" ".join(det.install_argv)] if det.install_argv else []
+    return f"runs {', then '.join([*steps, dev])} from {_short(det.path)}"
 
 
 def _last_line(res: RunResult) -> str:
@@ -270,6 +310,8 @@ class DeskActions:
         v, a = cmd.verb, cmd.args
         proj = self.current_project()
         pname = proj[0] if proj else None
+        if det := self._untrusted_run(cmd):
+            return f"{receipts.fmt_cmd(v, a)}: {_run_plan(det)}", None
         if v == "commit":
             if not " ".join(a).strip():
                 raise Refuse('usage: commit "<message>"')
@@ -297,6 +339,30 @@ class DeskActions:
             if script.confirm:
                 return receipts.fmt_cmd("run", [a[0]]), pname
         return None, pname
+
+    def _untrusted_run(self, cmd: Command) -> discover.Detected | None:
+        """The discovered folder whose scripts `cmd` would execute, or None. Those files can be
+        written by agents, so running them needs the owner's code. desk.yaml entries are the
+        owner's own allowlist and do not."""
+        v, a = cmd.verb, cmd.args
+        if v in ("boot", "resume") and len(a) == 1:
+            name = a[0]
+        elif v == "mission" and len(a) == 2 and SLUG_RE.match(a[0]) and a[1].lower() != "none":
+            name = a[1]
+        else:
+            return None
+        if v == "boot" and (name in self.cfg.projects or name in self.cfg.profiles):
+            return None
+        found, _, det = self._find(name)
+        if det is None or not det.dev_argv:
+            return None
+        if v != "boot" and (found in self.cfg.profiles or self.state.is_booted(found)):
+            return None  # no folder scripts will be started
+        return det
+
+    def run_pin(self, cmd: Command) -> str | None:
+        det = self._untrusted_run(cmd)
+        return _run_pin(det) if det else None
 
     def _need_project(self) -> tuple[str, Project]:
         proj = self.current_project()
@@ -346,13 +412,23 @@ class DeskActions:
     def ignited_recently(self) -> bool:
         return self.last_ignite is not None and self.clock() - self.last_ignite < IGNITE_WINDOW_S
 
-    async def boot(self, name: str) -> BootResult:
+    async def boot(self, name: str, pin: str | None = None) -> BootResult:
         if name in self.cfg.projects:
             return await self._boot_project(name, self.cfg.projects[name])
         if name in self.cfg.profiles:
             return await self._boot_profile(name)
         found, p, det = self._find(name)  # RS-07: any folder under the projects root
+        self._check_pin(found, det, pin)
         return await self._boot_project(found, p, det)
+
+    @staticmethod
+    def _check_pin(name: str, det: discover.Detected | None, pin: str | None) -> None:
+        """Refuse to run a discovered folder's scripts unless exactly this was approved."""
+        if det is None or not det.dev_argv or pin == _run_pin(det):
+            return
+        if pin is None:
+            raise Refuse(f"running {name}'s scripts needs approval")
+        raise Refuse(f"{name} changed since you approved it, send the command again")
 
     async def _open_editor(self, path: Path, res: BootResult, project: str) -> None:
         try:
@@ -543,7 +619,7 @@ class DeskActions:
     async def _v_boot(self, a: list[str], ctx: ActionContext) -> ActionResult:
         if len(a) != 1:
             raise Refuse("usage: boot <project>")
-        res = await self.boot(a[0])
+        res = await self.boot(a[0], ctx.pin)
         return ActionResult(True, res.summary or "nothing to open")
 
     async def _v_resume(self, a: list[str], ctx: ActionContext) -> ActionResult:
@@ -555,7 +631,7 @@ class DeskActions:
             res = BootResult(parts=["already booted"], urls=list(
                 self.booted_opened.get(name, {}).get("urls", [])))  # fmt: skip
         else:
-            res = await self.boot(name)
+            res = await self.boot(name, ctx.pin)
         if saved:
             extra = [
                 u for u in self.state.resume_extra_urls(saved, res.urls) if allowlist.url_allowed(u)
@@ -585,7 +661,9 @@ class DeskActions:
         if project.lower() == "none":
             project = ""
         else:
-            project = self._find(project)[0]
+            project, _, det = self._find(project)
+            if not self.state.is_booted(project) and project not in self.cfg.profiles:
+                self._check_pin(project, det, ctx.pin)  # before the task or role changes
         ok, holder = await self.roles.assume_hands(ctx.room)
         if not ok:
             who = holder or "someone else"
@@ -603,7 +681,7 @@ class DeskActions:
                     self.state.record_opened(kind, v)
             parts = None
         elif project:
-            parts = (await self.boot(project)).summary
+            parts = (await self.boot(project, ctx.pin)).summary
         else:
             parts = ""
         self.speak(f"Task {slug.replace('-', ' ')}. On it.")
@@ -619,7 +697,8 @@ class DeskActions:
             state = self.state.wrap()
         except NoActiveMission:
             raise Refuse("no active task") from None
-        self._forget_opened()
+        # Apps stay open after a wrap, so keep `opened` for a later `close all`.
+        self.booted_opened.clear()
         text = receipts.wrap(state["slug"], state["mission_minutes"], state)
         return ActionResult(True, text=text)
 
@@ -782,12 +861,6 @@ class DeskActions:
         m = self.state.active
         proj = self.current_project()
         up_min = int((self.clock() - self.started) / 60)
-        home = str(Path.home())
-
-        def short(path: object) -> str:
-            text = str(path)
-            return "~" + text[len(home) :] if text.startswith(home) else text
-
         on_job = self.runtime.role_held()
         apps = ", ".join(self.opened["apps"]) or "none"
         lines = [
@@ -797,7 +870,7 @@ class DeskActions:
             f"📁 Project: {proj[0]}" if proj else "📁 Project: none",
         ]
         if proj:
-            lines.append(f"    {short(proj[1].path)}")
+            lines.append(f"    {_short(proj[1].path)}")
             if proj[1].screenshot_url:
                 lines.append(f"🌐 Site: {proj[1].screenshot_url}")
         lines += [

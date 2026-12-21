@@ -15,6 +15,9 @@ an HQ room; the desk finds it, or asks you first.
 - `@hands exec "npm test -- --watch=false"` runs any shell command, after you approve it.
 
 ## How it opens a project
+If starting the folder would run anything, the desk first posts the exact commands and waits for
+`ok CODE`; if `package.json` changes in between, it refuses. Projects in `desk.yaml` start at once.
+
 `package.json` with `dev` (else `start`): installs first only if `node_modules` is missing, runs
 the dev command in the background, reads the first `http://localhost:<port>` line, opens that
 tab, and `shot page` uses it. Xcode projects open in Xcode. Python (Django, FastAPI, Flask,

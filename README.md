@@ -82,7 +82,7 @@ Switch is not decoration: rooms, the agent protocol, agent-run templates, roles 
 ## Safety
 
 - The Computer obeys only the paired owner and the owner's own agents. Anyone else is refused.
-- Anything outside the allowlist is refused: only the apps, pages and scripts you list in `config/desk.yaml`, plus projects you open by name. Anything else needs `exec` and your approval code.
+- Anything outside the allowlist is refused: only the apps, pages and scripts you list in `config/desk.yaml`, plus projects you open by name. Anything else needs `exec` and your approval code. Opening a folder that is not in `desk.yaml` waits for your code before it installs or runs anything from it.
 - Risky steps (`commit`, `push`, `close all`, scripts marked `confirm`, every `exec`) wait for a code valid for five minutes, answerable only by the owner, never by voice or by an agent.
 - Limits: 20 actions a minute, 5 commands per message, a loop guard on the relay, and a pause key (`S` in the Control Room) that stops everything.
 - Secrets live in `.env` and `~/.roomservice` (mode 600) and are redacted from logs. The repository contains none.

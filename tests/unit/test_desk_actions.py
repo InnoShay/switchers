@@ -14,6 +14,31 @@ async def test_pairing_flow_stores_owner_and_replies(desk):  # noqa: F811
     )
 
 
+async def test_pairing_code_works_only_once(desk):  # noqa: F811
+    code = new_pairing_code()
+    await say(desk, f"@hands pair {code}", sender="@new:srv", name="Lakshay")
+    await say(desk, f"@hands pair {code}", sender="@other:srv", name="other")
+    assert posts(desk)[-1].startswith("⛔ refused · pair — bad or expired")
+    assert all(o["sender"] != "@other:srv" for o in load_owners())
+
+
+async def test_close_all_after_wrap_still_quits_opened_apps(desk):  # noqa: F811
+    await say(desk, "@hands task fix volt")
+    await say(desk, "@hands open notes")
+    await say(desk, "@hands wrap")
+    await desk.drain()
+    opened = list(desk.actions.opened["apps"])
+    assert "notes" in opened
+    assert not desk.state.is_booted("volt")
+    await say(desk, "@hands close all")
+    await desk.drain()
+    code = next(p for p in posts(desk) if "approval needed" in p).split("ok ")[1].split()[0]
+    await say(desk, f"ok {code}")
+    await desk.drain()
+    assert len([c for c in desk.adapter.calls if c[0] == "quit_app"]) == len(opened)
+    assert desk.actions.opened["apps"] == []
+
+
 async def test_pairing_rejects_bad_code_agents_and_non_hq(desk):  # noqa: F811
     new_pairing_code()
     await say(desk, "@hands pair 000000", sender="@x:srv", name="x")

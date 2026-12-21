@@ -11,11 +11,13 @@ from roomservice.hud import server
 
 VALID = "shot-volt-143201.png"
 EVIL = {"Origin": "http://evil.example"}
+HUD = "http://127.0.0.1:8765"
+OWN = {"Origin": HUD}
 
 
 @pytest.fixture
 def client():
-    with TestClient(server.app) as c:
+    with TestClient(server.app, base_url=HUD) as c:
         yield c
 
 
@@ -69,7 +71,7 @@ def test_shot_invalid_or_missing_is_404(client, name):
 
 
 def test_freeze_ok(client, local, freeze_rec):
-    r = client.post("/api/freeze", json={"on": True})
+    r = client.post("/api/freeze", json={"on": True}, headers=OWN)
     assert r.status_code == 200
     assert r.json() == {"ok": True, "on": True}
     assert freeze_rec == [True]
@@ -77,12 +79,13 @@ def test_freeze_ok(client, local, freeze_rec):
 
 @pytest.mark.parametrize("payload", [{"on": "yes"}, {"on": 1}, [True], {}])
 def test_freeze_non_bool_400(client, local, freeze_rec, payload):
-    assert client.post("/api/freeze", json=payload).status_code == 400
+    assert client.post("/api/freeze", json=payload, headers=OWN).status_code == 400
     assert freeze_rec == []
 
 
 def test_freeze_non_json_400(client, local, freeze_rec):
-    r = client.post("/api/freeze", content=b"not json", headers={"content-type": "text/plain"})
+    headers = {**OWN, "content-type": "text/plain"}
+    r = client.post("/api/freeze", content=b"not json", headers=headers)
     assert r.status_code == 400
 
 
@@ -90,7 +93,7 @@ def test_freeze_no_desk_503(client, local):
     saved = bus.on_freeze
     bus.on_freeze = None
     try:
-        assert client.post("/api/freeze", json={"on": True}).status_code == 503
+        assert client.post("/api/freeze", json={"on": True}, headers=OWN).status_code == 503
     finally:
         bus.on_freeze = saved
 
@@ -101,9 +104,16 @@ def test_freeze_evil_origin_403(client, local, freeze_rec):
     assert freeze_rec == []
 
 
+@pytest.mark.parametrize("origin", [None, "", "null", "http://localhost:5173"])
+def test_freeze_missing_or_other_origin_403(client, local, freeze_rec, origin):
+    headers = {} if origin is None else {"Origin": origin}
+    assert client.post("/api/freeze", json={"on": True}, headers=headers).status_code == 403
+    assert freeze_rec == []
+
+
 def test_freeze_non_loopback_client_403(client, freeze_rec):
     # no LOOPBACK patch: TestClient's peer is "testclient"
-    assert client.post("/api/freeze", json={"on": True}).status_code == 403
+    assert client.post("/api/freeze", json={"on": True}, headers=OWN).status_code == 403
     assert freeze_rec == []
 
 

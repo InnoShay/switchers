@@ -90,10 +90,10 @@ Press Esc to close Mattermost's autocomplete before sending so it does not rewri
 ## 11. Pair yourself as the owner
 
 ```bash
-uv run roomservice pair      # prints a 6-digit code, valid 10 minutes
+uv run roomservice pair      # prints a single-use 6-digit code, valid 10 minutes
 ```
 
-From each surface (Mattermost and Telegram) post in the main chat: `@computer pair 123456`. The Computer answers `paired`. Only paired accounts can wake the desk, approve with `ok CODE` and pause it.
+Post in the main chat: `@computer pair 123456`. The Computer answers `paired`. A code works once, so run `pair` again for each surface (Mattermost, then Telegram). Only paired accounts can wake the desk, approve with `ok CODE` and pause it.
 
 ## 12. Run it
 
