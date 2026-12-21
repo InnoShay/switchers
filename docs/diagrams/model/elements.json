@@ -1,0 +1,1263 @@
+{
+"you": {
+"kind": "person",
+"name": "You, the owner",
+"plain_name": "You",
+"plain": "The one paired person who asks and approves",
+"sub": "Telegram · Mattermost",
+"does": "Speaks a task, reads receipts and answers approval codes. Paired by participant id.",
+"status": "built",
+"trust": "you",
+"data": "personal",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"add_owner"
+]
+]
+},
+"stranger": {
+"kind": "person",
+"name": "Anyone else",
+"plain": "Someone in the chat who is not paired",
+"does": "Should be refused by Switch addressing; our code refuses only the owner-only verbs.",
+"status": "built",
+"trust": "outside service",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"OWNER_ONLY"
+]
+]
+},
+"teammate": {
+"kind": "person",
+"name": "Builder of RoomService",
+"plain": "The two people who wrote it",
+"does": "Lakshay Sharma and Yash Goel, split by file ownership.",
+"status": "built",
+"evidence": [
+[
+".github/CODEOWNERS"
+]
+]
+},
+"phone": {
+"kind": "device",
+"name": "Your phone",
+"sub": "Telegram, dictation",
+"plain": "Where you speak and approve",
+"status": "built",
+"trust": "you",
+"owner": "Third",
+"evidence": [
+[
+"README.md"
+]
+]
+},
+"telegram": {
+"kind": "external",
+"name": "Telegram",
+"plain": "The chat app on your phone",
+"sub": "bridged chat",
+"does": "Bridged to the main chat by Switch. Token lives in Switch Console only.",
+"status": "built",
+"trust": "outside service",
+"data": "personal",
+"owner": "Third",
+"evidence": [
+[
+"DECISIONS.md"
+]
+],
+"fails": "degrades",
+"onFailure": "The phone cannot speak or approve. Mattermost still works."
+},
+"mattermost": {
+"kind": "external",
+"name": "Mattermost",
+"plain": "The team chat on the desk",
+"sub": "ships with Switch",
+"status": "built",
+"trust": "Switch server",
+"data": "personal",
+"owner": "Third",
+"evidence": [
+[
+"scripts/setup_switch_server.sh",
+"collab"
+]
+],
+"onFailure": "The desk chat is unavailable."
+},
+"switch": {
+"kind": "service",
+"name": "Switch server",
+"plain_name": "The Switch rooms",
+"sub": "0.31, Docker",
+"plain": "Carries every message, room, role and lease",
+"does": "Third-party server. Rooms, agent protocol, roles and leases, templates, media. We only call it.",
+"status": "built",
+"trust": "Switch server",
+"data": "personal",
+"owner": "Third",
+"fails": "stops everything",
+"cost": "free, self-hosted",
+"evidence": [
+[
+"scripts/setup_switch_server.sh",
+"VERSION"
+],
+[
+"roomservice/switch/http.py",
+"SwitchHTTPClient"
+]
+],
+"onFailure": "Sockets retry with backoff up to 10 s; nothing can be asked or reported until it returns."
+},
+"console": {
+"kind": "program",
+"name": "Switch Console",
+"plain": "The app that runs the three AI agents",
+"sub": "desktop app",
+"does": "Runs Planner, Builder and Researcher as coding-agent sessions. Settings are set by hand.",
+"status": "built",
+"trust": "your machine",
+"owner": "Third",
+"fails": "degrades",
+"evidence": [
+[
+"docs/SETUP.md"
+]
+],
+"onFailure": "Quitting Console stops the three agents (from spec). Commands to the Computer still work.",
+"needs": [
+"switch"
+]
+},
+"concierge": {
+"kind": "agent",
+"name": "Planner",
+"plain": "Turns a sentence into a task and a plan",
+"sub": "agent: concierge",
+"code": true,
+"does": "Creates the task room from a template, posts the plan and the task card, handles wrap and resume.",
+"status": "built",
+"trust": "your machine",
+"owner": "Yash",
+"cost": "model tokens",
+"evidence": [
+[
+"switch/instructions/concierge.md"
+]
+],
+"needs": [
+"switch",
+"console",
+"ai"
+],
+"onFailure": "No new task rooms or plans. You can still command the Computer directly.",
+"dive": "ai"
+},
+"builder": {
+"kind": "agent",
+"name": "Builder",
+"plain": "Writes the code",
+"sub": "agent: builder",
+"code": true,
+"does": "Edits the project, asks the Computer for a screenshot. Told never to commit or push. Runs with permissions bypassed in the recorded demo setup.",
+"status": "built",
+"trust": "your machine",
+"owner": "Yash",
+"cost": "model tokens",
+"evidence": [
+[
+"switch/instructions/builder.md"
+],
+[
+"DECISIONS.md"
+]
+],
+"needs": [
+"switch",
+"console",
+"ai"
+],
+"onFailure": "The code is not changed.",
+"risks": [
+"F1"
+]
+},
+"scout": {
+"kind": "agent",
+"name": "Researcher",
+"plain": "Finds references",
+"sub": "agent: scout",
+"code": true,
+"status": "built",
+"trust": "your machine",
+"owner": "Yash",
+"cost": "model tokens",
+"evidence": [
+[
+"switch/instructions/scout.md"
+]
+],
+"needs": [
+"switch",
+"console",
+"ai"
+],
+"onFailure": "No references; the task continues."
+},
+"ai": {
+"kind": "external",
+"name": "Language models",
+"plain": "The AI behind the agents",
+"sub": "agents, n8n",
+"does": "Chosen in Switch Console and in the n8n workflow. Our Python code never calls a model.",
+"status": "built",
+"trust": "outside service",
+"data": "personal",
+"owner": "Third",
+"cost": "model tokens",
+"evidence": [
+[
+"n8n/life.workflow.json"
+],
+[
+"switch/templates/roomservice-crew.template.yaml",
+"provider"
+]
+],
+"onFailure": "Agents and the Assistant stop answering. The Computer is unaffected."
+},
+"computer": {
+"kind": "program",
+"name": "The Computer",
+"plain": "A program that acts on your Mac",
+"sub": "desk-laptop · hands",
+"code": true,
+"does": "The product. Parses a command, checks it, runs it, posts a receipt. Holds the exclusive hands role in a task room.",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"owner": "Lakshay",
+"fails": "stops everything",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"DeskAgent"
+],
+[
+"roomservice/cli.py",
+"def up"
+]
+],
+"needs": [
+"switch"
+],
+"onFailure": "The Computer does nothing on the Mac; the Console agents keep working. A running backup can take the hands role.",
+"dive": "desk",
+"risks": [
+"F1",
+"F3"
+]
+},
+"backup": {
+"kind": "program",
+"name": "Backup computer",
+"plain": "A second machine that takes over",
+"sub": "desk-backup",
+"code": true,
+"does": "The same desk, without Assistant, scheduler or wake-up. Polls every 5 s for the hands role.",
+"status": "partial",
+"trust": "your machine",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/agents/backup.py",
+"BackupAgent"
+],
+[
+"DECISIONS.md"
+]
+],
+"needs": [
+"switch"
+],
+"onFailure": "No handover: if the Computer stops, nothing takes its place."
+},
+"assistant": {
+"kind": "program",
+"name": "Assistant",
+"plain": "Calendar and email",
+"sub": "agent: life",
+"code": true,
+"does": "Forwards a request to n8n and posts the reply. Sends the morning brief.",
+"status": "partial",
+"trust": "your machine",
+"data": "personal",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/agents/life.py",
+"LifeAgent"
+]
+],
+"needs": [
+"switch",
+"n8n"
+],
+"onFailure": "Posts one line saying n8n is not reachable and how to start it.",
+"fails": "isolated"
+},
+"n8n": {
+"kind": "service",
+"name": "n8n",
+"plain": "The automation that reaches calendar and mail",
+"sub": "Docker :5678",
+"does": "One workflow: webhook, model, two calendar tools, two mail tools. No send tool.",
+"status": "partial",
+"trust": "your machine",
+"data": "personal",
+"owner": "Yash",
+"cost": "model tokens",
+"fails": "isolated",
+"evidence": [
+[
+"infra/docker-compose.n8n.yml"
+],
+[
+"n8n/life.workflow.json"
+]
+],
+"onFailure": "The Assistant answers that it is unreachable. Everything else works.",
+"risks": [
+"F5",
+"F6"
+]
+},
+"google": {
+"kind": "external",
+"name": "Calendar, Gmail",
+"plain_name": "Your calendar and mail",
+"plain": "Reads events and mail, writes events and drafts",
+"sub": "OAuth in n8n",
+"status": "partial",
+"trust": "outside service",
+"data": "personal",
+"owner": "Third",
+"evidence": [
+[
+"n8n/life.workflow.json",
+"googleCalendarTool"
+],
+[
+"n8n/README.md"
+]
+],
+"onFailure": "The Assistant cannot read or write; it says so.",
+"needs": []
+},
+"mac": {
+"kind": "device",
+"name": "Your Mac",
+"plain": "Editor, terminal, browser, screen, speaker",
+"sub": "apps, shell, screen",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/desk/os/macos.py",
+"MacOSAdapter"
+]
+],
+"onFailure": "Actions fail with a one-line refusal."
+},
+"lights": {
+"kind": "external",
+"name": "Room light",
+"plain": "An optional light switch",
+"sub": "webhook",
+"does": "A plain GET on LIGHTS_ON_URL or LIGHTS_OFF_URL. Without it, 'on' flashes the screen and 'off' posts a line.",
+"status": "built",
+"trust": "outside service",
+"owner": "Third",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def lights"
+]
+],
+"onFailure": "Logged; the screen flash is not used as a fallback when a URL is set."
+},
+"hud": {
+"kind": "screen",
+"name": "Control Room",
+"plain": "A live picture of everything happening",
+"sub": "127.0.0.1:7777",
+"code": true,
+"status": "built",
+"trust": "your machine",
+"owner": "Yash",
+"fails": "isolated",
+"evidence": [
+[
+"roomservice/hud/server.py",
+"create_app"
+],
+[
+"roomservice/hud/static/netmap.js",
+"NetMap"
+]
+],
+"needs": [
+"computer"
+],
+"onFailure": "You lose the picture. The desk keeps working.",
+"dive": "hudparts",
+"risks": [
+"F9",
+"F12"
+]
+},
+"cli": {
+"kind": "program",
+"name": "Command line",
+"plain": "How the owner sets it up",
+"sub": "commands",
+"code": true,
+"status": "built",
+"trust": "your machine",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/cli.py",
+"app"
+]
+]
+},
+"grammar": {
+"kind": "module",
+"name": "Grammar",
+"plain": "Reads a command",
+"sub": "desk/grammar.py",
+"code": true,
+"does": "Mention lines or one addressed command. 24 verbs, aliases, at most 5.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/grammar.py",
+"parse_message"
+]
+]
+},
+"allowlist": {
+"kind": "module",
+"name": "Allowlist",
+"plain": "Only listed apps, pages and scripts",
+"sub": "desk/allowlist.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/allowlist.py",
+"url_allowed"
+]
+]
+},
+"approvals": {
+"kind": "module",
+"name": "Approvals",
+"plain": "Four-letter codes",
+"sub": "desk/approvals.py",
+"code": true,
+"does": "4 characters, 5 minutes, paired owner only, memory only.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"Approvals"
+]
+],
+"risks": [
+"F11"
+]
+},
+"queue": {
+"kind": "queue",
+"name": "Work queue",
+"plain": "One command at a time",
+"sub": "rate 20 a minute",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def submit"
+]
+]
+},
+"actions": {
+"kind": "module",
+"name": "Actions",
+"plain": "Does the work",
+"sub": "desk/actions.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"DeskActions"
+]
+],
+"risks": [
+"F7",
+"F8"
+]
+},
+"discover": {
+"kind": "module",
+"name": "Project finder",
+"plain": "Opens any folder by name",
+"sub": "desk/discover.py",
+"code": true,
+"does": "Matches a name to a folder, detects how to run it, installs missing packages and starts its dev script.",
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"detect"
+],
+[
+"roomservice/desk/actions.py",
+"_start_dev"
+]
+],
+"risks": [
+"F1",
+"F7"
+]
+},
+"execcmd": {
+"kind": "module",
+"name": "Approved shell",
+"plain": "Any command, after your code",
+"sub": "bash -lc",
+"code": true,
+"does": "The only shell in the product. One line, 300 characters, 120 s, killed by pause.",
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/desk/execcmd.py",
+"ShellRunner"
+]
+],
+"risks": [
+"F8"
+]
+},
+"adapters": {
+"kind": "module",
+"name": "OS adapters",
+"plain": "macOS, Windows, Linux, pretend",
+"sub": "desk/os/",
+"code": true,
+"status": "partial",
+"owner": "Lakshay",
+"does": "macOS is used for real. Windows and Linux are only tested with mocks. Dry run does nothing.",
+"evidence": [
+[
+"roomservice/desk/os/__init__.py",
+"get_adapter"
+],
+[
+"tests/unit/test_os_adapters.py"
+]
+]
+},
+"receipts": {
+"kind": "module",
+"name": "Receipts",
+"plain": "The reply you read",
+"sub": "desk/receipts.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/receipts.py",
+"def ok"
+]
+]
+},
+"ignition": {
+"kind": "module",
+"name": "Wake-up",
+"plain": "The wake phrase starts the desk",
+"sub": "desk/ignition.py",
+"code": true,
+"does": "Owner, main chat, wake phrase. 60 s cooldown. First visible action before any model answers.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/ignition.py",
+"Ignition"
+]
+]
+},
+"statemgr": {
+"kind": "module",
+"name": "Task state",
+"plain": "Remembers where you stopped",
+"sub": "desk/state.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"StateManager"
+]
+]
+},
+"relay": {
+"kind": "module",
+"name": "Relay",
+"plain": "Copies task news to your phone",
+"sub": "relay.py",
+"code": true,
+"does": "Mirrors plan, screenshots, approvals and wrap to the main chat. Mentions are defused; 6 a minute per task, 30 overall.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/relay.py",
+"Relay"
+]
+],
+"risks": [
+"F4"
+]
+},
+"scheduler": {
+"kind": "job",
+"name": "Scheduler",
+"plain": "Morning brief and evening nudge",
+"sub": "APScheduler",
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/scheduler.py",
+"start_scheduler"
+]
+],
+"needs": [
+"computer"
+]
+},
+"voice": {
+"kind": "module",
+"name": "Speech queue",
+"plain": "Speaks in order",
+"sub": "voice.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/voice.py",
+"SpeechQueue"
+]
+]
+},
+"base": {
+"kind": "module",
+"name": "Agent base",
+"plain": "What every agent shares",
+"sub": "agents/base.py",
+"code": true,
+"does": "Publishes every message to the bus, drops duplicates and its own posts, delivers addressed ones.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/agents/base.py",
+"BaseProtocolAgent"
+]
+],
+"risks": [
+"F4"
+]
+},
+"watcher": {
+"kind": "module",
+"name": "Room watcher",
+"plain": "Finds rooms",
+"sub": "switch/rooms.py",
+"code": true,
+"does": "list_rooms every 3 s; main chats first, then most active task rooms, 30 at most.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/switch/rooms.py",
+"RoomWatcher"
+]
+]
+},
+"connection": {
+"kind": "module",
+"name": "Room connection",
+"plain": "One live line per room",
+"sub": "WebSocket",
+"does": "Answers pings, remembers a cursor, reconnects with backoff, stops on fatal codes.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"RoomConnection"
+]
+]
+},
+"httpclient": {
+"kind": "module",
+"name": "Switch client",
+"plain": "Calls Switch",
+"sub": "switch/http.py",
+"code": true,
+"does": "Bearer key. Retries network errors and 5xx after 0.3, 1 and 2 s. Never retries 4xx.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/switch/http.py",
+"SwitchHTTPClient"
+]
+]
+},
+"bus": {
+"kind": "queue",
+"name": "Event bus",
+"plain": "Feeds the screen",
+"sub": "14 event types",
+"does": "In-process. 500 events per viewer, oldest dropped.",
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/bus.py",
+"class Bus"
+],
+[
+"roomservice/contracts/events.py",
+"HudEvent"
+]
+]
+},
+"hudserver": {
+"kind": "service",
+"name": "HUD server",
+"plain": "Serves the screen",
+"sub": "FastAPI, loopback",
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/hud/server.py",
+"run_hud"
+]
+],
+"needs": [
+"bus"
+]
+},
+"hudpage": {
+"kind": "screen",
+"name": "HUD page",
+"plain": "The live map",
+"sub": "hud.js · netmap.js",
+"code": true,
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/hud/static/hud.js"
+],
+[
+"roomservice/hud/static/netmap.js",
+"NetMap"
+]
+],
+"needs": [
+"hudserver"
+]
+},
+"doctor": {
+"kind": "module",
+"name": "Doctor",
+"plain": "Checks the setup",
+"sub": "doctor.py",
+"code": true,
+"status": "built",
+"owner": "Lakshay",
+"evidence": [
+[
+"roomservice/doctor.py",
+"class Doctor"
+]
+]
+},
+"templates": {
+"kind": "file",
+"name": "Room templates",
+"plain": "Recipes for the rooms",
+"sub": "switch/templates",
+"code": true,
+"does": "Built from instruction files by build-templates; imported by hand into Console.",
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"roomservice/templates_build.py",
+"build_all"
+],
+[
+"switch/templates/roomservice-mission.template.yaml"
+]
+]
+},
+"volt": {
+"kind": "file",
+"name": "Volt demo project",
+"plain": "A small web page the demo edits",
+"sub": "demo/volt",
+"code": true,
+"status": "built",
+"owner": "Yash",
+"evidence": [
+[
+"demo/volt/index.html"
+],
+[
+"demo/volt/package.json"
+]
+]
+},
+"projects": {
+"kind": "store",
+"name": "Project folders",
+"plain": "Your code",
+"sub": "desk.yaml and ~/cooks",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"DEFAULT_ROOT"
+]
+]
+},
+"f_agents": {
+"kind": "store",
+"name": "agents.json",
+"plain_name": "Agent keys",
+"plain": "Keys for our programs",
+"sub": "mode 600",
+"status": "built",
+"trust": "your machine",
+"data": "secret",
+"evidence": [
+[
+"roomservice/store.py",
+"save_agent_creds"
+]
+],
+"rows": [
+"switch URL → agent name",
+"id",
+"api_key"
+],
+"plain_rows": [
+"which server",
+"which program",
+"its secret key"
+]
+},
+"f_owners": {
+"kind": "store",
+"name": "owners.json",
+"plain_name": "Who is paired",
+"plain": "The people allowed to approve",
+"sub": "mode 600",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def add_owner"
+]
+],
+"rows": [
+"sender PK",
+"sender_name",
+"room_name PK"
+],
+"plain_rows": [
+"your chat identity",
+"your name",
+"which chat"
+]
+},
+"f_pairing": {
+"kind": "store",
+"name": "pairing.json",
+"plain_name": "Pairing code",
+"plain": "A short-lived code",
+"sub": "mode 600",
+"status": "built",
+"trust": "your machine",
+"data": "secret",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def new_pairing_code"
+]
+],
+"rows": [
+"code",
+"expires_at (10 min)"
+],
+"plain_rows": [
+"six digits",
+"when it dies"
+],
+"risks": [
+"F2"
+]
+},
+"f_cursors": {
+"kind": "store",
+"name": "cursors.json",
+"plain_name": "Reading position",
+"plain": "Where it got to in each room",
+"status": "built",
+"trust": "your machine",
+"data": "internal",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"save_cursor_entry"
+]
+],
+"rows": [
+"agent_id PK",
+"room_id PK",
+"connection_id",
+"generation",
+"cursor"
+],
+"plain_rows": [
+"which program",
+"which room",
+"line id",
+"line version",
+"last message read"
+]
+},
+"f_active": {
+"kind": "store",
+"name": "state/active.json",
+"plain_name": "The task in hand",
+"plain": "What is being worked on",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"def _save_active"
+]
+],
+"rows": [
+"slug PK",
+"project",
+"started_at",
+"path",
+"title",
+"screenshot_url",
+"opened: apps, urls, terminals"
+],
+"plain_rows": [
+"task name",
+"project",
+"start time",
+"folder",
+"title",
+"page to photograph",
+"what was opened"
+]
+},
+"f_wrap": {
+"kind": "store",
+"name": "state/<task>.json",
+"plain_name": "End-of-day note",
+"plain": "Saved when you wrap up",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"def _wrap_active"
+]
+],
+"rows": [
+"slug PK",
+"project",
+"wrapped_at",
+"mission_minutes",
+"git: branch, head, dirty",
+"opened: apps, urls, terminals"
+],
+"plain_rows": [
+"task name",
+"project",
+"when",
+"minutes worked",
+"where the code stood",
+"what was open"
+]
+},
+"f_shots": {
+"kind": "store",
+"name": "shots/*.png",
+"plain_name": "Screenshots",
+"plain": "Pictures of your screen or page",
+"status": "built",
+"trust": "your machine",
+"data": "personal",
+"evidence": [
+[
+"roomservice/store.py",
+"def shots_dir"
+]
+]
+},
+"f_log": {
+"kind": "store",
+"name": "logs/runtime.jsonl",
+"plain_name": "Diary of events",
+"plain": "What the programs did",
+"status": "built",
+"trust": "your machine",
+"data": "internal",
+"evidence": [
+[
+"roomservice/log.py",
+"def redact"
+]
+]
+},
+"f_env": {
+"kind": "file",
+"name": ".env and infra/.env",
+"plain_name": "Settings and secrets",
+"plain": "Keys typed in by hand",
+"status": "built",
+"trust": "your machine",
+"data": "secret",
+"evidence": [
+[
+".env.example"
+],
+[
+"roomservice/contracts/config.py",
+"class Settings"
+]
+]
+},
+"f_desk": {
+"kind": "file",
+"name": "config/desk.yaml",
+"plain_name": "Your desk settings",
+"plain": "Allowed apps, pages, scripts, projects",
+"status": "built",
+"trust": "your machine",
+"data": "internal",
+"evidence": [
+[
+"config/desk.example.yaml"
+],
+[
+"roomservice/contracts/config.py",
+"class DeskConfig"
+]
+]
+},
+"F1": {
+"kind": "gate",
+"name": "F1 Folder runs unapproved",
+"plain": "Opening a folder runs its scripts without a code",
+"does": "boot, task and resume install packages and run the dev script of any folder under the projects root. The Builder writes those files and may command the Computer.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"_start_dev"
+]
+]
+},
+"F2": {
+"kind": "gate",
+"name": "F2 Pairing code reusable",
+"plain": "A pairing code works more than once",
+"does": "The code is not deleted after a successful pairing; anyone non-agent who reads it within 10 minutes can pair.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def _pair"
+]
+]
+},
+"F3": {
+"kind": "gate",
+"name": "F3 One gate against strangers",
+"plain": "Only Switch keeps strangers out",
+"does": "Ordinary commands are not owner-checked in our code and register no longer sets addressing.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def _dispatch"
+],
+[
+"roomservice/cli.py",
+"def _register_all"
+]
+]
+},
+"F4": {
+"kind": "gate",
+"name": "F4 Names drive behaviour",
+"plain": "Renaming an agent may break mirroring",
+"does": "Inferred: detection matches sender names; DECISIONS asks to rename display names. Unconfirmed what Switch sends.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/agents/base.py",
+"def resolve_agent_key"
+]
+]
+},
+"F5": {
+"kind": "gate",
+"name": "F5 n8n open to the LAN",
+"plain": "The automation port is open to the network",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"infra/docker-compose.n8n.yml"
+]
+]
+},
+"F6": {
+"kind": "gate",
+"name": "F6 Mail can steer the model",
+"plain": "A hostile email could create events",
+"does": "Inferred: unread mail text reaches a model holding calendar and draft tools.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"n8n/life.workflow.json"
+]
+]
+},
+"F7": {
+"kind": "gate",
+"name": "F7 Servers left running",
+"plain": "Started servers are never stopped",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"bg_procs"
+]
+]
+},
+"F8": {
+"kind": "gate",
+"name": "F8 Output posted raw",
+"plain": "Command output can carry secrets into chat",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def _v_exec"
+]
+]
+},
+"F9": {
+"kind": "gate",
+"name": "F9 State readable by rebinding",
+"plain": "Another web page might read the screen data",
+"does": "Inferred: /api/state and /shots check neither Host nor Origin.",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/hud/server.py",
+"def state"
+]
+]
+},
+"F11": {
+"kind": "gate",
+"name": "F11 Approvals forgotten",
+"plain": "A restart forgets waiting approvals",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"_open"
+]
+]
+},
+"F12": {
+"kind": "gate",
+"name": "F12 Fonts from the web",
+"plain": "The screen fetches fonts online",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"roomservice/hud/static/index.html",
+"fonts.googleapis.com"
+]
+]
+}
+}

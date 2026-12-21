@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomService Atlas</title>
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<svg id="stage" aria-label="Map of RoomService"></svg>
+<nav id="top" class="bar-ui" aria-label="Atlas controls">
+<button id="mono" aria-label="Whole map">R</button><button class="ui" id="home">Map</button><span id="crumbs"></span>
+<button class="ui" id="story-btn">Stories</button><button class="ui" id="search-btn">Search</button>
+<select class="ui" id="lens" aria-label="Lens"><option value="none">Lens</option><option value="status">Status</option><option value="security">Trust</option><option value="data">Data</option><option value="ownership">Owner</option><option value="tests">Tests</option><option value="failure">Failure</option><option value="cost">Cost</option></select>
+<select class="ui" id="trace" aria-label="Trace a flow"><option value="">Trace</option></select>
+<button class="ui" id="depth">Engineer</button><button class="ui" id="explode">Layers</button><button class="ui" id="assemble">Assemble</button><button class="ui" id="gallery">Gallery</button>
+<button class="ui" id="outline-btn">Text</button><button class="ui" id="theme">Theme</button><button class="ui" id="motion" aria-pressed="true">Motion</button><button class="ui" id="sound" aria-pressed="false">Sound</button><button class="ui" id="help-btn">?</button>
+</nav>
+<svg id="mini" aria-label="Minimap"></svg>
+<div id="hint">Click a plate to enter · Esc to go out · <kbd>⌘K</kbd> search</div>
+<aside id="folio" hidden></aside>
+<div id="exploded" hidden><svg></svg></div>
+<div id="ghost"></div>
+<div id="story" hidden>
+<div id="card" hidden></div>
+<div id="caption" aria-live="polite"><span></span><p></p><div class="nav"><button class="ui" id="prev">Back</button><button class="ui" id="auto" aria-pressed="false">Auto</button><button class="ui" id="exit">Exit</button><button class="ui" id="next">Next</button></div></div>
+<div id="progress"></div>
+</div>
+<div id="speaker" hidden></div>
+<section id="cover">
+<div><h1>RoomService</h1><p>Say one sentence. Your desk wakes up, a team gets to work, and the Computer commits code only with your yes.</p>
+<button class="choice first" id="tour">Begin the tour</button><button class="choice" id="explore">Explore the map</button>
+<small>/*SMALL*/</small></div>
+<div id="cover-plan"></div>
+</section>
+<div id="wash"></div>
+<script>window.ATLAS = /*DATA*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>

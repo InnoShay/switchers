@@ -1,0 +1,432 @@
+{
+"you_phone": {
+"from": "you",
+"to": "phone",
+"carries": "a spoken sentence",
+"plain": "speaks"
+},
+"phone_telegram": {
+"from": "phone",
+"to": "telegram",
+"carries": "message",
+"protocol": "Telegram app"
+},
+"telegram_switch": {
+"from": "telegram",
+"to": "switch",
+"carries": "chat messages",
+"protocol": "bridge"
+},
+"mattermost_switch": {
+"from": "mattermost",
+"to": "switch",
+"carries": "chat messages",
+"protocol": "bridge"
+},
+"you_mattermost": {
+"from": "you",
+"to": "mattermost",
+"carries": "types at the desk"
+},
+"you_switch": {
+"from": "you",
+"to": "switch",
+"carries": "tasks and codes",
+"protocol": "Telegram, Mattermost",
+"plain": "asks and approves"
+},
+"switch_you": {
+"from": "switch",
+"to": "you",
+"carries": "receipts, photos",
+"mode": "response",
+"plain": "reports back"
+},
+"switch_computer": {
+"from": "switch",
+"to": "computer",
+"carries": "message events",
+"protocol": "WebSocket",
+"plain": "passes commands"
+},
+"computer_switch": {
+"from": "computer",
+"to": "switch",
+"carries": "receipts, roles",
+"protocol": "HTTPS or HTTP",
+"mode": "response",
+"plain": "reports"
+},
+"console_switch": {
+"from": "console",
+"to": "switch",
+"carries": "agent sessions",
+"protocol": "Switch link",
+"mode": "data",
+"plain": "runs the agents"
+},
+"switch_concierge": {
+"from": "switch",
+"to": "concierge",
+"carries": "mentions",
+"mode": "event",
+"plain": "wakes"
+},
+"concierge_switch": {
+"from": "concierge",
+"to": "switch",
+"carries": "rooms, plan, card",
+"mode": "write",
+"plain": "plans"
+},
+"switch_builder": {
+"from": "switch",
+"to": "builder",
+"carries": "plan and asks",
+"mode": "event",
+"plain": "hands work"
+},
+"switch_scout": {
+"from": "switch",
+"to": "scout",
+"carries": "asks",
+"mode": "event",
+"plain": "asks"
+},
+"builder_projects": {
+"from": "builder",
+"to": "projects",
+"carries": "edits files",
+"mode": "write",
+"plain": "changes code"
+},
+"concierge_ai": {
+"from": "concierge",
+"to": "ai",
+"carries": "prompts",
+"mode": "data"
+},
+"builder_ai": {
+"from": "builder",
+"to": "ai",
+"carries": "prompts",
+"mode": "data"
+},
+"n8n_ai": {
+"from": "n8n",
+"to": "ai",
+"carries": "request and mail",
+"protocol": "model API",
+"plain": "thinks"
+},
+"computer_mac": {
+"from": "computer",
+"to": "mac",
+"carries": "app, script, photo",
+"protocol": "apps, shell",
+"plain": "acts"
+},
+"computer_lights": {
+"from": "computer",
+"to": "lights",
+"carries": "on or off",
+"protocol": "HTTP GET",
+"plain": "switches"
+},
+"computer_hud": {
+"from": "computer",
+"to": "hud",
+"carries": "live events",
+"protocol": "local WebSocket",
+"mode": "event",
+"plain": "shows"
+},
+"computer_projects": {
+"from": "computer",
+"to": "projects",
+"carries": "runs, commits",
+"protocol": "code to commit",
+"mode": "write",
+"plain": "runs and saves"
+},
+"switch_assistant": {
+"from": "switch",
+"to": "assistant",
+"carries": "requests",
+"protocol": "WebSocket",
+"mode": "event",
+"plain": "asks"
+},
+"assistant_n8n": {
+"from": "assistant",
+"to": "n8n",
+"carries": "request",
+"protocol": "POST + token",
+"plain": "asks"
+},
+"n8n_assistant": {
+"from": "n8n",
+"to": "assistant",
+"carries": "reply",
+"mode": "response",
+"plain": "answers"
+},
+"n8n_google": {
+"from": "n8n",
+"to": "google",
+"carries": "events, drafts",
+"protocol": "OAuth HTTPS",
+"mode": "write",
+"plain": "reads and writes"
+},
+"switch_backup": {
+"from": "backup",
+"to": "switch",
+"carries": "asks for hands",
+"protocol": "assume_role",
+"mode": "event",
+"plain": "hands over"
+},
+"switch_watcher": {
+"from": "switch",
+"to": "watcher",
+"carries": "room list",
+"protocol": "every 3 s",
+"mode": "data"
+},
+"watcher_connection": {
+"from": "watcher",
+"to": "connection",
+"carries": "one per room",
+"mode": "data"
+},
+"switch_connection": {
+"from": "switch",
+"to": "connection",
+"carries": "frames",
+"protocol": "WebSocket",
+"mode": "event"
+},
+"connection_switch": {
+"from": "connection",
+"to": "switch",
+"carries": "pong + cursor",
+"mode": "response"
+},
+"connection_base": {
+"from": "connection",
+"to": "base",
+"carries": "message events",
+"mode": "event"
+},
+"base_grammar": {
+"from": "base",
+"to": "grammar",
+"carries": "addressed text"
+},
+"base_ignition": {
+"from": "base",
+"to": "ignition",
+"carries": "wake phrase",
+"mode": "event"
+},
+"base_relay": {
+"from": "base",
+"to": "relay",
+"carries": "task chatter",
+"mode": "event"
+},
+"grammar_allowlist": {
+"from": "grammar",
+"to": "queue",
+"carries": "command"
+},
+"allowlist_approvals": {
+"from": "allowlist",
+"to": "approvals",
+"carries": "risky ones",
+"mode": "wait",
+"plain": "holds"
+},
+"allowlist_queue": {
+"from": "queue",
+"to": "allowlist",
+"carries": "safe ones"
+},
+"approvals_queue": {
+"from": "approvals",
+"to": "queue",
+"carries": "approved, queued again",
+"mode": "write"
+},
+"queue_actions": {
+"from": "allowlist",
+"to": "actions",
+"carries": "next job"
+},
+"ignition_queue": {
+"from": "ignition",
+"to": "queue",
+"carries": "boot",
+"mode": "event"
+},
+"actions_adapters": {
+"from": "actions",
+"to": "adapters",
+"carries": "open, run, photo"
+},
+"actions_discover": {
+"from": "actions",
+"to": "discover",
+"carries": "folder name"
+},
+"actions_execcmd": {
+"from": "actions",
+"to": "execcmd",
+"carries": "approved text"
+},
+"actions_statemgr": {
+"from": "actions",
+"to": "statemgr",
+"carries": "what was opened",
+"mode": "write"
+},
+"actions_receipts": {
+"from": "actions",
+"to": "receipts",
+"carries": "result",
+"mode": "response"
+},
+"receipts_httpclient": {
+"from": "receipts",
+"to": "httpclient",
+"carries": "text",
+"mode": "response"
+},
+"relay_httpclient": {
+"from": "relay",
+"to": "httpclient",
+"carries": "mirrors",
+"mode": "response"
+},
+"httpclient_switch": {
+"from": "httpclient",
+"to": "switch",
+"carries": "ops, posts, media",
+"protocol": "Bearer key",
+"mode": "write"
+},
+"base_bus": {
+"from": "base",
+"to": "bus",
+"carries": "events",
+"mode": "event"
+},
+"actions_voice": {
+"from": "actions",
+"to": "voice",
+"carries": "lines",
+"mode": "event"
+},
+"scheduler_actions": {
+"from": "scheduler",
+"to": "actions",
+"carries": "nudge",
+"mode": "event"
+},
+"scheduler_assistant": {
+"from": "scheduler",
+"to": "assistant",
+"carries": "08:55 brief",
+"mode": "event"
+},
+"bus_hudserver": {
+"from": "bus",
+"to": "hudserver",
+"carries": "subscribe",
+"mode": "event"
+},
+"hudserver_hudpage": {
+"from": "hudserver",
+"to": "hudpage",
+"carries": "events, photos",
+"protocol": "/ws, /shots",
+"mode": "event"
+},
+"hudpage_hudserver": {
+"from": "hudpage",
+"to": "hudserver",
+"carries": "pause",
+"protocol": "POST /api/freeze"
+},
+"hudserver_actions": {
+"from": "hudserver",
+"to": "actions",
+"carries": "pause"
+},
+"cli_computer": {
+"from": "cli",
+"to": "computer",
+"carries": "up"
+},
+"cli_backup": {
+"from": "cli",
+"to": "backup",
+"carries": "backup"
+},
+"computer_f_owners": {
+"from": "computer",
+"to": "f_owners",
+"carries": "pairing",
+"mode": "write"
+},
+"cli_f_pairing": {
+"from": "cli",
+"to": "f_pairing",
+"carries": "code",
+"mode": "write"
+},
+"cli_f_agents": {
+"from": "cli",
+"to": "f_agents",
+"carries": "keys",
+"mode": "write"
+},
+"l_cli_agents": {
+"from": "cli",
+"to": "agents",
+"carries": "starts",
+"mode": "data"
+},
+"l_agents_desk": {
+"from": "agents",
+"to": "actions",
+"carries": "uses",
+"mode": "data",
+"plain": "uses"
+},
+"l_desk_switch": {
+"from": "actions",
+"to": "connection",
+"carries": "never imports",
+"mode": "error"
+},
+"l_all_contracts": {
+"from": "actions",
+"to": "contracts",
+"carries": "types",
+"mode": "data"
+},
+"l_switch_contracts": {
+"from": "connection",
+"to": "contracts",
+"carries": "types",
+"mode": "data"
+},
+"l_hud_bus": {
+"from": "hudserver",
+"to": "contracts",
+"carries": "types",
+"mode": "data"
+}
+}

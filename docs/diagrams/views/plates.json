@@ -1,0 +1,4007 @@
+{
+"districts": [
+{
+"id": "product",
+"name": "Product"
+},
+{
+"id": "structure",
+"name": "Structure"
+},
+{
+"id": "behaviour",
+"name": "Behaviour"
+},
+{
+"id": "data",
+"name": "Data"
+},
+{
+"id": "trust",
+"name": "Trust"
+},
+{
+"id": "operations",
+"name": "Operations"
+}
+],
+"plates": [
+{
+"id": "overview",
+"district": "product",
+"title": "RoomService in one plate",
+"question": "What happens between a sentence and a real action?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"you",
+40,
+380,
+200,
+140
+],
+[
+"switch",
+520,
+380,
+240,
+140
+],
+[
+"computer",
+950,
+380,
+260,
+140
+],
+[
+"mac",
+1360,
+380,
+200,
+140
+],
+[
+"concierge",
+520,
+660,
+240,
+110
+],
+[
+"hud",
+950,
+660,
+260,
+110
+],
+[
+"builder",
+950,
+190,
+260,
+110
+]
+],
+"edges": [
+[
+"you_switch",
+"r.35>l.35"
+],
+[
+"switch_you",
+"l.65>r.65"
+],
+[
+"switch_computer",
+"r.35>l.35",
+{
+"label": "commands"
+}
+],
+[
+"computer_switch",
+"l.65>r.65",
+{
+"label": "receipts"
+}
+],
+[
+"computer_mac",
+"r>l",
+{
+"label": "acts"
+}
+],
+[
+"switch_concierge",
+"b>t"
+],
+[
+"computer_hud",
+"b>t"
+],
+[
+"switch_builder",
+"t>l",
+{
+"label": "plan"
+}
+]
+],
+"play": [
+[
+"you_switch",
+"a sentence"
+],
+[
+"switch_computer",
+"a command"
+],
+[
+"computer_mac",
+"an action"
+],
+[
+"computer_switch",
+"a receipt"
+],
+[
+"switch_you",
+"you see it"
+]
+]
+},
+{
+"id": "heartbeat",
+"district": "product",
+"title": "The heartbeat",
+"question": "One sentence, one real action, one receipt",
+"type": "graph",
+"scope": "One flow",
+"share": true,
+"nodes": [
+[
+"switch",
+580,
+240,
+260,
+110
+],
+[
+"computer",
+580,
+480,
+260,
+120
+],
+[
+"mac",
+580,
+710,
+260,
+110
+]
+],
+"edges": [
+[
+"switch_computer",
+"b.3>t.3",
+{
+"label": ""
+}
+],
+[
+"computer_switch",
+"t.7>b.7",
+{
+"label": ""
+}
+]
+],
+"play": [
+[
+"switch_computer",
+"the sentence"
+],
+[
+"computer_switch",
+"the receipt"
+]
+],
+"panels": [
+{
+"id": "hb_phone",
+"type": "phone",
+"x": 60,
+"y": 175,
+"w": 430,
+"h": 680,
+"title": "Your phone",
+"lines": [
+{
+"id": "hb_say",
+"who": "You",
+"text": "Room service, tonight we ship the Volt waitlist."
+},
+{
+"id": "hb_wake",
+"who": "Computer",
+"text": "⚡ waking up · opening volt"
+},
+{
+"id": "hb_done",
+"who": "Computer",
+"text": "✅ boot volt · editor, 1 terminal, 2 tabs, music · ⚠ focus unsupported · 7.5s"
+}
+]
+},
+{
+"id": "hb_desk",
+"type": "terminal",
+"x": 930,
+"y": 175,
+"w": 610,
+"h": 680,
+"title": "Your desk",
+"lines": [
+{
+"id": "hb_d1",
+"text": "code editor opens the project"
+},
+{
+"id": "hb_d2",
+"text": "dev server starts in a terminal"
+},
+{
+"id": "hb_d3",
+"text": "waits until the page answers"
+},
+{
+"id": "hb_d4",
+"text": "browser tabs open"
+},
+{
+"id": "hb_d5",
+"text": "music plays (focus reported unsupported in the recorded run)"
+}
+]
+}
+]
+},
+{
+"id": "people",
+"district": "product",
+"title": "Who it is for",
+"question": "What can the owner ask of it?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"you",
+80,
+420,
+230,
+150
+],
+[
+"goal_start",
+620,
+180,
+420,
+90
+],
+[
+"goal_task",
+620,
+295,
+420,
+90
+],
+[
+"goal_watch",
+620,
+410,
+420,
+90
+],
+[
+"goal_approve",
+620,
+525,
+420,
+90
+],
+[
+"goal_resume",
+620,
+640,
+420,
+90
+],
+[
+"goal_calendar",
+620,
+755,
+420,
+90
+],
+[
+"stranger",
+1240,
+420,
+280,
+150
+]
+],
+"edges": [
+[
+"g_start",
+"r>l"
+],
+[
+"g_task",
+"r>l"
+],
+[
+"g_watch",
+"r>l"
+],
+[
+"g_approve",
+"r>l"
+],
+[
+"g_resume",
+"r>l"
+],
+[
+"g_cal",
+"r>l"
+]
+],
+"notes": [
+[
+1380,
+610,
+"Only Switch addressing keeps them out",
+"middle"
+]
+]
+},
+{
+"id": "journey",
+"district": "product",
+"title": "A working day, one line",
+"question": "What does a day with it look like?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"j_speak",
+60,
+300,
+260,
+120
+],
+[
+"j_boot",
+450,
+300,
+260,
+120
+],
+[
+"j_task",
+840,
+300,
+260,
+120
+],
+[
+"j_watch",
+1230,
+300,
+260,
+120
+],
+[
+"j_ok",
+1230,
+600,
+260,
+120
+],
+[
+"j_wrap",
+840,
+600,
+260,
+120
+],
+[
+"j_resume",
+450,
+600,
+260,
+120
+]
+],
+"edges": [
+[
+"j0",
+"r>l"
+],
+[
+"j1",
+"r>l"
+],
+[
+"j2",
+"r>l"
+],
+[
+"j3",
+"b>t"
+],
+[
+"j4",
+"l>r"
+],
+[
+"j5",
+"l>r"
+]
+],
+"play": [
+[
+"j0",
+""
+],
+[
+"j1",
+""
+],
+[
+"j2",
+""
+],
+[
+"j3",
+""
+],
+[
+"j4",
+""
+],
+[
+"j5",
+""
+]
+]
+},
+{
+"id": "screens",
+"district": "product",
+"title": "What you see",
+"question": "What appears on the phone, the desk and the screen?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"panels": [
+{
+"id": "p_phone",
+"type": "phone",
+"x": 80,
+"y": 175,
+"w": 440,
+"h": 680,
+"title": "Phone · main chat",
+"lines": [
+{
+"who": "You",
+"text": "Room service, tonight we ship the Volt waitlist."
+},
+{
+"who": "Computer",
+"text": "⚡ waking up · opening volt"
+},
+{
+"who": "Computer",
+"text": "⚠️ approval needed · commit|reply: ok K7Q3 · no K7Q3",
+"wait": true
+},
+{
+"who": "You",
+"text": "ok K7Q3"
+}
+]
+},
+{
+"id": "p_term",
+"type": "terminal",
+"x": 580,
+"y": 175,
+"w": 440,
+"h": 680,
+"title": "Terminal · roomservice up",
+"lines": [
+{
+"text": "roomservice up"
+},
+{
+"text": "desk up as desk-laptop"
+},
+{
+"text": "then a status table every 60 s"
+}
+]
+},
+{
+"id": "p_hud",
+"type": "terminal",
+"x": 1080,
+"y": 175,
+"w": 440,
+"h": 680,
+"title": "Control Room · screen",
+"lines": [
+{
+"text": "ROOM SERVICE ONLINE"
+},
+{
+"text": "Map: Owner → Switch → Computer → Laptop"
+},
+{
+"text": "amber panel: waiting for K7Q3"
+},
+{
+"text": "PAUSED · press S to resume"
+}
+]
+}
+]
+},
+{
+"id": "features",
+"district": "product",
+"title": "Features and how far they are",
+"question": "What works, and what is only claimed?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "features"
+},
+{
+"id": "commands",
+"district": "product",
+"title": "Command line",
+"question": "What can you type in a terminal?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "commands",
+"legend": "● needs a Switch server · ○ works without one"
+},
+{
+"id": "verbs",
+"district": "product",
+"title": "Chat commands",
+"question": "What can you say to the Computer?",
+"type": "matrix",
+"scope": "Whole product",
+"share": true,
+"table": "verbs",
+"legend": "● needed · ○ only scripts marked confirm · – not needed"
+},
+{
+"id": "states-ui",
+"district": "product",
+"title": "Empty, waiting and failure states",
+"question": "What do you see when something is off?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "states"
+},
+{
+"id": "trace",
+"district": "product",
+"title": "Requirements to proof",
+"question": "Which promises were proven?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "trace"
+},
+{
+"id": "roadmap",
+"district": "product",
+"title": "What is next",
+"question": "What should happen next?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "roadmap"
+},
+{
+"id": "decisions",
+"district": "product",
+"title": "Decisions and why",
+"question": "Why is it built this way?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "decisions"
+},
+{
+"id": "context",
+"district": "structure",
+"title": "System context",
+"question": "What is inside RoomService, and what is outside?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"you",
+60,
+390,
+200,
+130
+],
+[
+"telegram",
+350,
+220,
+220,
+90
+],
+[
+"mattermost",
+350,
+600,
+220,
+90
+],
+[
+"switch",
+660,
+390,
+220,
+130
+],
+[
+"computer",
+1070,
+250,
+240,
+110
+],
+[
+"assistant",
+1070,
+590,
+240,
+100
+],
+[
+"hud",
+1070,
+420,
+240,
+100
+],
+[
+"mac",
+1390,
+250,
+170,
+110
+],
+[
+"google",
+1390,
+590,
+170,
+100
+],
+[
+"lights",
+1390,
+420,
+170,
+100
+]
+],
+"edges": [
+[
+"you_switch",
+"r>l",
+{
+"label": "chat"
+}
+],
+[
+"telegram_switch",
+"r>t.3",
+{
+"label": ""
+}
+],
+[
+"mattermost_switch",
+"r>b.3",
+{
+"label": ""
+}
+],
+[
+"switch_computer",
+"r.3>l",
+{
+"label": ""
+}
+],
+[
+"computer_mac",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"computer_hud",
+"b>t",
+{
+"label": ""
+}
+],
+[
+"computer_lights",
+"r.85>l",
+{
+"m": 1345,
+"label": ""
+}
+],
+[
+"assistant_google",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"switch_assistant",
+"r.85>l",
+{
+"label": ""
+}
+]
+],
+"zones": [
+{
+"label": "RoomService · this repo",
+"x": 1040,
+"y": 190,
+"w": 300,
+"h": 560,
+"kind": ""
+}
+],
+"play": [
+[
+"you_switch",
+""
+],
+[
+"switch_computer",
+""
+],
+[
+"computer_mac",
+""
+]
+]
+},
+{
+"id": "containers",
+"district": "structure",
+"title": "Containers: what actually runs",
+"question": "Which processes exist, and who talks to whom?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"switch",
+70,
+300,
+240,
+130
+],
+[
+"mattermost",
+70,
+600,
+240,
+100
+],
+[
+"console",
+560,
+260,
+230,
+100
+],
+[
+"computer",
+560,
+430,
+230,
+120
+],
+[
+"assistant",
+560,
+640,
+230,
+100
+],
+[
+"projects",
+990,
+260,
+230,
+100
+],
+[
+"hud",
+990,
+440,
+230,
+110
+],
+[
+"n8n",
+990,
+640,
+230,
+100
+],
+[
+"telegram",
+1360,
+260,
+190,
+90
+],
+[
+"ai",
+1360,
+460,
+190,
+100
+],
+[
+"google",
+1360,
+640,
+190,
+100
+]
+],
+"edges": [
+[
+"mattermost_switch",
+"t>b",
+{
+"label": ""
+}
+],
+[
+"telegram_switch",
+"t>t.8",
+{
+"via": [
+[
+1455,
+180
+],
+[
+262,
+180
+]
+],
+"label": "bridge"
+}
+],
+[
+"console_switch",
+"l>r.2",
+{
+"label": ""
+}
+],
+[
+"switch_computer",
+"r.7>l.3",
+{
+"m": 435,
+"label": "commands",
+"l": [
+435,
+380
+]
+}
+],
+[
+"computer_switch",
+"l.7>r.9",
+{
+"m": 470,
+"label": "receipts",
+"l": [
+440,
+540
+]
+}
+],
+[
+"switch_assistant",
+"r.95>l",
+{
+"m": 385,
+"label": ""
+}
+],
+[
+"computer_hud",
+"r>l",
+{
+"label": "events"
+}
+],
+[
+"computer_projects",
+"r.2>l",
+{
+"label": ""
+}
+],
+[
+"assistant_n8n",
+"r>l",
+{
+"label": "request"
+}
+],
+[
+"n8n_google",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"n8n_ai",
+"r.3>l",
+{
+"m": 1290,
+"label": ""
+}
+]
+],
+"zones": [
+{
+"label": "Switch · Docker",
+"x": 40,
+"y": 205,
+"w": 300,
+"h": 560,
+"kind": ""
+},
+{
+"label": "Your Mac",
+"x": 520,
+"y": 205,
+"w": 740,
+"h": 560,
+"kind": "trust"
+},
+{
+"label": "Outside",
+"x": 1340,
+"y": 205,
+"w": 230,
+"h": 560,
+"kind": ""
+}
+],
+"play": [
+[
+"switch_computer",
+"command"
+],
+[
+"computer_switch",
+"receipt"
+],
+[
+"assistant_n8n",
+""
+],
+[
+"n8n_google",
+""
+]
+],
+"legend": "● Computer, Assistant and Control Room are one process: roomservice up"
+},
+{
+"id": "hld",
+"district": "structure",
+"title": "The big parts",
+"question": "Which layers does a request pass through?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"you",
+500,
+185,
+220,
+110
+],
+[
+"telegram",
+800,
+185,
+220,
+100
+],
+[
+"mattermost",
+1100,
+185,
+220,
+100
+],
+[
+"switch",
+640,
+350,
+420,
+100
+],
+[
+"concierge",
+60,
+505,
+230,
+110
+],
+[
+"builder",
+330,
+505,
+230,
+110
+],
+[
+"scout",
+600,
+505,
+230,
+110
+],
+[
+"computer",
+930,
+505,
+250,
+110
+],
+[
+"assistant",
+1250,
+505,
+250,
+110
+],
+[
+"ai",
+200,
+710,
+250,
+110
+],
+[
+"mac",
+640,
+710,
+250,
+110
+],
+[
+"projects",
+940,
+710,
+250,
+110
+],
+[
+"n8n",
+1260,
+710,
+250,
+110
+]
+],
+"edges": [
+[
+"telegram_switch",
+"b>t.6",
+{
+"label": ""
+}
+],
+[
+"mattermost_switch",
+"b>t.9",
+{
+"label": ""
+}
+],
+[
+"you_switch",
+"b>t.15",
+{
+"label": ""
+}
+],
+[
+"switch_concierge",
+"l>t",
+{
+"label": ""
+}
+],
+[
+"switch_builder",
+"b.1>t",
+{
+"label": ""
+}
+],
+[
+"switch_scout",
+"b.3>t",
+{
+"label": ""
+}
+],
+[
+"switch_computer",
+"b.8>t",
+{
+"label": ""
+}
+],
+[
+"switch_assistant",
+"r>t",
+{
+"label": ""
+}
+],
+[
+"computer_mac",
+"b.3>t",
+{
+"label": ""
+}
+],
+[
+"computer_projects",
+"b.7>t",
+{
+"label": ""
+}
+],
+[
+"assistant_n8n",
+"b>t",
+{
+"label": ""
+}
+],
+[
+"concierge_ai",
+"b>t.2",
+{
+"label": ""
+}
+]
+],
+"legend": "● Planner, Builder, Researcher and n8n all call language models"
+},
+{
+"id": "deploy",
+"district": "structure",
+"title": "Where it runs",
+"question": "What runs on which machine?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"phone",
+60,
+400,
+220,
+130
+],
+[
+"switch",
+420,
+240,
+240,
+110
+],
+[
+"mattermost",
+420,
+390,
+240,
+100
+],
+[
+"n8n",
+420,
+530,
+240,
+100
+],
+[
+"computer",
+740,
+240,
+240,
+110
+],
+[
+"hud",
+740,
+390,
+240,
+100
+],
+[
+"assistant",
+740,
+530,
+240,
+100
+],
+[
+"console",
+740,
+670,
+240,
+100
+],
+[
+"backup",
+1080,
+240,
+220,
+110
+],
+[
+"telegram",
+1370,
+240,
+180,
+90
+],
+[
+"google",
+1370,
+420,
+180,
+100
+],
+[
+"ai",
+1370,
+610,
+180,
+100
+]
+],
+"edges": [],
+"zones": [
+{
+"label": "Phone",
+"x": 40,
+"y": 190,
+"w": 260,
+"h": 620,
+"kind": ""
+},
+{
+"label": "Your Mac · Docker",
+"x": 400,
+"y": 190,
+"w": 280,
+"h": 620,
+"kind": "trust"
+},
+{
+"label": "Your Mac · processes",
+"x": 720,
+"y": 190,
+"w": 280,
+"h": 620,
+"kind": "trust"
+},
+{
+"label": "Second machine",
+"x": 1060,
+"y": 190,
+"w": 260,
+"h": 620,
+"kind": ""
+},
+{
+"label": "Internet",
+"x": 1345,
+"y": 190,
+"w": 230,
+"h": 620,
+"kind": ""
+}
+],
+"legend": "● Computer, Assistant and Control Room are one process: roomservice up"
+},
+{
+"id": "desk",
+"district": "structure",
+"title": "Inside the Computer",
+"question": "What does a message pass through inside the desk?",
+"type": "graph",
+"scope": "The Computer",
+"share": false,
+"nodes": [
+[
+"switch",
+60,
+220,
+210,
+90
+],
+[
+"connection",
+360,
+220,
+230,
+90
+],
+[
+"base",
+660,
+220,
+230,
+90
+],
+[
+"grammar",
+960,
+220,
+230,
+90
+],
+[
+"allowlist",
+960,
+420,
+230,
+90
+],
+[
+"relay",
+60,
+420,
+220,
+90
+],
+[
+"ignition",
+360,
+420,
+230,
+90
+],
+[
+"actions",
+660,
+420,
+230,
+90
+],
+[
+"queue",
+1260,
+220,
+230,
+90
+],
+[
+"approvals",
+1260,
+420,
+230,
+90
+],
+[
+"adapters",
+60,
+640,
+210,
+90
+],
+[
+"discover",
+300,
+640,
+210,
+90
+],
+[
+"execcmd",
+540,
+640,
+210,
+90
+],
+[
+"statemgr",
+780,
+640,
+210,
+90
+],
+[
+"receipts",
+1020,
+640,
+210,
+90
+],
+[
+"httpclient",
+1260,
+640,
+230,
+90
+]
+],
+"edges": [
+[
+"switch_connection",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"connection_base",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"base_grammar",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"grammar_allowlist",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"allowlist_queue",
+"b.2>t",
+{
+"label": ""
+}
+],
+[
+"allowlist_approvals",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"approvals_queue",
+"t.8>b.8",
+{
+"label": ""
+}
+],
+[
+"queue_actions",
+"l>r",
+{
+"label": ""
+}
+],
+[
+"base_ignition",
+"b.3>t",
+{
+"m": 365,
+"label": ""
+}
+],
+[
+"base_relay",
+"b.15>t",
+{
+"m": 390,
+"label": ""
+}
+],
+[
+"ignition_queue",
+"b>r",
+{
+"via": [
+[
+475,
+545
+],
+[
+1540,
+545
+],
+[
+1540,
+265
+]
+],
+"label": ""
+}
+],
+[
+"actions_adapters",
+"b>t",
+{
+"m": 590,
+"label": ""
+}
+],
+[
+"actions_discover",
+"b>t",
+{
+"m": 590,
+"label": ""
+}
+],
+[
+"actions_execcmd",
+"b>t",
+{
+"m": 590,
+"label": ""
+}
+],
+[
+"actions_statemgr",
+"b>t",
+{
+"m": 590,
+"label": ""
+}
+],
+[
+"actions_receipts",
+"b>t",
+{
+"m": 590,
+"label": ""
+}
+],
+[
+"receipts_httpclient",
+"r>l",
+{
+"label": ""
+}
+],
+[
+"httpclient_switch",
+"b>l",
+{
+"via": [
+[
+1375,
+790
+],
+[
+30,
+790
+],
+[
+30,
+265
+]
+],
+"label": "replies"
+}
+]
+],
+"play": [
+[
+"switch_connection",
+""
+],
+[
+"connection_base",
+""
+],
+[
+"base_grammar",
+""
+],
+[
+"grammar_allowlist",
+""
+],
+[
+"allowlist_queue",
+""
+],
+[
+"queue_actions",
+""
+],
+[
+"actions_receipts",
+""
+],
+[
+"receipts_httpclient",
+""
+]
+],
+"legend": "● Pause, unpause, approvals and pairing skip the queue"
+},
+{
+"id": "link",
+"district": "structure",
+"title": "The line to Switch",
+"question": "How does it hear and answer?",
+"type": "graph",
+"scope": "Switch client",
+"share": false,
+"nodes": [
+[
+"switch",
+80,
+340,
+250,
+150
+],
+[
+"watcher",
+560,
+220,
+270,
+110
+],
+[
+"connection",
+560,
+500,
+270,
+110
+],
+[
+"httpclient",
+1140,
+220,
+270,
+110
+],
+[
+"base",
+1140,
+500,
+270,
+110
+]
+],
+"edges": [
+[
+"switch_watcher",
+"r.2>l",
+{
+"label": "room list"
+}
+],
+[
+"watcher_connection",
+"b>t"
+],
+[
+"switch_connection",
+"r.6>l.3",
+{
+"label": "frames"
+}
+],
+[
+"connection_switch",
+"l.7>r.9",
+{
+"label": "pong"
+}
+],
+[
+"connection_base",
+"r>l"
+],
+[
+"httpclient_switch",
+"t>t",
+{
+"via": [
+[
+1275,
+180
+],
+[
+205,
+180
+]
+],
+"label": "ops, posts, media"
+}
+]
+]
+},
+{
+"id": "hudparts",
+"district": "structure",
+"title": "Inside the Control Room",
+"question": "How does the screen stay live?",
+"type": "graph",
+"scope": "Control Room",
+"share": false,
+"nodes": [
+[
+"base",
+60,
+390,
+230,
+110
+],
+[
+"bus",
+420,
+390,
+230,
+110
+],
+[
+"hudserver",
+800,
+390,
+230,
+110
+],
+[
+"hudpage",
+1260,
+390,
+230,
+110
+],
+[
+"computer",
+800,
+660,
+230,
+110
+]
+],
+"edges": [
+[
+"base_bus",
+"r>l"
+],
+[
+"bus_hudserver",
+"r>l"
+],
+[
+"hudserver_hudpage",
+"r.3>l.3",
+{
+"label": "events"
+}
+],
+[
+"hudpage_hudserver",
+"l.7>r.7",
+{
+"label": "pause"
+}
+],
+[
+"hudserver_computer",
+"b>t"
+]
+]
+},
+{
+"id": "layers",
+"district": "structure",
+"title": "Import boundaries",
+"question": "Which code may depend on which?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"cli",
+680,
+185,
+240,
+90
+],
+[
+"agents",
+680,
+340,
+240,
+100
+],
+[
+"actions",
+280,
+520,
+240,
+100
+],
+[
+"connection",
+1080,
+520,
+240,
+100
+],
+[
+"hudserver",
+60,
+340,
+240,
+100
+],
+[
+"contracts",
+680,
+700,
+240,
+100
+]
+],
+"edges": [
+[
+"l_cli_agents",
+"b>t"
+],
+[
+"l_agents_desk",
+"l>t"
+],
+[
+"l_desk_switch",
+"r>l"
+],
+[
+"l_all_contracts",
+"b>l"
+],
+[
+"l_switch_contracts",
+"b>r"
+],
+[
+"l_hud_bus",
+"b>b",
+{
+"via": [
+[
+180,
+830
+],
+[
+800,
+830
+]
+]
+}
+]
+]
+},
+{
+"id": "domain",
+"district": "structure",
+"title": "Domain model",
+"question": "What things does the code reason about?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"d_room",
+60,
+230,
+250,
+100
+],
+[
+"d_msg",
+440,
+230,
+260,
+100
+],
+[
+"d_cmd",
+820,
+230,
+240,
+100
+],
+[
+"d_job",
+1200,
+230,
+290,
+100
+],
+[
+"d_project",
+1200,
+430,
+290,
+100
+],
+[
+"d_mission",
+1200,
+650,
+290,
+100
+],
+[
+"d_owner",
+60,
+560,
+250,
+100
+],
+[
+"d_appr",
+640,
+560,
+260,
+100
+]
+],
+"edges": [
+[
+"c4",
+"l>r"
+],
+[
+"c1",
+"r>l"
+],
+[
+"c2",
+"r>l"
+],
+[
+"c3",
+"b.15>t",
+{
+"m": 400
+}
+],
+[
+"c5",
+"b>t"
+],
+[
+"c6",
+"b>t"
+],
+[
+"c7",
+"r>l"
+]
+]
+},
+{
+"id": "classes",
+"district": "structure",
+"title": "Classes of the agents",
+"question": "What extends what?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"c_proto",
+640,
+185,
+320,
+170
+],
+[
+"c_base",
+640,
+430,
+320,
+140
+],
+[
+"c_desk",
+240,
+640,
+300,
+170
+],
+[
+"c_backup",
+40,
+250,
+300,
+140
+],
+[
+"c_life",
+1200,
+185,
+320,
+140
+],
+[
+"c_actions",
+660,
+650,
+300,
+140
+],
+[
+"c_adapter",
+1220,
+500,
+320,
+140
+]
+],
+"edges": [
+[
+"k1",
+"t>b"
+],
+[
+"k2",
+"t.7>l"
+],
+[
+"k3",
+"b>t.15"
+],
+[
+"k4",
+"l>r.2"
+],
+[
+"k5",
+"r>l"
+],
+[
+"k6",
+"r.8>l.7"
+]
+]
+},
+{
+"id": "decide",
+"district": "behaviour",
+"title": "What happens to a message",
+"question": "When is a command ignored, refused, held or run?",
+"type": "graph",
+"scope": "The Computer",
+"share": true,
+"nodes": [
+[
+"q_msg",
+60,
+240,
+180,
+90
+],
+[
+"q_machine",
+330,
+230,
+220,
+110
+],
+[
+"q_verb",
+650,
+230,
+220,
+110
+],
+[
+"q_owner",
+970,
+230,
+220,
+110
+],
+[
+"q_paused",
+1290,
+230,
+260,
+110
+],
+[
+"o_ignore",
+320,
+500,
+220,
+90
+],
+[
+"o_refuse",
+660,
+500,
+220,
+90
+],
+[
+"q_allow",
+980,
+490,
+220,
+110
+],
+[
+"q_risky",
+1300,
+490,
+240,
+110
+],
+[
+"o_wait",
+1000,
+720,
+220,
+90
+],
+[
+"o_run",
+1310,
+720,
+220,
+90
+]
+],
+"edges": [
+[
+"f1",
+"r>l"
+],
+[
+"f2",
+"b>t.4"
+],
+[
+"f3",
+"r>l"
+],
+[
+"f4",
+"b>t.8"
+],
+[
+"f5",
+"r>l",
+{
+"l": [
+895,
+273
+]
+}
+],
+[
+"f6",
+"b>t.8",
+{
+"m": 430,
+"label": "yes, not owner",
+"l": [
+1020,
+420
+]
+}
+],
+[
+"f7",
+"r>l"
+],
+[
+"f8",
+"t>t",
+{
+"via": [
+[
+1420,
+185
+],
+[
+920,
+185
+],
+[
+920,
+470
+],
+[
+770,
+470
+]
+],
+"l": [
+1170,
+176
+],
+"label": "yes"
+}
+],
+[
+"f9",
+"b>t",
+{
+"m": 400
+}
+],
+[
+"f10",
+"l>r"
+],
+[
+"f11",
+"r>l"
+],
+[
+"f12",
+"b.3>t"
+],
+[
+"f13",
+"b.7>t"
+]
+],
+"legend": "● Status and help still answer while paused; other commands queue after this check"
+},
+{
+"id": "resolve",
+"district": "behaviour",
+"title": "Finding a project by name",
+"question": "How does a spoken name become a folder?",
+"type": "graph",
+"scope": "The Computer",
+"share": false,
+"nodes": [
+[
+"r_yaml",
+60,
+380,
+260,
+130
+],
+[
+"r_exact",
+470,
+380,
+280,
+130
+],
+[
+"r_fuzzy",
+900,
+380,
+280,
+130
+],
+[
+"r_which",
+490,
+185,
+240,
+90
+],
+[
+"r_use",
+490,
+680,
+240,
+90
+],
+[
+"r_none",
+1310,
+400,
+240,
+90
+]
+],
+"edges": [
+[
+"n1",
+"b>l"
+],
+[
+"n2",
+"r>l"
+],
+[
+"n3",
+"b>t"
+],
+[
+"n4",
+"t>b"
+],
+[
+"n5",
+"r>l"
+],
+[
+"n6",
+"b>r"
+],
+[
+"n7",
+"r>l"
+]
+]
+},
+{
+"id": "sm-approval",
+"district": "behaviour",
+"title": "Life of an approval",
+"question": "How does a code end?",
+"type": "graph",
+"scope": "Approval",
+"share": true,
+"nodes": [
+[
+"s_start",
+60,
+420,
+240,
+90
+],
+[
+"s_open",
+500,
+420,
+220,
+90
+],
+[
+"s_ok",
+1100,
+210,
+220,
+90
+],
+[
+"s_no",
+1100,
+420,
+220,
+90
+],
+[
+"s_exp",
+1100,
+640,
+220,
+90
+]
+],
+"edges": [
+[
+"a1",
+"r>l"
+],
+[
+"a2",
+"t>l"
+],
+[
+"a3",
+"r>l"
+],
+[
+"a4",
+"b>l"
+]
+]
+},
+{
+"id": "sm-task",
+"district": "behaviour",
+"title": "Life of a task",
+"question": "From idle to saved and back",
+"type": "graph",
+"scope": "Task",
+"share": false,
+"nodes": [
+[
+"t_none",
+120,
+400,
+240,
+100
+],
+[
+"t_active",
+660,
+400,
+240,
+100
+],
+[
+"t_wrapped",
+1240,
+400,
+240,
+100
+]
+],
+"edges": [
+[
+"tm1",
+"r>l"
+],
+[
+"tm2",
+"r.3>l.3"
+],
+[
+"tm3",
+"l.75>r.75"
+]
+],
+"notes": [
+[
+780,
+580,
+"A new task first wraps the one in hand",
+"middle"
+]
+]
+},
+{
+"id": "sm-hands",
+"district": "behaviour",
+"title": "Who holds the task job",
+"question": "Which desk takes a new task? Other commands do not check.",
+"type": "graph",
+"scope": "Hands role",
+"share": false,
+"nodes": [
+[
+"h_laptop",
+80,
+400,
+260,
+100
+],
+[
+"h_free",
+680,
+400,
+240,
+100
+],
+[
+"h_backup",
+1260,
+400,
+260,
+100
+]
+],
+"edges": [
+[
+"hm1",
+"l.3>r.3"
+],
+[
+"hm2",
+"r.75>l.75",
+{
+"label": "release or lapse",
+"l": [
+510,
+540
+]
+}
+],
+[
+"hm3",
+"r.3>l.3"
+],
+[
+"hm4",
+"l.75>r.75",
+{
+"label": "release or lapse",
+"l": [
+1090,
+540
+]
+}
+]
+]
+},
+{
+"id": "sm-conn",
+"district": "behaviour",
+"title": "Life of a room line",
+"question": "What happens when the line drops?",
+"type": "graph",
+"scope": "Room connection",
+"share": false,
+"nodes": [
+[
+"k_opening",
+180,
+300,
+260,
+100
+],
+[
+"k_live",
+800,
+300,
+240,
+100
+],
+[
+"k_backoff",
+800,
+620,
+240,
+100
+],
+[
+"k_fatal",
+1310,
+460,
+240,
+100
+]
+],
+"edges": [
+[
+"km1",
+"r>l"
+],
+[
+"km2",
+"b>t"
+],
+[
+"km3",
+"l>b"
+],
+[
+"km4",
+"t>t",
+{
+"via": [
+[
+310,
+200
+],
+[
+1490,
+200
+]
+]
+}
+],
+[
+"km5",
+"r>t.3"
+]
+]
+},
+{
+"id": "sm-desk",
+"district": "behaviour",
+"title": "Ready, working, paused",
+"question": "When will it refuse you?",
+"type": "graph",
+"scope": "The Computer",
+"share": false,
+"nodes": [
+[
+"p_ready",
+300,
+340,
+260,
+100
+],
+[
+"p_busy",
+1000,
+340,
+260,
+100
+],
+[
+"p_paused",
+300,
+680,
+260,
+100
+]
+],
+"edges": [
+[
+"pm1",
+"r.3>l.3"
+],
+[
+"pm2",
+"l.75>r.75"
+],
+[
+"pm3",
+"b.3>t.3",
+{
+"label": "pause",
+"l": [
+365,
+570,
+"end"
+]
+}
+],
+[
+"pm4",
+"t.7>b.7"
+]
+],
+"notes": [
+[
+800,
+825,
+"It also refuses: over 20 a minute, anything unlisted, a task while another desk holds the job",
+"middle"
+],
+[
+800,
+858,
+"While paused, status and help still answer",
+"middle"
+]
+]
+},
+{
+"id": "seq-wake",
+"district": "behaviour",
+"title": "Wake-up",
+"question": "What happens in the first seconds?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "wake"
+},
+{
+"id": "seq-task",
+"district": "behaviour",
+"title": "A task builds its room",
+"question": "Who does what after one sentence?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "task"
+},
+{
+"id": "seq-shot",
+"district": "behaviour",
+"title": "Show me",
+"question": "How does a picture reach your phone?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "shot"
+},
+{
+"id": "seq-commit",
+"district": "behaviour",
+"title": "Commit with your code",
+"question": "How is a risky action held?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "commit"
+},
+{
+"id": "seq-exec",
+"district": "behaviour",
+"title": "Any command, with your code",
+"question": "How is the one shell guarded?",
+"type": "seq",
+"scope": "One flow",
+"share": false,
+"flow": "exec"
+},
+{
+"id": "seq-relay",
+"district": "behaviour",
+"title": "The Builder asks permission",
+"question": "Can you approve the Builder from the phone?",
+"type": "seq",
+"scope": "One flow",
+"share": false,
+"flow": "relay"
+},
+{
+"id": "seq-pair",
+"district": "behaviour",
+"title": "Pairing and registration",
+"question": "How does it learn who you are?",
+"type": "seq",
+"scope": "One flow",
+"share": false,
+"flow": "pair"
+},
+{
+"id": "seq-handoff",
+"district": "behaviour",
+"title": "The handover",
+"question": "What happens when the desk program stops?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "handoff",
+"notes": [
+[
+800,
+842,
+"Only the job moves: waiting approvals, the queue and the active task stay on the first machine",
+"middle"
+]
+]
+},
+{
+"id": "seq-wrap",
+"district": "behaviour",
+"title": "Wrap and resume",
+"question": "How does tomorrow start where today ended?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "wrap"
+},
+{
+"id": "seq-life",
+"district": "behaviour",
+"title": "Ask the Assistant",
+"question": "How does a calendar request travel?",
+"type": "seq",
+"scope": "One flow",
+"share": true,
+"flow": "life"
+},
+{
+"id": "seq-connect",
+"district": "behaviour",
+"title": "Staying connected",
+"question": "How does it survive a dropped line?",
+"type": "seq",
+"scope": "One flow",
+"share": false,
+"flow": "connect"
+},
+{
+"id": "swim",
+"district": "behaviour",
+"title": "A commit, by lane",
+"question": "Whose move is it?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"phone",
+320,
+190,
+240,
+90
+],
+[
+"switch",
+320,
+360,
+240,
+90
+],
+[
+"grammar",
+320,
+530,
+220,
+90
+],
+[
+"approvals",
+700,
+530,
+220,
+90
+],
+[
+"actions",
+1080,
+530,
+220,
+90
+],
+[
+"projects",
+1080,
+720,
+240,
+90
+]
+],
+"edges": [
+[
+"w1",
+"b.3>t.3"
+],
+[
+"w2",
+"b>t"
+],
+[
+"w3",
+"r>l"
+],
+[
+"w4",
+"t>r",
+{
+"via": [
+[
+810,
+235
+]
+]
+}
+],
+[
+"w5",
+"r>l"
+],
+[
+"w6",
+"b>t"
+]
+],
+"zones": [
+{
+"label": "You",
+"x": 40,
+"y": 185,
+"w": 1520,
+"h": 120,
+"kind": "fill"
+},
+{
+"label": "Switch",
+"x": 40,
+"y": 345,
+"w": 1520,
+"h": 120,
+"kind": ""
+},
+{
+"label": "Computer",
+"x": 40,
+"y": 515,
+"w": 1520,
+"h": 120,
+"kind": "fill"
+},
+{
+"label": "Your machine",
+"x": 40,
+"y": 700,
+"w": 1520,
+"h": 130,
+"kind": ""
+}
+]
+},
+{
+"id": "mirror",
+"district": "behaviour",
+"title": "What reaches your phone",
+"question": "What is copied from a task room, and what stops a flood?",
+"type": "matrix",
+"table": "mirror",
+"scope": "Relay",
+"share": true
+},
+{
+"id": "jobs",
+"district": "behaviour",
+"title": "What runs on a schedule",
+"question": "When do the brief and the nudge fire?",
+"type": "matrix",
+"table": "jobs",
+"scope": "Scheduler",
+"share": true
+},
+{
+"id": "events",
+"district": "behaviour",
+"title": "What the screen hears",
+"question": "Which events exist, and what do they draw?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "events"
+},
+{
+"id": "failures",
+"district": "behaviour",
+"title": "Limits, retries and timeouts",
+"question": "What happens when something fails?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "failures"
+},
+{
+"id": "er",
+"district": "data",
+"title": "Stored data",
+"question": "What is written to disk, field by field?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"f_agents",
+60,
+200,
+300,
+150
+],
+[
+"f_owners",
+440,
+200,
+300,
+150
+],
+[
+"f_pairing",
+820,
+200,
+300,
+150
+],
+[
+"f_cursors",
+1200,
+200,
+340,
+200
+],
+[
+"f_active",
+60,
+500,
+390,
+250
+],
+[
+"f_wrap",
+600,
+500,
+390,
+250
+],
+[
+"f_shots",
+1150,
+560,
+340,
+100
+]
+],
+"edges": [
+[
+"er1",
+"r>l"
+],
+[
+"er2",
+"l>r",
+{
+"label": ""
+}
+]
+]
+},
+{
+"id": "dfd0",
+"district": "data",
+"title": "Data flow, level 0",
+"question": "What data crosses the outer edge?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"you",
+80,
+420,
+240,
+140
+],
+[
+"sys",
+680,
+420,
+260,
+140
+],
+[
+"switch",
+680,
+190,
+260,
+100
+],
+[
+"google",
+1290,
+420,
+240,
+140
+],
+[
+"mac",
+680,
+710,
+260,
+100
+]
+],
+"edges": [
+[
+"d01",
+"r.3>l.3"
+],
+[
+"d02",
+"l.75>r.75"
+],
+[
+"d03",
+"t>b"
+],
+[
+"d04",
+"r>l"
+],
+[
+"d05",
+"b>t"
+]
+]
+},
+{
+"id": "dfd1",
+"district": "data",
+"title": "Data flow, level 1",
+"question": "Which step writes what?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"grammar",
+60,
+380,
+220,
+100
+],
+[
+"approvals",
+470,
+240,
+220,
+100
+],
+[
+"actions",
+880,
+380,
+220,
+100
+],
+[
+"relay",
+880,
+660,
+220,
+100
+],
+[
+"f_active",
+1300,
+240,
+240,
+100,
+{
+"norows": true
+}
+],
+[
+"f_shots",
+1300,
+520,
+240,
+100
+]
+],
+"edges": [
+[
+"d11",
+"t>l"
+],
+[
+"d12",
+"r>l"
+],
+[
+"d13",
+"r>t"
+],
+[
+"d14",
+"r.3>l"
+],
+[
+"d15",
+"r.7>l"
+],
+[
+"d18",
+"b>t"
+]
+]
+},
+{
+"id": "datamap",
+"district": "data",
+"title": "Data map",
+"question": "How sensitive, how long, deleted by whom?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "datamap"
+},
+{
+"id": "api",
+"district": "data",
+"title": "Endpoints",
+"question": "What can be called, and what protects it?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "api"
+},
+{
+"id": "integrations",
+"district": "data",
+"title": "Integrations",
+"question": "What goes out, what comes back?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "integrations"
+},
+{
+"id": "identity",
+"district": "trust",
+"title": "Who proves what",
+"question": "How is each party recognised?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "identity"
+},
+{
+"id": "rights",
+"district": "trust",
+"title": "Who may do what",
+"question": "Where is each permission enforced?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "rights",
+"legend": "● allowed · ○ needs the owner’s code · ▲ weakly guarded · ✕ refused"
+},
+{
+"id": "threats",
+"district": "trust",
+"title": "Threats and controls",
+"question": "Which attacks are covered?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "threats",
+"legend": "● control exists · ▲ partial · ✕ missing"
+},
+{
+"id": "risk",
+"district": "trust",
+"title": "Risk heat map",
+"question": "Which findings matter most?",
+"type": "heat",
+"scope": "Whole product",
+"share": false,
+"items": [
+[
+"F1",
+2,
+1
+],
+[
+"F2",
+2,
+1
+],
+[
+"F8",
+2,
+1
+],
+[
+"F3",
+2,
+0
+],
+[
+"F6",
+2,
+0
+],
+[
+"F4",
+1,
+1
+],
+[
+"F5",
+1,
+1
+],
+[
+"F9",
+1,
+0
+],
+[
+"F13",
+0,
+1
+],
+[
+"F10",
+0,
+0
+],
+[
+"F7",
+0,
+2
+],
+[
+"F11",
+0,
+2
+],
+[
+"F12",
+0,
+2
+],
+[
+"F14",
+2,
+1
+]
+],
+"legend": "● Positions are judgement, not measurement"
+},
+{
+"id": "findings",
+"district": "trust",
+"title": "Findings and what to do",
+"question": "What does each risk code mean?",
+"type": "matrix",
+"table": "findings",
+"scope": "Whole product",
+"share": false
+},
+{
+"id": "secrets",
+"district": "trust",
+"title": "Where secrets live",
+"question": "Which secret is where, and who reads it?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "secrets"
+},
+{
+"id": "network",
+"district": "trust",
+"title": "Network and ports",
+"question": "What can be reached from where?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "network"
+},
+{
+"id": "setup",
+"district": "operations",
+"title": "From clone to running",
+"question": "What are the steps to first use?",
+"type": "graph",
+"scope": "Whole product",
+"share": true,
+"nodes": [
+[
+"su_boot",
+60,
+400,
+210,
+130
+],
+[
+"su_server",
+320,
+400,
+210,
+130
+],
+[
+"su_console",
+840,
+400,
+210,
+130
+],
+[
+"su_reg",
+580,
+400,
+210,
+130
+],
+[
+"su_pair",
+1100,
+400,
+180,
+130
+],
+[
+"su_up",
+1340,
+400,
+200,
+130
+]
+],
+"edges": [
+[
+"su0",
+"r>l"
+],
+[
+"su1",
+"r>l"
+],
+[
+"su2",
+"r>l"
+],
+[
+"su3",
+"r>l"
+],
+[
+"su4",
+"r>l"
+]
+]
+},
+{
+"id": "ci",
+"district": "operations",
+"title": "From change to user",
+"question": "How does a change reach someone?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"gh",
+60,
+300,
+220,
+110
+],
+[
+"ci_pr",
+390,
+300,
+220,
+110
+],
+[
+"ci_lint",
+720,
+300,
+220,
+110
+],
+[
+"ci_test",
+1050,
+300,
+220,
+110
+],
+[
+"ci_main",
+1340,
+300,
+200,
+110
+],
+[
+"ci_user",
+1320,
+620,
+240,
+110
+],
+[
+"ci_release",
+850,
+620,
+260,
+110
+],
+[
+"ci_live",
+420,
+620,
+260,
+110
+]
+],
+"edges": [
+[
+"ci1",
+"r>l"
+],
+[
+"ci2",
+"r>l"
+],
+[
+"ci3",
+"r>l"
+],
+[
+"ci4",
+"r>l",
+{
+"label": "merge"
+}
+],
+[
+"ci5",
+"b>t"
+],
+[
+"ci6",
+"b.2>t"
+],
+[
+"ci7",
+"b.2>t"
+]
+]
+},
+{
+"id": "observe",
+"district": "operations",
+"title": "Logs, checks and alerts",
+"question": "How would you know it broke?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "observe"
+},
+{
+"id": "spof",
+"district": "operations",
+"title": "Single points, backup, scale, cost",
+"question": "What is lost if one thing dies?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "spof"
+},
+{
+"id": "tests",
+"district": "operations",
+"title": "Tests",
+"question": "What is tested, and what is not?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "tests"
+},
+{
+"id": "repo",
+"district": "operations",
+"title": "Repository and ownership",
+"question": "Where does code live, and whose is it?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "repo"
+},
+{
+"id": "sizes",
+"district": "operations",
+"title": "Where the code is",
+"question": "Which modules are largest, and are they tested?",
+"type": "bars",
+"scope": "Whole product",
+"share": false,
+"data": "modules",
+"top": 18
+},
+{
+"id": "timelapse",
+"district": "operations",
+"title": "How it was built",
+"question": "In what order did files appear? Some were later removed.",
+"type": "time",
+"scope": "Whole product",
+"share": false
+},
+{
+"id": "ai",
+"district": "operations",
+"title": "The AI parts",
+"question": "What can each model do, and what holds it back?",
+"type": "matrix",
+"scope": "Whole product",
+"share": false,
+"table": "ai"
+},
+{
+"id": "deps",
+"district": "operations",
+"title": "Libraries",
+"question": "Which part needs which library?",
+"type": "graph",
+"scope": "Whole product",
+"share": false,
+"nodes": [
+[
+"connection",
+60,
+210,
+250,
+90
+],
+[
+"httpclient",
+440,
+210,
+250,
+90
+],
+[
+"contracts",
+820,
+210,
+250,
+90
+],
+[
+"hudserver",
+1200,
+210,
+250,
+90
+],
+[
+"dep_ws",
+60,
+380,
+250,
+80
+],
+[
+"dep_httpx",
+440,
+380,
+250,
+80
+],
+[
+"dep_pydantic",
+820,
+380,
+250,
+80
+],
+[
+"dep_fastapi",
+1200,
+380,
+250,
+80
+],
+[
+"adapters",
+440,
+560,
+250,
+90
+],
+[
+"scheduler",
+820,
+560,
+250,
+90
+],
+[
+"cli",
+1200,
+560,
+250,
+90
+],
+[
+"dep_playwright",
+60,
+740,
+250,
+80
+],
+[
+"dep_mss",
+440,
+740,
+250,
+80
+],
+[
+"dep_aps",
+820,
+740,
+250,
+80
+],
+[
+"dep_cli",
+1200,
+740,
+250,
+80
+],
+[
+"actions",
+60,
+560,
+250,
+90
+]
+],
+"edges": [
+[
+"p1",
+"b>t"
+],
+[
+"p2",
+"b>t"
+],
+[
+"p3",
+"b>t"
+],
+[
+"p4",
+"b>t"
+],
+[
+"p5",
+"b>t"
+],
+[
+"p6",
+"b>t"
+],
+[
+"p7",
+"b>t"
+],
+[
+"p8",
+"b>t"
+]
+]
+},
+{
+"id": "inv_env",
+"district": "operations",
+"title": "Settings, by name",
+"question": "Which variables does it read? Values are never shown.",
+"type": "matrix",
+"table": "inv_env",
+"scope": "Generated from the code",
+"share": false
+},
+{
+"id": "inv_surface",
+"district": "operations",
+"title": "Every call surface",
+"question": "Which operations, endpoints, routes and jobs exist?",
+"type": "matrix",
+"table": "inv_surface",
+"scope": "Generated from the code",
+"share": false
+},
+{
+"id": "inv_build",
+"district": "operations",
+"title": "Libraries, hosts, workflow",
+"question": "What does it depend on outside this repository?",
+"type": "matrix",
+"table": "inv_build",
+"scope": "Generated from the code",
+"share": false
+},
+{
+"id": "inv_work",
+"district": "operations",
+"title": "Scripts and tickets",
+"question": "What runs the project, and what was built?",
+"type": "matrix",
+"table": "inv_work",
+"scope": "Generated from the code",
+"share": false
+}
+],
+"floors": [
+{
+"name": "People",
+"items": [
+[
+"you",
+130,
+140
+],
+[
+"phone",
+330,
+140
+],
+[
+"teammate",
+530,
+140
+]
+]
+},
+{
+"name": "Apps",
+"items": [
+[
+"telegram",
+110,
+70
+],
+[
+"mattermost",
+320,
+70
+],
+[
+"hud",
+530,
+70
+],
+[
+"console",
+110,
+200
+],
+[
+"cli",
+320,
+200
+]
+]
+},
+{
+"name": "Services",
+"items": [
+[
+"switch",
+130,
+70
+],
+[
+"computer",
+340,
+70
+],
+[
+"assistant",
+540,
+70
+],
+[
+"n8n",
+540,
+200
+],
+[
+"concierge",
+110,
+200
+],
+[
+"builder",
+320,
+200
+]
+]
+},
+{
+"name": "Data and machine",
+"items": [
+[
+"mac",
+110,
+80
+],
+[
+"projects",
+320,
+80
+],
+[
+"f_active",
+530,
+80
+],
+[
+"f_agents",
+220,
+200
+],
+[
+"google",
+450,
+200
+]
+]
+}
+],
+"risers": [
+[
+"you",
+"telegram"
+],
+[
+"phone",
+"mattermost"
+],
+[
+"telegram",
+"switch"
+],
+[
+"hud",
+"computer"
+],
+[
+"console",
+"concierge"
+],
+[
+"computer",
+"mac"
+],
+[
+"computer",
+"projects"
+],
+[
+"n8n",
+"google"
+]
+],
+"assembly": "containers",
+"dwell": 6500
+}

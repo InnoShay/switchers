@@ -1,0 +1,6 @@
+# The Atlas keeps its own lint rules, apart from the product's.
+line-length = 200
+target-version = "py39"
+
+[lint]
+select = ["E9", "F"]

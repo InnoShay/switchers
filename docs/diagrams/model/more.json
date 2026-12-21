@@ -1,0 +1,1784 @@
+{
+"elements": {
+"goal_start": {
+"kind": "module",
+"name": "Start a session",
+"plain": "Open folder, apps, tabs, music",
+"status": "built",
+"evidence": [
+[
+"SPEC.md",
+"Problem (personal, everyday)"
+]
+]
+},
+"goal_task": {
+"kind": "module",
+"name": "Hand work to the team",
+"plain": "A plan and a room from one sentence",
+"status": "built",
+"evidence": [
+[
+"switch/instructions/concierge.md"
+]
+]
+},
+"goal_watch": {
+"kind": "module",
+"name": "Watch from the phone",
+"plain": "Plan, screenshots, receipts",
+"status": "built",
+"evidence": [
+[
+"roomservice/relay.py"
+]
+]
+},
+"goal_approve": {
+"kind": "module",
+"name": "Approve the risky",
+"plain": "Commit, push, commands",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py"
+]
+]
+},
+"goal_resume": {
+"kind": "module",
+"name": "Stop and resume",
+"plain": "Diary and boot state",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py"
+]
+]
+},
+"goal_calendar": {
+"kind": "module",
+"name": "Calendar and mail",
+"plain": "Block time, morning brief",
+"status": "partial",
+"evidence": [
+[
+"roomservice/agents/life.py"
+]
+]
+},
+"d_room": {
+"kind": "module",
+"name": "RoomInfo",
+"sub": "id, name, kind, conn_id",
+"plain": "A room",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/agent.py",
+"class RoomInfo"
+]
+]
+},
+"d_msg": {
+"kind": "module",
+"name": "MessagePayload",
+"sub": "sender, body, addressed",
+"plain": "A message",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/switch.py",
+"MessagePayload"
+]
+]
+},
+"d_cmd": {
+"kind": "module",
+"name": "Command",
+"sub": "verb, args, raw",
+"plain": "One instruction",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/grammar.py",
+"class Command"
+]
+]
+},
+"d_job": {
+"kind": "module",
+"name": "Job",
+"sub": "command, room, approved_by",
+"plain": "Work waiting its turn",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"class Job"
+]
+]
+},
+"d_appr": {
+"kind": "module",
+"name": "Approval",
+"sub": "code, cmd, expires_at",
+"plain": "A pending yes or no",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"class Approval"
+]
+]
+},
+"d_mission": {
+"kind": "module",
+"name": "MissionState",
+"sub": "slug, project, opened",
+"plain": "The task in hand",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"class MissionState"
+]
+]
+},
+"d_project": {
+"kind": "module",
+"name": "Project",
+"sub": "path, terminals, urls",
+"plain": "A folder and how to run it",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/config.py",
+"class Project"
+]
+]
+},
+"d_owner": {
+"kind": "module",
+"name": "Owner",
+"sub": "id, name, room",
+"plain": "A paired chat identity",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def add_owner"
+]
+]
+},
+"c_proto": {
+"kind": "module",
+"name": "ProtocolAgent",
+"sub": "contract",
+"plain": "What an agent must do",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/agent.py",
+"class ProtocolAgent"
+]
+],
+"rows": [
+"start, stop",
+"on_message",
+"reply, upload",
+"hq_rooms"
+]
+},
+"c_base": {
+"kind": "module",
+"name": "BaseProtocolAgent",
+"plain": "Shared plumbing",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/base.py",
+"class BaseProtocolAgent"
+]
+],
+"rows": [
+"watcher, http, bus",
+"_handle (dedupe)",
+"reply, upload, typing"
+]
+},
+"c_desk": {
+"kind": "module",
+"name": "DeskAgent",
+"plain": "The Computer",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"class DeskAgent"
+]
+],
+"rows": [
+"actions, approvals",
+"relay, ignition",
+"queue, lease loop",
+"set_frozen"
+]
+},
+"c_backup": {
+"kind": "module",
+"name": "BackupAgent",
+"plain": "The backup",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/backup.py",
+"class BackupAgent"
+]
+],
+"rows": [
+"poll_handoff",
+"newest_mission",
+"no wake-up"
+]
+},
+"c_life": {
+"kind": "module",
+"name": "LifeAgent",
+"plain": "The Assistant",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/life.py",
+"class LifeAgent"
+]
+],
+"rows": [
+"ask_n8n",
+"on_message",
+"brief"
+]
+},
+"c_adapter": {
+"kind": "module",
+"name": "OSAdapter",
+"plain": "Ways to touch the machine",
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/os.py",
+"class OSAdapter"
+]
+],
+"rows": [
+"macOS, Windows",
+"Linux, Dry",
+"open, run, photo, speak"
+]
+},
+"c_actions": {
+"kind": "module",
+"name": "DeskActions",
+"plain": "The verbs",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"class DeskActions"
+]
+],
+"rows": [
+"preflight",
+"execute",
+"boot, exec, shot"
+]
+},
+"contracts": {
+"kind": "module",
+"name": "Contracts",
+"plain": "Shared, frozen shapes",
+"sub": "contracts/",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/contracts/events.py"
+],
+[
+"SPEC.md",
+"Frozen contracts"
+]
+]
+},
+"dep_ws": {
+"kind": "external",
+"name": "websockets",
+"sub": "room lines",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"websockets"
+]
+]
+},
+"dep_httpx": {
+"kind": "external",
+"name": "httpx",
+"sub": "all HTTP",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"httpx"
+]
+]
+},
+"dep_pydantic": {
+"kind": "external",
+"name": "pydantic",
+"sub": "shapes, settings",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"pydantic"
+]
+]
+},
+"dep_fastapi": {
+"kind": "external",
+"name": "FastAPI, uvicorn",
+"sub": "HUD server",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"fastapi"
+]
+]
+},
+"dep_playwright": {
+"kind": "external",
+"name": "Playwright",
+"sub": "page photos",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"playwright"
+]
+]
+},
+"dep_mss": {
+"kind": "external",
+"name": "mss, Pillow",
+"sub": "screen photos",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"mss"
+]
+]
+},
+"dep_aps": {
+"kind": "external",
+"name": "APScheduler",
+"sub": "two jobs",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"apscheduler"
+]
+]
+},
+"dep_cli": {
+"kind": "external",
+"name": "typer, rich",
+"sub": "command line",
+"plain": "Library",
+"status": "built",
+"evidence": [
+[
+"pyproject.toml",
+"typer"
+]
+]
+},
+"gh": {
+"kind": "external",
+"name": "GitHub",
+"sub": "InnoShay/switchers, public",
+"plain": "Where the code lives",
+"status": "built",
+"evidence": [
+[
+"README.md",
+"github.com"
+]
+]
+},
+"ci_pr": {
+"kind": "gate",
+"name": "Pull request",
+"sub": "title RS-NN",
+"plain": "A proposed change",
+"status": "built",
+"evidence": [
+[
+".github/workflows/pr-title.yml"
+]
+]
+},
+"ci_lint": {
+"kind": "job",
+"name": "ruff check",
+"plain": "Style and errors",
+"status": "built",
+"evidence": [
+[
+".github/workflows/ci.yml",
+"ruff"
+]
+]
+},
+"ci_test": {
+"kind": "job",
+"name": "pytest, not live",
+"sub": "ubuntu, Python 3.12",
+"plain": "Tests",
+"status": "built",
+"evidence": [
+[
+".github/workflows/ci.yml",
+"pytest"
+]
+]
+},
+"ci_main": {
+"kind": "store",
+"name": "main",
+"plain": "The released code",
+"status": "built",
+"evidence": [
+[
+".github/workflows/ci.yml",
+"branches"
+]
+]
+},
+"ci_user": {
+"kind": "device",
+"name": "Fresh clone",
+"sub": "bash scripts/bootstrap.sh",
+"plain": "Someone installs it",
+"status": "built",
+"evidence": [
+[
+"scripts/bootstrap.sh"
+]
+]
+},
+"ci_release": {
+"kind": "gate",
+"name": "Release and rollback",
+"plain": "None exists",
+"sub": "no tags, no pipeline",
+"status": "planned",
+"evidence": [
+[
+".github/workflows/ci.yml"
+]
+]
+},
+"ci_live": {
+"kind": "job",
+"name": "Live tests",
+"plain": "Against a real server",
+"sub": "tests/live is empty",
+"status": "planned",
+"evidence": [
+[
+"tests/live/__init__.py"
+]
+]
+},
+"s_open": {
+"kind": "state",
+"name": "Open",
+"plain": "Waiting for you",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"def create"
+]
+]
+},
+"s_ok": {
+"kind": "state",
+"name": "Approved",
+"plain": "You said yes",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"def resolve"
+]
+]
+},
+"s_no": {
+"kind": "state",
+"name": "Declined",
+"plain": "You said no",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"def resolve"
+]
+]
+},
+"s_exp": {
+"kind": "state",
+"name": "Expired",
+"plain": "Too late",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py",
+"def sweep"
+]
+]
+},
+"s_start": {
+"kind": "state",
+"name": "Risky command",
+"plain": "Something risky is asked",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def preflight"
+]
+]
+},
+"t_none": {
+"kind": "state",
+"name": "No task",
+"plain": "Idle",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"class StateManager"
+]
+]
+},
+"t_active": {
+"kind": "state",
+"name": "Task active",
+"plain": "Working",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"def start_mission"
+]
+]
+},
+"t_wrapped": {
+"kind": "state",
+"name": "Wrapped",
+"plain": "Saved",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py",
+"def wrap"
+]
+]
+},
+"h_free": {
+"kind": "state",
+"name": "Unheld",
+"plain": "Nobody has the job",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/backup.py",
+"def poll_handoff"
+]
+]
+},
+"h_laptop": {
+"kind": "state",
+"name": "Held by Computer",
+"plain": "The Mac has the job",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def assume_hands"
+]
+]
+},
+"h_backup": {
+"kind": "state",
+"name": "Held by Backup",
+"plain": "The second machine has it",
+"status": "partial",
+"evidence": [
+[
+"roomservice/agents/backup.py",
+"def poll_handoff"
+]
+]
+},
+"k_opening": {
+"kind": "state",
+"name": "Connecting",
+"plain": "Opening the line",
+"status": "built",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"def _session"
+]
+]
+},
+"k_live": {
+"kind": "state",
+"name": "Live",
+"plain": "Receiving",
+"status": "built",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"def _on_state"
+]
+]
+},
+"k_backoff": {
+"kind": "state",
+"name": "Backing off",
+"plain": "Waiting to retry",
+"status": "built",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"BACKOFF"
+]
+]
+},
+"k_fatal": {
+"kind": "state",
+"name": "Stopped for good",
+"plain": "Needs a person",
+"status": "built",
+"evidence": [
+[
+"roomservice/switch/connection.py",
+"def _fatal"
+]
+]
+},
+"p_ready": {
+"kind": "state",
+"name": "Ready",
+"plain": "Accepting commands",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def submit"
+]
+]
+},
+"p_busy": {
+"kind": "state",
+"name": "Working",
+"plain": "Running one command",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def _run_job"
+]
+]
+},
+"p_paused": {
+"kind": "state",
+"name": "Paused",
+"plain": "Refusing new commands",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"FROZEN_OK"
+]
+]
+},
+"q_msg": {
+"kind": "gate",
+"name": "Message",
+"plain": "A message arrives",
+"status": "built",
+"shape": "decision",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def on_message"
+]
+]
+},
+"q_machine": {
+"kind": "decision",
+"name": "Auto-reply?",
+"plain": "Sent by a machine?",
+"status": "built",
+"evidence": [
+[
+"roomservice/relay.py",
+"def is_machine_message"
+]
+]
+},
+"q_verb": {
+"kind": "decision",
+"name": "A command?",
+"plain": "A command?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/grammar.py",
+"def command_lines"
+]
+]
+},
+"q_owner": {
+"kind": "decision",
+"name": "Owner only?",
+"plain": "Needs you?",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"OWNER_ONLY"
+]
+]
+},
+"q_paused": {
+"kind": "decision",
+"name": "Paused or too fast?",
+"plain": "Paused or too fast?",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def submit"
+]
+]
+},
+"q_allow": {
+"kind": "decision",
+"name": "On the list?",
+"plain": "Allowed?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def preflight"
+]
+]
+},
+"q_risky": {
+"kind": "decision",
+"name": "Risky?",
+"plain": "Risky?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def preflight"
+]
+]
+},
+"o_ignore": {
+"kind": "state",
+"name": "Ignored",
+"plain": "Nothing happens",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def on_message"
+]
+]
+},
+"o_refuse": {
+"kind": "state",
+"name": "⛔ Refused",
+"plain": "Refused, with the reason",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/receipts.py",
+"def refused"
+]
+]
+},
+"o_wait": {
+"kind": "state",
+"name": "Waits for code",
+"plain": "Waits for your code",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py"
+]
+]
+},
+"o_run": {
+"kind": "state",
+"name": "Run",
+"plain": "Runs",
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"def _worker"
+]
+]
+},
+"r_yaml": {
+"kind": "decision",
+"name": "In desk.yaml?",
+"plain": "Listed project?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def _find"
+]
+]
+},
+"r_exact": {
+"kind": "decision",
+"name": "Exact, prefix or inside a name?",
+"plain": "Name matches?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"def find"
+]
+]
+},
+"r_fuzzy": {
+"kind": "decision",
+"name": "Close spelling ≥ 0.75?",
+"plain": "Nearly matches?",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"FUZZY_MIN"
+]
+]
+},
+"r_use": {
+"kind": "state",
+"name": "Use it",
+"plain": "Open it",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py",
+"def _boot_project"
+]
+]
+},
+"r_which": {
+"kind": "state",
+"name": "❓ Which one?",
+"plain": "Asks which",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"class Ambiguous"
+]
+]
+},
+"r_none": {
+"kind": "state",
+"name": "⛔ No such project",
+"plain": "Says none",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/discover.py",
+"class NotFound"
+]
+]
+},
+"j_speak": {
+"kind": "module",
+"name": "Speak",
+"plain": "One sentence on the phone",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/ignition.py"
+]
+]
+},
+"j_boot": {
+"kind": "module",
+"name": "Desk wakes",
+"plain": "Editor, pages, music",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py"
+]
+]
+},
+"j_task": {
+"kind": "module",
+"name": "Room and plan",
+"plain": "The team is assembled",
+"status": "built",
+"evidence": [
+[
+"switch/instructions/concierge.md"
+]
+]
+},
+"j_watch": {
+"kind": "module",
+"name": "Watch",
+"plain": "Screenshots and receipts arrive",
+"status": "built",
+"evidence": [
+[
+"roomservice/relay.py"
+]
+]
+},
+"j_ok": {
+"kind": "module",
+"name": "Approve",
+"plain": "Commit needs your code",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/approvals.py"
+]
+]
+},
+"j_wrap": {
+"kind": "module",
+"name": "Wrap up",
+"plain": "A diary and boot state",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/state.py"
+]
+]
+},
+"j_resume": {
+"kind": "module",
+"name": "Resume",
+"plain": "Tomorrow, same place",
+"status": "built",
+"evidence": [
+[
+"roomservice/desk/actions.py"
+]
+]
+},
+"su_boot": {
+"kind": "job",
+"name": "bootstrap.sh",
+"plain": "Installs everything it can",
+"status": "built",
+"evidence": [
+[
+"scripts/bootstrap.sh"
+]
+]
+},
+"su_server": {
+"kind": "job",
+"name": "Switch server",
+"plain": "Starts it; you create a key",
+"status": "built",
+"evidence": [
+[
+"scripts/setup_switch_server.sh"
+]
+]
+},
+"su_console": {
+"kind": "job",
+"name": "Console setup",
+"plain": "Import templates, make agents, by hand",
+"status": "built",
+"evidence": [
+[
+"docs/SETUP.md"
+]
+]
+},
+"su_reg": {
+"kind": "job",
+"name": "register",
+"plain": "Our programs get keys",
+"status": "built",
+"evidence": [
+[
+"roomservice/cli.py"
+]
+]
+},
+"su_pair": {
+"kind": "job",
+"name": "pair",
+"plain": "You become the owner",
+"status": "built",
+"evidence": [
+[
+"roomservice/cli.py"
+]
+]
+},
+"su_up": {
+"kind": "job",
+"name": "up",
+"plain": "Everything starts",
+"status": "built",
+"evidence": [
+[
+"roomservice/cli.py"
+]
+]
+},
+"sys": {
+"kind": "program",
+"name": "RoomService",
+"plain": "Everything this repository runs",
+"status": "built",
+"evidence": [
+[
+"roomservice/cli.py",
+"def up"
+]
+]
+},
+"F10": {
+"kind": "gate",
+"name": "F10 Default password",
+"plain": "An example file ships a weak default",
+"status": "proposed",
+"evidence": [
+[
+".env.example"
+]
+],
+"audience": "internal"
+},
+"F13": {
+"kind": "gate",
+"name": "F13 No backups or alerts",
+"plain": "Nothing is backed up or watched",
+"status": "proposed",
+"evidence": [
+[
+"roomservice/log.py"
+]
+],
+"audience": "internal"
+},
+"agents": {
+"kind": "module",
+"name": "Agents",
+"plain": "Computer, backup, Assistant",
+"sub": "agents/",
+"code": true,
+"status": "built",
+"evidence": [
+[
+"roomservice/agents/desk.py",
+"DeskAgent"
+]
+]
+},
+"F14": {
+"kind": "gate",
+"name": "F14 Builder skips the codes",
+"plain": "The Builder can commit or run commands with no code",
+"status": "proposed",
+"audience": "internal",
+"evidence": [
+[
+"DECISIONS.md",
+"RS-13"
+]
+]
+}
+},
+"relations": {
+"g_start": {
+"from": "you",
+"to": "goal_start",
+"carries": ""
+},
+"g_task": {
+"from": "you",
+"to": "goal_task",
+"carries": ""
+},
+"g_watch": {
+"from": "you",
+"to": "goal_watch",
+"carries": ""
+},
+"g_approve": {
+"from": "you",
+"to": "goal_approve",
+"carries": ""
+},
+"g_resume": {
+"from": "you",
+"to": "goal_resume",
+"carries": ""
+},
+"g_cal": {
+"from": "you",
+"to": "goal_calendar",
+"carries": ""
+},
+"g_setup": {
+"from": "teammate",
+"to": "gh",
+"carries": "tickets, pull requests",
+"mode": "write"
+},
+"c1": {
+"from": "d_msg",
+"to": "d_cmd",
+"carries": "parses into",
+"mode": "data"
+},
+"c2": {
+"from": "d_cmd",
+"to": "d_job",
+"carries": "wrapped as",
+"mode": "data"
+},
+"c3": {
+"from": "d_job",
+"to": "d_appr",
+"carries": "waits on",
+"mode": "wait"
+},
+"c4": {
+"from": "d_msg",
+"to": "d_room",
+"carries": "arrives in",
+"mode": "data"
+},
+"c5": {
+"from": "d_job",
+"to": "d_project",
+"carries": "acts on",
+"mode": "data"
+},
+"c6": {
+"from": "d_project",
+"to": "d_mission",
+"carries": "tracked in",
+"mode": "data"
+},
+"c7": {
+"from": "d_owner",
+"to": "d_appr",
+"carries": "resolves",
+"mode": "wait"
+},
+"k1": {
+"from": "c_base",
+"to": "c_proto",
+"carries": "implements",
+"mode": "data"
+},
+"k2": {
+"from": "c_desk",
+"to": "c_base",
+"carries": "extends",
+"mode": "data"
+},
+"k3": {
+"from": "c_backup",
+"to": "c_desk",
+"carries": "extends",
+"mode": "data"
+},
+"k4": {
+"from": "c_life",
+"to": "c_base",
+"carries": "extends",
+"mode": "data"
+},
+"k5": {
+"from": "c_desk",
+"to": "c_actions",
+"carries": "owns",
+"mode": "data"
+},
+"k6": {
+"from": "c_actions",
+"to": "c_adapter",
+"carries": "uses",
+"mode": "data"
+},
+"p1": {
+"from": "connection",
+"to": "dep_ws",
+"carries": "",
+"mode": "data"
+},
+"p2": {
+"from": "httpclient",
+"to": "dep_httpx",
+"carries": "",
+"mode": "data"
+},
+"p3": {
+"from": "contracts",
+"to": "dep_pydantic",
+"carries": "",
+"mode": "data"
+},
+"p4": {
+"from": "hudserver",
+"to": "dep_fastapi",
+"carries": "",
+"mode": "data"
+},
+"p5": {
+"from": "actions",
+"to": "dep_playwright",
+"carries": "",
+"mode": "data"
+},
+"p6": {
+"from": "adapters",
+"to": "dep_mss",
+"carries": "",
+"mode": "data"
+},
+"p7": {
+"from": "scheduler",
+"to": "dep_aps",
+"carries": "",
+"mode": "data"
+},
+"p8": {
+"from": "cli",
+"to": "dep_cli",
+"carries": "",
+"mode": "data"
+},
+"ci1": {
+"from": "gh",
+"to": "ci_pr",
+"carries": "branch",
+"mode": "data"
+},
+"ci2": {
+"from": "ci_pr",
+"to": "ci_lint",
+"carries": "runs",
+"mode": "event"
+},
+"ci3": {
+"from": "ci_lint",
+"to": "ci_test",
+"carries": "then",
+"mode": "request"
+},
+"ci4": {
+"from": "ci_test",
+"to": "ci_main",
+"carries": "squash merge",
+"mode": "write"
+},
+"ci5": {
+"from": "ci_main",
+"to": "ci_user",
+"carries": "git clone",
+"mode": "data"
+},
+"ci6": {
+"from": "ci_main",
+"to": "ci_release",
+"carries": "missing",
+"mode": "error"
+},
+"ci7": {
+"from": "ci_test",
+"to": "ci_live",
+"carries": "not run",
+"mode": "error"
+},
+"a1": {
+"from": "s_start",
+"to": "s_open",
+"carries": "code made"
+},
+"a2": {
+"from": "s_open",
+"to": "s_ok",
+"carries": "owner: ok CODE"
+},
+"a3": {
+"from": "s_open",
+"to": "s_no",
+"carries": "owner: no CODE"
+},
+"a4": {
+"from": "s_open",
+"to": "s_exp",
+"carries": "5 minutes",
+"mode": "event"
+},
+"tm1": {
+"from": "t_none",
+"to": "t_active",
+"carries": "task <name>"
+},
+"tm2": {
+"from": "t_active",
+"to": "t_wrapped",
+"carries": "wrap",
+"mode": "write"
+},
+"tm3": {
+"from": "t_wrapped",
+"to": "t_active",
+"carries": "resume, then task"
+},
+"tm4": {
+"from": "t_active",
+"to": "t_active",
+"carries": ""
+},
+"hm1": {
+"from": "h_free",
+"to": "h_laptop",
+"carries": "assume_role"
+},
+"hm2": {
+"from": "h_laptop",
+"to": "h_free",
+"carries": "release, or lease lapses",
+"mode": "response"
+},
+"hm3": {
+"from": "h_free",
+"to": "h_backup",
+"carries": "backup polls",
+"mode": "event"
+},
+"hm4": {
+"from": "h_backup",
+"to": "h_free",
+"carries": "release, or lapse",
+"mode": "response"
+},
+"km1": {
+"from": "k_opening",
+"to": "k_live",
+"carries": "connection_state",
+"mode": "event"
+},
+"km2": {
+"from": "k_live",
+"to": "k_backoff",
+"carries": "socket closed",
+"mode": "error"
+},
+"km3": {
+"from": "k_backoff",
+"to": "k_opening",
+"carries": "0.5 to 10 s"
+},
+"km4": {
+"from": "k_opening",
+"to": "k_fatal",
+"carries": "401, 403, 404",
+"mode": "error"
+},
+"km5": {
+"from": "k_live",
+"to": "k_fatal",
+"carries": "4400, 4401, 4403, taken over",
+"mode": "error"
+},
+"pm1": {
+"from": "p_ready",
+"to": "p_busy",
+"carries": "next job"
+},
+"pm2": {
+"from": "p_busy",
+"to": "p_ready",
+"carries": "receipt posted",
+"mode": "response"
+},
+"pm3": {
+"from": "p_ready",
+"to": "p_paused",
+"carries": "pause, or S on screen",
+"mode": "wait"
+},
+"pm4": {
+"from": "p_paused",
+"to": "p_ready",
+"carries": "unpause",
+"mode": "response"
+},
+"f1": {
+"from": "q_msg",
+"to": "q_machine",
+"carries": ""
+},
+"f2": {
+"from": "q_machine",
+"to": "o_ignore",
+"carries": "yes",
+"mode": "error"
+},
+"f3": {
+"from": "q_machine",
+"to": "q_verb",
+"carries": "no"
+},
+"f4": {
+"from": "q_verb",
+"to": "o_ignore",
+"carries": "prose",
+"mode": "error"
+},
+"f5": {
+"from": "q_verb",
+"to": "q_owner",
+"carries": "yes"
+},
+"f6": {
+"from": "q_owner",
+"to": "o_refuse",
+"carries": "yes, not owner",
+"mode": "error"
+},
+"f7": {
+"from": "q_owner",
+"to": "q_paused",
+"carries": "fine"
+},
+"f8": {
+"from": "q_paused",
+"to": "o_refuse",
+"carries": "yes",
+"mode": "error"
+},
+"f9": {
+"from": "q_paused",
+"to": "q_allow",
+"carries": "no"
+},
+"f10": {
+"from": "q_allow",
+"to": "o_refuse",
+"carries": "no",
+"mode": "error"
+},
+"f11": {
+"from": "q_allow",
+"to": "q_risky",
+"carries": "yes"
+},
+"f12": {
+"from": "q_risky",
+"to": "o_wait",
+"carries": "yes",
+"mode": "wait"
+},
+"f13": {
+"from": "q_risky",
+"to": "o_run",
+"carries": "no",
+"mode": "write"
+},
+"n1": {
+"from": "r_yaml",
+"to": "r_use",
+"carries": "yes",
+"mode": "write"
+},
+"n2": {
+"from": "r_yaml",
+"to": "r_exact",
+"carries": "no"
+},
+"n3": {
+"from": "r_exact",
+"to": "r_use",
+"carries": "one match",
+"mode": "write"
+},
+"n4": {
+"from": "r_exact",
+"to": "r_which",
+"carries": "several",
+"mode": "wait"
+},
+"n5": {
+"from": "r_exact",
+"to": "r_fuzzy",
+"carries": "none"
+},
+"n6": {
+"from": "r_fuzzy",
+"to": "r_use",
+"carries": "one",
+"mode": "write"
+},
+"n7": {
+"from": "r_fuzzy",
+"to": "r_none",
+"carries": "none",
+"mode": "error"
+},
+"j0": {
+"from": "j_speak",
+"to": "j_boot",
+"carries": "",
+"mode": "request"
+},
+"j1": {
+"from": "j_boot",
+"to": "j_task",
+"carries": "",
+"mode": "request"
+},
+"j2": {
+"from": "j_task",
+"to": "j_watch",
+"carries": "",
+"mode": "request"
+},
+"j3": {
+"from": "j_watch",
+"to": "j_ok",
+"carries": "",
+"mode": "request"
+},
+"j4": {
+"from": "j_ok",
+"to": "j_wrap",
+"carries": "",
+"mode": "request"
+},
+"j5": {
+"from": "j_wrap",
+"to": "j_resume",
+"carries": "",
+"mode": "request"
+},
+"su0": {
+"from": "su_boot",
+"to": "su_server",
+"carries": "",
+"mode": "request"
+},
+"su1": {
+"from": "su_server",
+"to": "su_reg",
+"carries": "",
+"mode": "request"
+},
+"su2": {
+"from": "su_reg",
+"to": "su_console",
+"carries": "",
+"mode": "request"
+},
+"su3": {
+"from": "su_console",
+"to": "su_pair",
+"carries": "",
+"mode": "request"
+},
+"su4": {
+"from": "su_pair",
+"to": "su_up",
+"carries": "",
+"mode": "request"
+},
+"d01": {
+"from": "you",
+"to": "sys",
+"carries": "tasks, codes",
+"mode": "request"
+},
+"d02": {
+"from": "sys",
+"to": "you",
+"carries": "receipts, photos",
+"mode": "response"
+},
+"d03": {
+"from": "sys",
+"to": "switch",
+"carries": "messages, roles",
+"mode": "write"
+},
+"d04": {
+"from": "sys",
+"to": "google",
+"carries": "events, drafts",
+"mode": "write"
+},
+"d05": {
+"from": "sys",
+"to": "mac",
+"carries": "actions",
+"mode": "write"
+},
+"d11": {
+"from": "grammar",
+"to": "approvals",
+"carries": "risky command",
+"mode": "wait"
+},
+"d12": {
+"from": "grammar",
+"to": "actions",
+"carries": "safe command",
+"mode": "request"
+},
+"d13": {
+"from": "approvals",
+"to": "actions",
+"carries": "approved",
+"mode": "request"
+},
+"d14": {
+"from": "actions",
+"to": "f_active",
+"carries": "what was opened",
+"mode": "write"
+},
+"d15": {
+"from": "actions",
+"to": "f_shots",
+"carries": "photos",
+"mode": "write"
+},
+"d17": {
+"from": "approvals",
+"to": "f_owners",
+"carries": "who may",
+"mode": "data"
+},
+"d18": {
+"from": "actions",
+"to": "relay",
+"carries": "replies",
+"mode": "event"
+},
+"er1": {
+"from": "f_active",
+"to": "f_wrap",
+"carries": "wrap writes",
+"mode": "write"
+},
+"er2": {
+"from": "f_pairing",
+"to": "f_owners",
+"carries": "creates",
+"mode": "write"
+},
+"w1": {
+"from": "phone",
+"to": "switch",
+"carries": "\"commit\"",
+"mode": "request"
+},
+"w2": {
+"from": "switch",
+"to": "grammar",
+"carries": "addressed",
+"mode": "event"
+},
+"w3": {
+"from": "grammar",
+"to": "approvals",
+"carries": "risky",
+"mode": "wait"
+},
+"w4": {
+"from": "approvals",
+"to": "phone",
+"carries": "code?",
+"mode": "wait"
+},
+"w5": {
+"from": "approvals",
+"to": "actions",
+"carries": "ok",
+"mode": "write"
+},
+"w6": {
+"from": "actions",
+"to": "projects",
+"carries": "git commit",
+"mode": "write"
+},
+"assistant_google": {
+"from": "assistant",
+"to": "google",
+"carries": "via n8n",
+"mode": "write"
+},
+"hudserver_computer": {
+"from": "hudserver",
+"to": "computer",
+"carries": "pause",
+"mode": "request"
+}
+}
+}
