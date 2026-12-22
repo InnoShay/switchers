@@ -519,9 +519,9 @@
 {
 "from": "f_pairing",
 "to": "computer",
-"label": "gap: code stays valid until it expires",
-"plain": "Gap: the code still works",
-"type": "error"
+"label": "the code file is deleted on first use",
+"plain": "The code stops working",
+"type": "ok"
 }
 ]
 },
@@ -653,8 +653,8 @@
 {
 "from": "concierge",
 "to": "computer",
-"label": "commit (code), say, close all (second code; closes nothing after wrap)",
-"plain": "Saves with your yes; apps stay open",
+"label": "commit (code), say, close all (second code)",
+"plain": "Saves with your yes; apps can still be closed",
 "type": "wait"
 },
 {
