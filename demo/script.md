@@ -9,7 +9,7 @@ Shot by shot, adapted to what exists in the repo today (SPEC §21). Phone left (
 - [ ] `uv run roomservice up` is running on the demo machine (not `--dry-run`), HUD open fullscreen (`F`), sound unmuted (`M` toggles), captions off (`C` toggles; `?captions` in the URL turns them on).
 - [ ] Second terminal ready for the handoff, same Mac: `ROOMSERVICE_DESK_CONFIG=<path to a desk file with machine_name: backup> uv run roomservice backup` (see DECISIONS.md RS-12). Do not start it until the handoff shot.
 - [ ] Warm the Planner: send one throwaway message in the main chat (for example "hello") and wait for the reply, so the first real task is not a cold start. Delete or ignore it in the edit.
-- [ ] Owner is paired on both surfaces (`@computer pair <code>` from Telegram and Mattermost). `@computer status` answers in the main chat.
+- [ ] Owner is paired on both surfaces (`@computer pair <code>` from Telegram and Mattermost, a fresh `roomservice pair` code for each). `@computer status` answers in the main chat.
 - [ ] `~/roomservice-workspace/projects/volt` is clean (`git status`), dev server port 5173 is free, no leftover `task-volt-waitlist` (or old `mission-volt-waitlist`) room from a rehearsal (archive it).
 - [ ] Music: Spotify signed in, the playlist in `config/desk.yaml` plays, system volume at a level the mic can pick up under the voice. macOS Focus shortcuts "RoomService Focus On" and "RoomService Focus Off" exist and work (run each once from the Shortcuts app).
 - [ ] Voice: `uv run roomservice say "Evening. Booting Volt."` sounds right at the recording volume (voice name and rate are in `config/desk.yaml`).

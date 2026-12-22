@@ -458,7 +458,7 @@ For `concierge`, `builder`, `scout`: **Who can talk to your agent → Me and my 
 8. Run `uv run roomservice doctor` → it lists every room the desk sees; confirm both HQ names match `ROOMSERVICE_HQ_ROOMS` (use room UUIDs there if names differ).
 
 ### 9.5 Pairing (RS-07 implements; owner does once per surface)
-`uv run roomservice pair` prints a 6-digit code valid 10 min and waits. From **each** surface (Mattermost and Telegram) post in an HQ room: `@hands pair 482913`. Desk stores `{sender, sender_name, room_name}` in `~/.roomservice/owners.json`, replies `🔐 paired · <sender_name> on <room name>`. Only paired sender ids can: trigger ignition, approve (`ok/no`), `freeze/unfreeze`, `pair` again. Agents can never pair (reject if sender is any agent in `list_participants`).
+`uv run roomservice pair` prints a single-use 6-digit code valid 10 min and waits. Post it in an HQ room: `@hands pair 482913`; repeat with a new code for **each** surface (Mattermost and Telegram). Desk stores `{sender, sender_name, room_name}` in `~/.roomservice/owners.json`, replies `🔐 paired · <sender_name> on <room name>`. Only paired sender ids can: trigger ignition, approve (`ok/no`), `freeze/unfreeze`, `pair` again. Agents can never pair (reject if sender is any agent in `list_participants`).
 
 ---
 
@@ -1012,7 +1012,7 @@ services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:latest
     restart: unless-stopped
-    ports: ["5678:5678"]
+    ports: ["127.0.0.1:5678:5678"]
     environment:
       - N8N_HOST=localhost
       - N8N_PORT=5678

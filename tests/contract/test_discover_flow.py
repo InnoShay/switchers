@@ -1,6 +1,7 @@
 """RS-07: `boot <newdir>` where the directory is created while the desk is running."""
 
 import json
+from dataclasses import replace
 
 from roomservice import store
 from roomservice.agents.desk import DeskAgent, add_owner
@@ -35,7 +36,13 @@ async def test_boot_directory_created_during_test(
         (app / "package.json").write_text(json.dumps({"scripts": {"dev": "vite"}}))
         await wait_for(lambda: any("no project called nope-nothing" in b for b in bodies(fake)))
         got = bodies(fake)
-        assert any(b.startswith("✅ boot brandnew · editor, 1 terminal") for b in got)
+        assert any("approval needed · boot brandnew: runs npm install" in b for b in got)
+        assert not [c for c in adapter.calls if c[0] == "open_terminal"]
+        (ap,) = agent.approvals.open_approvals()
+        ap_room = agent._room_for(ap.room_id)
+        agent._put(replace(ap.payload, room=ap_room, approved_by="owner"))
+        await agent.drain()
+        assert any(b.startswith("✅ approved by owner · editor, 1 terminal") for b in bodies(fake))
         assert ("open_terminal", (str(app), "npm run dev", "dev")) in adapter.calls
     finally:
         await agent.stop()

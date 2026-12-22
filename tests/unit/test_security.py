@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from roomservice import store
 from roomservice.agents.base import owner_ids
@@ -478,3 +479,9 @@ async def test_windows_adapter_cannot_be_talked_into_a_shell(monkeypatch):
     await a.speak("x’; calc; ‘y it's", "v", 190)
     script = seen[1][-1]
     assert "x’’; calc; ‘‘y it''s" in script
+
+
+def test_n8n_is_published_on_loopback_only():
+    compose = Path(__file__).parents[2] / "infra" / "docker-compose.n8n.yml"
+    ports = yaml.safe_load(compose.read_text())["services"]["n8n"]["ports"]
+    assert ports and all(p.startswith("127.0.0.1:") for p in ports)

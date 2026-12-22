@@ -113,6 +113,7 @@ class Job:
     sender_name: str = ""
     approved_by: str | None = None
     also_room: RoomInfo | None = None  # where the owner answered an approval (mirrored result)
+    pin: str | None = None  # see ActionContext.pin
 
 
 class _Roles(RoleOps):
@@ -412,8 +413,9 @@ class DeskAgent(BaseProtocolAgent):
         async def upload(png: bytes, filename: str, caption: str) -> None:
             await self.upload(room, png, filename, caption, job.thread_id)
 
+        approved = job.approved_by is not None
         ctx = ActionContext(
-            room, job.thread_id, job.sender_name, upload, job.approved_by is not None
+            room, job.thread_id, job.sender_name, upload, approved, job.pin if approved else None
         )
         pending: str | None = None
         res: ActionResult
@@ -423,6 +425,7 @@ class DeskAgent(BaseProtocolAgent):
                 if job.approved_by is None:
                     approval_text, project = self.actions.preflight(cmd)
                 if approval_text:
+                    job.pin = self.actions.run_pin(cmd)
                     ap = self.approvals.create(approval_text, room.id, payload=job)
                     pending = receipts.approval_needed(
                         approval_text, project, ap.code, self.cfg.limits.approval_ttl_s
@@ -431,7 +434,7 @@ class DeskAgent(BaseProtocolAgent):
                 else:
                     res = await self.actions.execute(cmd, ctx)
             except Refuse as e:
-                res = ActionResult(False, reason=str(e))
+                res = ActionResult(False, reason=str(e), text=getattr(e, "text", None))
         secs = time.monotonic() - t0
         summary = res.summary if res.ok else res.reason
         self.bus.publish(
@@ -504,6 +507,7 @@ class DeskAgent(BaseProtocolAgent):
                     orig.sender_name,
                     approved_by=msg.sender_name,
                     also_room=room,
+                    pin=orig.pin,
                 )
             )
         # "expired" is announced by _on_approval_close
@@ -586,6 +590,7 @@ class DeskAgent(BaseProtocolAgent):
                 pairing_path().unlink(missing_ok=True)
             await refuse("bad or expired pairing code (run `uv run roomservice pair`)")
             return
+        pairing_path().unlink(missing_ok=True)  # single use: burn before anything can await
         add_owner(msg.sender, msg.sender_name, room.name)
         self._pair_fails = 0
         await self._safe_reply(room, receipts.paired(msg.sender_name, room.name), msg.thread_id)

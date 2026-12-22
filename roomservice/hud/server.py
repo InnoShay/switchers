@@ -29,6 +29,12 @@ def _origin_ok(origin: str | None) -> bool:
     return (urlparse(origin).hostname or "") in LOOPBACK
 
 
+def _same_origin(origin: str | None, host: str | None) -> bool:
+    """For state-changing requests: the Origin must be present and be this HUD itself, so
+    neither a header-less caller nor a page on another localhost port gets through."""
+    return bool(origin) and urlparse(origin).netloc == host and _origin_ok(origin)
+
+
 def create_app() -> FastAPI:
     app = FastAPI(title="RoomService HUD", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -52,7 +58,8 @@ def create_app() -> FastAPI:
     @app.post("/api/freeze")
     async def freeze(request: Request) -> dict:
         host = request.client.host if request.client else ""
-        if host not in LOOPBACK or not _origin_ok(request.headers.get("origin")):
+        origin, served = request.headers.get("origin"), request.headers.get("host")
+        if host not in LOOPBACK or not _same_origin(origin, served):
             raise HTTPException(403, "loopback only")
         try:
             body = await request.json()

@@ -147,17 +147,17 @@ def _load_cfg(settings):
 
 @app.command()
 def pair() -> None:
-    """Print a 6-digit pairing code (10 min) and wait for owners to pair from chat."""
+    """Print a single-use 6-digit pairing code (10 min) and wait for the owner to use it."""
     import time
 
     from roomservice.agents.desk import PAIR_TTL_S, load_owners, new_pairing_code
 
     code = new_pairing_code()
-    console.print(f"Pairing code: [bold]{code}[/bold]  (valid {PAIR_TTL_S // 60} min)")
     console.print(
-        "From each surface (Mattermost and Telegram) post in an HQ room: "
-        f"[bold]@hands pair {code}[/bold]"
+        f"Pairing code: [bold]{code}[/bold]  (single use, valid {PAIR_TTL_S // 60} min)"
     )
+    console.print(f"Post in an HQ room: [bold]@hands pair {code}[/bold]")
+    console.print("One code pairs one surface. Run this again for the next one.")
     console.print("Waiting... Ctrl-C when done.")
     seen = {(o["sender"], o.get("room_name")) for o in load_owners()}
     end = time.time() + PAIR_TTL_S
@@ -170,6 +170,7 @@ def pair() -> None:
                     console.print(
                         f"[green]paired[/green] {o.get('sender_name')} on {o.get('room_name')}"
                     )
+                    return
             time.sleep(1)
     except KeyboardInterrupt:
         pass
