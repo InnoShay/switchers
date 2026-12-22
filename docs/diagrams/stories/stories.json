@@ -266,10 +266,10 @@
 },
 {
 "view": "risk",
-"caption": "The sharpest gap: opening a folder can run its scripts with no code.",
+"caption": "Folder scripts now wait for your code. The sharpest open gap is a Builder that skips the codes.",
 "notes": "",
 "focus": [
-"F1"
+"F14"
 ]
 },
 {
@@ -347,7 +347,7 @@
 },
 {
 "view": "roadmap",
-"caption": "Close the gaps first: script approval, pairing code, owner check, leftover servers.",
+"caption": "Close the gaps first: an owner check, leftover servers, command output, the Builder.",
 "notes": ""
 },
 {
@@ -593,9 +593,8 @@
 "caption": "Three high-impact gaps deserve work first.",
 "notes": "",
 "focus": [
-"F1",
-"F2",
-"F8"
+"F8",
+"F14"
 ]
 },
 {
@@ -605,7 +604,7 @@
 },
 {
 "view": "seq-pair",
-"caption": "A pairing code stays valid for ten minutes, even after use.",
+"caption": "A pairing code works once. Run pair again for each chat app.",
 "notes": "",
 "edges": [
 "pair.7"

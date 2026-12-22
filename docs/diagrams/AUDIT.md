@@ -46,7 +46,7 @@ behaviour is **not** verified here; diagrams show only what our code sends and r
 | Demo app "Volt" | small Vite page the demo edits | `demo/volt/` |
 
 ## Stored data (files under `~/.roomservice`, no database)
-`agents.json` (agent keys, 600), `owners.json` (paired senders, 600), `pairing.json` (code, 600),
+`agents.json` (agent keys, 600), `owners.json` (paired senders, 600), `pairing.json` (code, 600, deleted on first use),
 `cursors.json` (per room position), `state/active.json`, `state/<slug>.json`, `shots/*.png`,
 `logs/runtime.jsonl`. In memory only: open approvals, work queue, what was opened, booted projects.
 Nothing deletes shots, logs or state files (no retention code anywhere).
@@ -61,11 +61,11 @@ Ops used: `list_rooms`, `connect_to_room`, `post_message`, `read_context`, `list
 ## Findings (read from code unless marked; none reproduced against a live server)
 | # | Severity | Finding | Evidence |
 |---|---|---|---|
-| F1 | High | `boot <folder>`, `task` and `resume` run `npm install` and the folder's dev script **without approval**. The Builder writes those files and may command the Computer. README says anything else needs a code. | `desk/actions.py:_start_dev`, `agents/desk.py:OWNER_ONLY` |
-| F2 | High | A pairing code stays usable after the first pairing until its 10 minutes end. Anyone non-agent who reads it in the main chat can pair as owner, if Switch delivers their message. | `agents/desk.py:_pair` (no unlink on success), DECISIONS RS-07 |
+| F1 | FIXED 2026-12-22 (pull request 37) | `boot <folder>`, `task` and `resume` run `npm install` and the folder's dev script **without approval**. The Builder writes those files and may command the Computer. README says anything else needs a code. | `desk/actions.py:_start_dev`, `agents/desk.py:OWNER_ONLY` |
+| F2 | FIXED 2026-12-22 (pull request 37) | A pairing code stays usable after the first pairing until its 10 minutes end. Anyone non-agent who reads it in the main chat can pair as owner, if Switch delivers their message. | `agents/desk.py:_pair` (no unlink on success), DECISIONS RS-07 |
 | F3 | Medium | Only `ok`, `no`, pause, unpause, `exec` check ownership in our code. Everything else relies on Switch's addressing setting, which `register` no longer sets (server default). | `agents/desk.py:_dispatch`, `cli.py:_register_all` |
 | F4 | Medium, inferred | Relay and agent detection match sender names (`concierge`, `builder`…). README asks the owner to rename display names to Planner, Builder, Computer… If Switch sends display names, plan mirroring and `desk-*` filtering stop. Unconfirmed: what `sender_name` carries. | `agents/base.py:resolve_agent_key`, `relay.py:_observe`, `relay.py:is_machine_message` |
-| F5 | Medium | n8n is published on all network interfaces (`5678:5678`), image `latest`, secure cookie off. | `infra/docker-compose.n8n.yml` |
+| F5 | FIXED 2026-12-22 (pull request 37) | n8n is published on all network interfaces (`5678:5678`), image `latest`, secure cookie off. | `infra/docker-compose.n8n.yml` |
 | F6 | Medium, inferred | Unread mail text reaches a model that can create calendar events and drafts. No filter between. | `n8n/life.workflow.json` |
 | F7 | Medium | Dev servers started for discovered projects are never stopped. | `desk/actions.py:bg_procs` |
 | F8 | Low | An approved `exec` posts the last 15 output lines to chat, unredacted. | `desk/actions.py:_v_exec` |
@@ -115,7 +115,7 @@ adapters (tested by mocks only). Planned: submission items in SPEC §26. Propose
 
 ## Product bugs found by the truth review (not fixed; product code is untouched)
 
-- `wrap` forgets what was opened, so a following `close all` closes 0 apps (`desk/actions.py`, `_v_wrap`). Confirmed by reading.
-- The HUD pause route accepts a missing Origin or any localhost page (`hud/server.py`, `_origin_ok`). Confirmed by reading.
+- FIXED (pull request 37): `wrap` now keeps what was opened, so a following `close all` works. Was: closes 0 apps.
+- FIXED (pull request 37): `/api/freeze` needs the HUD's own Origin. A local program can still send that header.
 - Reported by the reviewer, not re-checked: an approved commit or push picks its folder when it runs, not when approved;
   the pairing failure counter is not reset after a code is burned.

@@ -184,10 +184,7 @@
 "console",
 "ai"
 ],
-"onFailure": "The code is not changed.",
-"risks": [
-"F1"
-]
+"onFailure": "The code is not changed."
 },
 "scout": {
 "kind": "agent",
@@ -261,7 +258,6 @@
 "onFailure": "The Computer does nothing on the Mac; the Console agents keep working. A running backup can take the hands role.",
 "dive": "desk",
 "risks": [
-"F1",
 "F3"
 ]
 },
@@ -335,7 +331,6 @@
 ],
 "onFailure": "The Assistant answers that it is unreachable. Everything else works.",
 "risks": [
-"F5",
 "F6"
 ]
 },
@@ -529,7 +524,7 @@
 "plain": "Opens any folder by name",
 "sub": "desk/discover.py",
 "code": true,
-"does": "Matches a name to a folder, detects how to run it, installs missing packages and starts its dev script.",
+"does": "Matches a name to a folder, detects how to run it. For a folder not in desk.yaml it asks for your code before installing or starting anything.",
 "status": "built",
 "owner": "Yash",
 "evidence": [
@@ -540,10 +535,13 @@
 [
 "roomservice/desk/actions.py",
 "_start_dev"
+],
+[
+"roomservice/desk/actions.py",
+"_untrusted_run"
 ]
 ],
 "risks": [
-"F1",
 "F7"
 ]
 },
@@ -945,9 +943,6 @@
 "plain_rows": [
 "six digits",
 "when it dies"
-],
-"risks": [
-"F2"
 ]
 },
 "f_cursors": {
@@ -1109,34 +1104,6 @@
 ]
 ]
 },
-"F1": {
-"kind": "gate",
-"name": "F1 Folder runs unapproved",
-"plain": "Opening a folder runs its scripts without a code",
-"does": "boot, task and resume install packages and run the dev script of any folder under the projects root. The Builder writes those files and may command the Computer.",
-"status": "proposed",
-"audience": "internal",
-"evidence": [
-[
-"roomservice/desk/actions.py",
-"_start_dev"
-]
-]
-},
-"F2": {
-"kind": "gate",
-"name": "F2 Pairing code reusable",
-"plain": "A pairing code works more than once",
-"does": "The code is not deleted after a successful pairing; anyone non-agent who reads it within 10 minutes can pair.",
-"status": "proposed",
-"audience": "internal",
-"evidence": [
-[
-"roomservice/agents/desk.py",
-"def _pair"
-]
-]
-},
 "F3": {
 "kind": "gate",
 "name": "F3 One gate against strangers",
@@ -1166,18 +1133,6 @@
 [
 "roomservice/agents/base.py",
 "def resolve_agent_key"
-]
-]
-},
-"F5": {
-"kind": "gate",
-"name": "F5 n8n open to the LAN",
-"plain": "The automation port is open to the network",
-"status": "proposed",
-"audience": "internal",
-"evidence": [
-[
-"infra/docker-compose.n8n.yml"
 ]
 ]
 },

@@ -88,7 +88,7 @@
 "rows": [
 [
 "boot · resume · task",
-"Open a project (may run its scripts)",
+"Open a project (a folder not in desk.yaml asks for a code first)",
 "–",
 "–"
 ],
@@ -199,7 +199,7 @@
 [
 "Open any project folder",
 "Built",
-"Tests; see risk on unapproved scripts"
+"Tests; a folder not in desk.yaml needs a code"
 ],
 [
 "Approved shell commands",
@@ -581,7 +581,7 @@
 "Pairing code",
 "Secret",
 "valid 10 minutes",
-"5 wrong tries; an expired file stays"
+"deleted on first use; 5 wrong tries; an expired file stays"
 ],
 [
 "Screenshots",
@@ -659,7 +659,7 @@
 "POST /api/freeze",
 "this repo",
 "{on}",
-"loopback + Origin"
+"loopback + same Origin"
 ],
 [
 "WS /ws",
@@ -826,7 +826,7 @@
 "●",
 "▲",
 "▲",
-"Switch addressing only"
+"code for a folder not in desk.yaml; else Switch addressing"
 ],
 [
 "ok / no a code",
@@ -868,7 +868,7 @@
 "●",
 "▲",
 "✕",
-"any program or localhost page on this machine"
+"the HUD's own page; a local program can still fake the header"
 ],
 [
 "Builder commits or runs shell by itself",
@@ -904,8 +904,8 @@
 ],
 [
 "Spoofing: a stranger pairs",
-"6-digit code, 5 tries, main chat only; code stays reusable",
-"▲"
+"single-use 6-digit code, 5 tries, main chat only",
+"●"
 ],
 [
 "Tampering: chat text reaches a shell",
@@ -914,8 +914,8 @@
 ],
 [
 "Tampering: a project's own scripts run",
-"no approval on boot",
-"✕"
+"a folder not in desk.yaml needs a code; desk.yaml projects do not",
+"▲"
 ],
 [
 "Repudiation: who approved?",
@@ -1068,7 +1068,7 @@
 [
 "5678",
 "n8n",
-"every interface ▲"
+"127.0.0.1 only (a running container needs recreating)"
 ],
 [
 "5173",
@@ -1296,16 +1296,6 @@
 ],
 "rows": [
 [
-"Approval (or trust list) before running a folder's scripts",
-"Proposed",
-"this audit, F1"
-],
-[
-"Delete the pairing code after use",
-"Proposed",
-"this audit, F2"
-],
-[
 "Own owner check for ordinary commands",
 "Proposed",
 "this audit, F3"
@@ -1375,6 +1365,14 @@
 [
 "Desk ignores auto-replies",
 "a 240-message loop happened once"
+],
+[
+"A new folder's scripts need a code",
+"agents can write those files"
+],
+[
+"A pairing code works once",
+"one code, one chat app"
 ]
 ]
 },
@@ -1482,7 +1480,7 @@
 ],
 [
 "The screen",
-"being on this machine; a localhost or missing Origin",
+"being on this machine, with the HUD's own Origin",
 "HUD server",
 "pause and unpause"
 ],
@@ -1599,14 +1597,6 @@
 ],
 "rows": [
 [
-"F1 opening a folder runs its scripts",
-"ask for a code, or keep a trust list"
-],
-[
-"F2 pairing code works twice",
-"delete it after use"
-],
-[
 "F3 only Switch keeps strangers out",
 "check the owner in the desk too"
 ],
@@ -1617,10 +1607,6 @@
 [
 "F14 Builder skips the codes",
 "turn bypass off once approvals relay"
-],
-[
-"F5 n8n open to the network",
-"bind to 127.0.0.1"
 ],
 [
 "F6 mail text can steer the model",
@@ -1637,6 +1623,10 @@
 [
 "F13 no backups or alerts",
 "back up the home folder and volumes"
+],
+[
+"Fixed on 2026-12-22: F1, F2, F5, pause Origin, close all after wrap",
+"pull request 37"
 ]
 ]
 }
