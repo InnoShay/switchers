@@ -1,0 +1,2279 @@
+[
+{
+"id": "tour",
+"name": "Grand tour",
+"about": "The whole product, about ten minutes",
+"steps": [
+{
+"chapter": "The problem",
+"caption": "Why does starting work take so many small chores?",
+"notes": ""
+},
+{
+"view": "people",
+"caption": "Open the project, start the server, open tabs, music, focus. The same chores every day.",
+"notes": "",
+"focus": [
+"you",
+"goal_start"
+]
+},
+{
+"view": "people",
+"caption": "Then hand work out, watch it, approve the risky parts, and pick it up tomorrow.",
+"notes": ""
+},
+{
+"view": "people",
+"caption": "RoomService answers with one sentence, and only the paired owner approves.",
+"notes": "",
+"focus": [
+"you",
+"goal_approve",
+"stranger"
+]
+},
+{
+"chapter": "The world around it",
+"caption": "What is ours, and what do we lean on?",
+"notes": ""
+},
+{
+"view": "context",
+"caption": "You speak in Telegram or Mattermost. Switch, a third-party server, carries the message.",
+"notes": "",
+"focus": [
+"you",
+"telegram",
+"mattermost",
+"switch"
+]
+},
+{
+"view": "context",
+"caption": "Our programs sit on your machine: the Computer, the Assistant and the Control Room.",
+"notes": "",
+"focus": [
+"computer",
+"assistant",
+"hud"
+]
+},
+{
+"view": "context",
+"caption": "Everything else is borrowed. Ours is the part that acts, and the part that refuses.",
+"notes": ""
+},
+{
+"chapter": "Inside",
+"caption": "What actually runs?",
+"notes": ""
+},
+{
+"view": "containers",
+"caption": "Watch it assemble: a server, a few programs, and outside services.",
+"notes": ""
+},
+{
+"view": "overview",
+"caption": "In one line: you, a room, a program on your Mac, and a team of agents.",
+"notes": "",
+"exploded": true
+},
+{
+"view": "overview",
+"caption": "Four parts carry the story. The rest serves them.",
+"notes": "",
+"focus": [
+"you",
+"switch",
+"computer",
+"mac"
+]
+},
+{
+"chapter": "A first day",
+"caption": "What does a whole day look like?",
+"notes": ""
+},
+{
+"view": "journey",
+"caption": "Speak, wake, plan, watch.",
+"notes": "",
+"focus": [
+"j_speak",
+"j_boot",
+"j_task",
+"j_watch"
+]
+},
+{
+"view": "journey",
+"caption": "Approve, wrap up, and resume tomorrow where you stopped.",
+"notes": "",
+"focus": [
+"j_ok",
+"j_wrap",
+"j_resume"
+]
+},
+{
+"view": "screens",
+"caption": "On your phone you see receipts and questions. On the desk, a live map.",
+"notes": ""
+},
+{
+"chapter": "The heartbeat",
+"caption": "What happens between a sentence and an action?",
+"notes": ""
+},
+{
+"view": "heartbeat",
+"caption": "You say one sentence into your phone.",
+"notes": "",
+"reveal": [
+"hb_say"
+]
+},
+{
+"view": "heartbeat",
+"caption": "It travels through Switch to a program on your Mac.",
+"notes": "",
+"focus": [
+"switch",
+"computer"
+],
+"packets": [
+{
+"edge": "switch_computer",
+"type": "request",
+"label": "the sentence"
+}
+]
+},
+{
+"view": "heartbeat",
+"caption": "The desk says what it is about to do.",
+"notes": "",
+"focus": [
+"computer"
+],
+"packets": [
+{
+"edge": "computer_switch",
+"type": "response",
+"label": "waking up"
+}
+],
+"reveal": [
+"hb_wake"
+]
+},
+{
+"view": "heartbeat",
+"caption": "Then it really does it: editor, server, pages and music.",
+"notes": "",
+"focus": [
+"computer",
+"mac"
+],
+"reveal": [
+"hb_d1",
+"hb_d2",
+"hb_d3",
+"hb_d4",
+"hb_d5"
+]
+},
+{
+"view": "heartbeat",
+"caption": "Then a receipt. In the recorded run: 7.5 seconds, with focus mode reported unsupported.",
+"notes": "",
+"focus": [
+"computer",
+"switch"
+],
+"packets": [
+{
+"edge": "computer_switch",
+"type": "response",
+"label": "receipt"
+}
+],
+"reveal": [
+"hb_done"
+]
+},
+{
+"chapter": "Where data lives",
+"caption": "What does it remember, and where?",
+"notes": ""
+},
+{
+"view": "er",
+"caption": "Small files in your home folder: keys, the owner, the task and your place in each room.",
+"notes": ""
+},
+{
+"view": "datamap",
+"caption": "Screenshots and logs are never deleted by the program.",
+"notes": ""
+},
+{
+"chapter": "Trust",
+"caption": "Who may do what?",
+"notes": ""
+},
+{
+"view": "seq-commit",
+"caption": "The four-letter key: a risky action stops and makes a code.",
+"notes": "",
+"edges": [
+"commit.2"
+],
+"packets": [
+{
+"edge": "commit.2",
+"type": "wait",
+"label": "K7Q3"
+}
+],
+"reveal": [
+"commit.0",
+"commit.1",
+"commit.2"
+]
+},
+{
+"view": "seq-commit",
+"caption": "Only the paired person can answer. Then, and only then, it runs.",
+"notes": "",
+"edges": [
+"commit.3",
+"commit.5"
+],
+"reveal": [
+"commit.3",
+"commit.4",
+"commit.5",
+"commit.6"
+]
+},
+{
+"view": "rights",
+"caption": "Most permissions are enforced. A few lean on Switch alone, and are marked.",
+"notes": ""
+},
+{
+"view": "risk",
+"caption": "The sharpest gap: opening a folder can run its scripts with no code.",
+"notes": "",
+"focus": [
+"F1"
+]
+},
+{
+"chapter": "Something breaks",
+"caption": "What happens when a part disappears?",
+"notes": ""
+},
+{
+"view": "containers",
+"caption": "Pull the plug on the Switch server: nothing can be asked or approved.",
+"notes": "",
+"down": "switch"
+},
+{
+"view": "overview",
+"caption": "Stop the Computer instead: no desk actions, though the agents keep working.",
+"notes": "",
+"down": "computer"
+},
+{
+"view": "seq-handoff",
+"caption": "If only the desk program stopped, a backup can take the job. Tried on one Mac.",
+"notes": "",
+"edges": [
+"handoff.4",
+"handoff.5"
+],
+"reveal": [
+"handoff.0",
+"handoff.1",
+"handoff.2",
+"handoff.3",
+"handoff.4",
+"handoff.5",
+"handoff.6",
+"handoff.7"
+]
+},
+{
+"chapter": "How it ships",
+"caption": "How does a change reach someone?",
+"notes": ""
+},
+{
+"view": "ci",
+"caption": "A pull request, lint and tests, then main. A new user clones and runs one script.",
+"notes": "",
+"focus": [
+"gh",
+"ci_pr",
+"ci_lint",
+"ci_test",
+"ci_main",
+"ci_user"
+]
+},
+{
+"view": "ci",
+"caption": "There is no release, rollback or live test yet.",
+"notes": "",
+"focus": [
+"ci_release",
+"ci_live"
+]
+},
+{
+"view": "timelapse",
+"caption": "It was built by two people, ticket by ticket, in one day of history.",
+"notes": ""
+},
+{
+"chapter": "What is next",
+"caption": "What should happen next?",
+"notes": ""
+},
+{
+"view": "roadmap",
+"caption": "Close the gaps first: script approval, pairing code, owner check, leftover servers.",
+"notes": ""
+},
+{
+"view": "overview",
+"caption": "One sentence, a real action, a receipt. The Computer asks before commit, push or shell.",
+"notes": ""
+}
+]
+},
+{
+"id": "pitch",
+"name": "Five-minute pitch",
+"about": "For a non-technical audience",
+"steps": [
+{
+"chapter": "The idea",
+"caption": "What if your desk started when you asked?",
+"notes": ""
+},
+{
+"view": "people",
+"caption": "Every work day starts with the same chores.",
+"notes": "",
+"focus": [
+"you",
+"goal_start"
+]
+},
+{
+"view": "heartbeat",
+"caption": "You say one sentence into your phone.",
+"notes": "",
+"reveal": [
+"hb_say"
+]
+},
+{
+"view": "heartbeat",
+"caption": "It travels through Switch to a program on your Mac.",
+"notes": "",
+"focus": [
+"switch",
+"computer"
+],
+"packets": [
+{
+"edge": "switch_computer",
+"type": "request",
+"label": "the sentence"
+}
+]
+},
+{
+"view": "heartbeat",
+"caption": "The desk says what it is about to do.",
+"notes": "",
+"focus": [
+"computer"
+],
+"packets": [
+{
+"edge": "computer_switch",
+"type": "response",
+"label": "waking up"
+}
+],
+"reveal": [
+"hb_wake"
+]
+},
+{
+"view": "heartbeat",
+"caption": "Then it really does it: editor, server, pages and music.",
+"notes": "",
+"focus": [
+"computer",
+"mac"
+],
+"reveal": [
+"hb_d1",
+"hb_d2",
+"hb_d3",
+"hb_d4",
+"hb_d5"
+]
+},
+{
+"view": "heartbeat",
+"caption": "Then a receipt. In the recorded run: 7.5 seconds, with focus mode reported unsupported.",
+"notes": "",
+"focus": [
+"computer",
+"switch"
+],
+"packets": [
+{
+"edge": "computer_switch",
+"type": "response",
+"label": "receipt"
+}
+],
+"reveal": [
+"hb_done"
+]
+},
+{
+"chapter": "With you in charge",
+"caption": "What about the risky things?",
+"notes": ""
+},
+{
+"view": "journey",
+"caption": "A team plans and builds while you watch from your phone.",
+"notes": "",
+"focus": [
+"j_task",
+"j_watch"
+]
+},
+{
+"view": "seq-commit",
+"caption": "When the Computer saves or publishes code, it waits for your four-letter yes.",
+"notes": "",
+"edges": [
+"commit.2",
+"commit.3"
+],
+"reveal": [
+"commit.0",
+"commit.1",
+"commit.2",
+"commit.3",
+"commit.4",
+"commit.5",
+"commit.6",
+"commit.7"
+]
+},
+{
+"view": "features",
+"caption": "Most of it works today. The partial parts are listed honestly.",
+"notes": ""
+},
+{
+"view": "overview",
+"caption": "Say it once. See it happen. Keep the last word.",
+"notes": ""
+}
+]
+},
+{
+"id": "onboarding",
+"name": "New engineer",
+"about": "From the map to real files",
+"steps": [
+{
+"chapter": "Orientation",
+"caption": "Where do I start as a new engineer?",
+"notes": ""
+},
+{
+"view": "repo",
+"caption": "Two owners, split by folder. The shared contracts list both.",
+"notes": ".github/CODEOWNERS"
+},
+{
+"view": "layers",
+"caption": "The rule that matters: desk code never imports the Switch client directly.",
+"notes": "roomservice/contracts/"
+},
+{
+"view": "desk",
+"caption": "A message enters at the connection and leaves as a receipt.",
+"notes": "roomservice/agents/desk.py, DeskAgent.on_message"
+},
+{
+"view": "decide",
+"caption": "Every command passes these questions. Read preflight first.",
+"notes": "roomservice/desk/actions.py, preflight"
+},
+{
+"view": "link",
+"caption": "All talk with Switch is here: rooms, sockets, retries.",
+"notes": "roomservice/switch/"
+},
+{
+"view": "hudparts",
+"caption": "The screen only listens to the event bus.",
+"notes": "roomservice/bus.py, roomservice/hud/server.py"
+},
+{
+"view": "sizes",
+"caption": "Largest modules, and how many test files import each.",
+"notes": ""
+},
+{
+"view": "tests",
+"caption": "Run uv run pytest -m \"not live\". There are no live tests yet.",
+"notes": ""
+},
+{
+"view": "setup",
+"caption": "To run it: bootstrap, create a key, register, set up Console, pair, up.",
+"notes": "scripts/bootstrap.sh, docs/SETUP.md"
+}
+]
+},
+{
+"id": "drill",
+"name": "Security and failure drill",
+"about": "Attacks, outages, limits",
+"steps": [
+{
+"chapter": "Security drill",
+"caption": "Who could hurt you, and what stops them?",
+"notes": ""
+},
+{
+"view": "threats",
+"caption": "Text from chat never reaches a shell, except the approved one.",
+"notes": ""
+},
+{
+"view": "seq-exec",
+"caption": "That one shell: owner only, exact text shown, code needed, two minutes.",
+"notes": "",
+"edges": [
+"exec.2",
+"exec.3"
+],
+"reveal": [
+"exec.0",
+"exec.1",
+"exec.2",
+"exec.3",
+"exec.4",
+"exec.5",
+"exec.6"
+]
+},
+{
+"view": "risk",
+"caption": "Three high-impact gaps deserve work first.",
+"notes": "",
+"focus": [
+"F1",
+"F2",
+"F8"
+]
+},
+{
+"view": "rights",
+"caption": "The codes bind the Computer, not the Builder, which runs with permissions bypassed.",
+"notes": "DECISIONS RS-13"
+},
+{
+"view": "seq-pair",
+"caption": "A pairing code stays valid for ten minutes, even after use.",
+"notes": "",
+"edges": [
+"pair.7"
+],
+"reveal": [
+"pair.0",
+"pair.1",
+"pair.2",
+"pair.3",
+"pair.4",
+"pair.5",
+"pair.6",
+"pair.7"
+]
+},
+{
+"chapter": "Failure drill",
+"caption": "What keeps working when something dies?",
+"notes": ""
+},
+{
+"view": "containers",
+"caption": "Switch down: the desk cannot hear you.",
+"notes": "",
+"down": "switch"
+},
+{
+"view": "containers",
+"caption": "n8n down: only the Assistant is affected.",
+"notes": "",
+"down": "n8n"
+},
+{
+"view": "failures",
+"caption": "Most waits have a limit. The Builder's permission question can stall.",
+"notes": ""
+},
+{
+"view": "spof",
+"caption": "No backups and no alerts. Losing the home folder means pairing again.",
+"notes": ""
+}
+]
+},
+{
+"id": "wake",
+"name": "Wake-up",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Wake-up",
+"caption": "What happens in the first seconds?",
+"notes": ""
+},
+{
+"view": "seq-wake",
+"caption": "You say the sentence.",
+"reveal": [
+"wake.0"
+],
+"edges": [
+"wake.0"
+],
+"packets": [
+{
+"edge": "wake.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "\"Room service, tonight we ship Volt\" · roomservice/desk/ignition.py"
+},
+{
+"view": "seq-wake",
+"caption": "Switch delivers it.",
+"reveal": [
+"wake.1"
+],
+"edges": [
+"wake.1"
+],
+"packets": [
+{
+"edge": "wake.1",
+"type": "event",
+"label": ""
+}
+],
+"notes": "message event in the main chat"
+},
+{
+"view": "seq-wake",
+"caption": "Is it you, and is it a wake-up?",
+"reveal": [
+"wake.2"
+],
+"edges": [
+"wake.2"
+],
+"packets": [
+{
+"edge": "wake.2",
+"type": "request",
+"label": ""
+}
+],
+"notes": "owner? wake phrase? 60 s cooldown?"
+},
+{
+"view": "seq-wake",
+"caption": "The screen wakes.",
+"reveal": [
+"wake.3"
+],
+"edges": [
+"wake.3"
+],
+"packets": [
+{
+"edge": "wake.3",
+"type": "event",
+"label": ""
+}
+],
+"notes": "ignition event, first visible action · roomservice/bus.py"
+},
+{
+"view": "seq-wake",
+"caption": "It says what it is doing.",
+"reveal": [
+"wake.4"
+],
+"edges": [
+"wake.4"
+],
+"packets": [
+{
+"edge": "wake.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "⚡ waking up · opening volt · roomservice/desk/receipts.py"
+},
+{
+"view": "seq-wake",
+"caption": "Queues the start.",
+"reveal": [
+"wake.5"
+],
+"edges": [
+"wake.5"
+],
+"packets": [
+{
+"edge": "wake.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "boot volt"
+},
+{
+"view": "seq-wake",
+"caption": "Opens your project.",
+"reveal": [
+"wake.6"
+],
+"edges": [
+"wake.6"
+],
+"packets": [
+{
+"edge": "wake.6",
+"type": "write",
+"label": ""
+}
+],
+"notes": "editor, terminal, wait for port, tabs, focus, music · roomservice/desk/actions.py"
+},
+{
+"view": "seq-wake",
+"caption": "Sends a receipt.",
+"reveal": [
+"wake.7"
+],
+"edges": [
+"wake.7"
+],
+"packets": [
+{
+"edge": "wake.7",
+"type": "response",
+"label": ""
+}
+],
+"notes": "✅ boot volt · editor, 1 terminal, 2 tabs, music · ⚠ focus unsupported · 7.5s"
+}
+]
+},
+{
+"id": "task",
+"name": "A task builds its room",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "A task builds its room",
+"caption": "Who does what after one sentence?",
+"notes": ""
+},
+{
+"view": "seq-task",
+"caption": "The Planner hears you.",
+"reveal": [
+"task.0"
+],
+"edges": [
+"task.0"
+],
+"packets": [
+{
+"edge": "task.0",
+"type": "event",
+"label": ""
+}
+],
+"notes": "the same sentence, to the main agent · switch/instructions/concierge.md"
+},
+{
+"view": "seq-task",
+"caption": "Creates a room for the task.",
+"reveal": [
+"task.1"
+],
+"edges": [
+"task.1"
+],
+"packets": [
+{
+"edge": "task.1",
+"type": "write",
+"label": ""
+}
+],
+"notes": "run_template(roomservice-mission) · switch/templates/roomservice-mission.template.yaml"
+},
+{
+"view": "seq-task",
+"caption": "The Computer is called in.",
+"reveal": [
+"task.2"
+],
+"edges": [
+"task.2"
+],
+"packets": [
+{
+"edge": "task.2",
+"type": "event",
+"label": ""
+}
+],
+"notes": "kickoff: @desk-laptop task volt-waitlist volt"
+},
+{
+"view": "seq-task",
+"caption": "It takes the job.",
+"reveal": [
+"task.3"
+],
+"edges": [
+"task.3"
+],
+"packets": [
+{
+"edge": "task.3",
+"type": "write",
+"label": ""
+}
+],
+"notes": "assume_role hands (exclusive) · roomservice/agents/desk.py"
+},
+{
+"view": "seq-task",
+"caption": "Confirms.",
+"reveal": [
+"task.4"
+],
+"edges": [
+"task.4"
+],
+"packets": [
+{
+"edge": "task.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "✅ task volt-waitlist · computer assumed · roomservice/desk/actions.py"
+},
+{
+"view": "seq-task",
+"caption": "Writes the plan.",
+"reveal": [
+"task.5"
+],
+"edges": [
+"task.5"
+],
+"packets": [
+{
+"edge": "task.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "link rooms, post a 3 to 6 step plan"
+},
+{
+"view": "seq-task",
+"caption": "The Builder starts.",
+"reveal": [
+"task.6"
+],
+"edges": [
+"task.6"
+],
+"packets": [
+{
+"edge": "task.6",
+"type": "event",
+"label": ""
+}
+],
+"notes": "@builder go · switch/instructions/builder.md"
+},
+{
+"view": "seq-task",
+"caption": "References, if useful.",
+"reveal": [
+"task.7"
+],
+"edges": [
+"task.7"
+],
+"packets": [
+{
+"edge": "task.7",
+"type": "event",
+"label": ""
+}
+],
+"notes": "@researcher, only if useful · switch/instructions/scout.md"
+},
+{
+"view": "seq-task",
+"caption": "Your phone gets the card.",
+"reveal": [
+"task.8"
+],
+"edges": [
+"task.8"
+],
+"packets": [
+{
+"edge": "task.8",
+"type": "response",
+"label": ""
+}
+],
+"notes": "TASK STARTED card in the main chat"
+}
+]
+},
+{
+"id": "shot",
+"name": "Show me",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Show me",
+"caption": "How does a picture reach you?",
+"notes": ""
+},
+{
+"view": "seq-shot",
+"caption": "You ask to see it.",
+"reveal": [
+"shot.0"
+],
+"edges": [
+"shot.0"
+],
+"packets": [
+{
+"edge": "shot.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "\"show me\""
+},
+{
+"view": "seq-shot",
+"caption": "Asks for a photo.",
+"reveal": [
+"shot.1"
+],
+"edges": [
+"shot.1"
+],
+"packets": [
+{
+"edge": "shot.1",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@computer shot page · roomservice/desk/grammar.py"
+},
+{
+"view": "seq-shot",
+"caption": "Photographs the page.",
+"reveal": [
+"shot.2"
+],
+"edges": [
+"shot.2"
+],
+"packets": [
+{
+"edge": "shot.2",
+"type": "request",
+"label": ""
+}
+],
+"notes": "Playwright 1440×900 at 2×, 15 s limit · roomservice/desk/pageshot.py"
+},
+{
+"view": "seq-shot",
+"caption": "If that fails, the screen.",
+"reveal": [
+"shot.3"
+],
+"edges": [
+"shot.3"
+],
+"packets": [
+{
+"edge": "shot.3",
+"type": "error",
+"label": ""
+}
+],
+"notes": "page failed: whole-screen fallback · roomservice/desk/actions.py"
+},
+{
+"view": "seq-shot",
+"caption": "Sends the picture.",
+"reveal": [
+"shot.4"
+],
+"edges": [
+"shot.4"
+],
+"packets": [
+{
+"edge": "shot.4",
+"type": "write",
+"label": ""
+}
+],
+"notes": "upload media with caption · roomservice/switch/http.py"
+},
+{
+"view": "seq-shot",
+"caption": "Copies it to your phone.",
+"reveal": [
+"shot.5"
+],
+"edges": [
+"shot.5"
+],
+"packets": [
+{
+"edge": "shot.5",
+"type": "response",
+"label": ""
+}
+],
+"notes": "mirror the picture to the main chat · roomservice/relay.py"
+},
+{
+"view": "seq-shot",
+"caption": "You see it.",
+"reveal": [
+"shot.6"
+],
+"edges": [
+"shot.6"
+],
+"packets": [
+{
+"edge": "shot.6",
+"type": "response",
+"label": ""
+}
+],
+"notes": "📸 volt · localhost:5173 · time"
+}
+]
+},
+{
+"id": "commit",
+"name": "Commit, with your code",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Commit, with your code",
+"caption": "How is a risky action held?",
+"notes": ""
+},
+{
+"view": "seq-commit",
+"caption": "Someone asks to save.",
+"reveal": [
+"commit.0"
+],
+"edges": [
+"commit.0"
+],
+"packets": [
+{
+"edge": "commit.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@computer commit \"waitlist v1\""
+},
+{
+"view": "seq-commit",
+"caption": "A code is made.",
+"reveal": [
+"commit.1"
+],
+"edges": [
+"commit.1"
+],
+"packets": [
+{
+"edge": "commit.1",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "create(commit) → 4-letter code, 5 min · roomservice/desk/approvals.py"
+},
+{
+"view": "seq-commit",
+"caption": "It waits for you.",
+"reveal": [
+"commit.2"
+],
+"edges": [
+"commit.2"
+],
+"packets": [
+{
+"edge": "commit.2",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "⚠️ approval needed · ok K7Q3 or no K7Q3 · roomservice/desk/receipts.py"
+},
+{
+"view": "seq-commit",
+"caption": "You say yes.",
+"reveal": [
+"commit.3"
+],
+"edges": [
+"commit.3"
+],
+"packets": [
+{
+"edge": "commit.3",
+"type": "request",
+"label": ""
+}
+],
+"notes": "ok K7Q3"
+},
+{
+"view": "seq-commit",
+"caption": "It checks it is you.",
+"reveal": [
+"commit.4"
+],
+"edges": [
+"commit.4"
+],
+"packets": [
+{
+"edge": "commit.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "owner id matches, not an agent · roomservice/agents/desk.py"
+},
+{
+"view": "seq-commit",
+"caption": "Saves the work.",
+"reveal": [
+"commit.5"
+],
+"edges": [
+"commit.5"
+],
+"packets": [
+{
+"edge": "commit.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "git add -A, then git commit -m · roomservice/desk/actions.py"
+},
+{
+"view": "seq-commit",
+"caption": "Receipt.",
+"reveal": [
+"commit.6"
+],
+"edges": [
+"commit.6"
+],
+"packets": [
+{
+"edge": "commit.6",
+"type": "response",
+"label": ""
+}
+],
+"notes": "✅ approved by you"
+},
+{
+"view": "seq-commit",
+"caption": "No answer: nothing happens.",
+"reveal": [
+"commit.7"
+],
+"edges": [
+"commit.7"
+],
+"packets": [
+{
+"edge": "commit.7",
+"type": "error",
+"label": ""
+}
+],
+"notes": "no reply in 5 min: ⌛ expired, nothing runs"
+}
+]
+},
+{
+"id": "exec",
+"name": "Any command, with your code",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Any command, with your code",
+"caption": "How is the one shell guarded?",
+"notes": ""
+},
+{
+"view": "seq-exec",
+"caption": "You ask for a command.",
+"reveal": [
+"exec.0"
+],
+"edges": [
+"exec.0"
+],
+"packets": [
+{
+"edge": "exec.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@computer exec \"npm test\""
+},
+{
+"view": "seq-exec",
+"caption": "Only you, and only one line.",
+"reveal": [
+"exec.1"
+],
+"edges": [
+"exec.1"
+],
+"packets": [
+{
+"edge": "exec.1",
+"type": "request",
+"label": ""
+}
+],
+"notes": "paired human? one line, ≤300 characters · roomservice/agents/desk.py, roomservice/desk/actions.py"
+},
+{
+"view": "seq-exec",
+"caption": "A code for that exact text.",
+"reveal": [
+"exec.2"
+],
+"edges": [
+"exec.2"
+],
+"packets": [
+{
+"edge": "exec.2",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "approval with the exact text"
+},
+{
+"view": "seq-exec",
+"caption": "You say yes.",
+"reveal": [
+"exec.3"
+],
+"edges": [
+"exec.3"
+],
+"packets": [
+{
+"edge": "exec.3",
+"type": "request",
+"label": ""
+}
+],
+"notes": "ok CODE"
+},
+{
+"view": "seq-exec",
+"caption": "It runs.",
+"reveal": [
+"exec.4"
+],
+"edges": [
+"exec.4"
+],
+"packets": [
+{
+"edge": "exec.4",
+"type": "request",
+"label": ""
+}
+],
+"notes": "bash -lc in the task folder, else projects root or home · roomservice/desk/execcmd.py"
+},
+{
+"view": "seq-exec",
+"caption": "Stops after two minutes.",
+"reveal": [
+"exec.5"
+],
+"edges": [
+"exec.5"
+],
+"packets": [
+{
+"edge": "exec.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "120 s limit; pause kills it"
+},
+{
+"view": "seq-exec",
+"caption": "You get the output.",
+"reveal": [
+"exec.6"
+],
+"edges": [
+"exec.6"
+],
+"packets": [
+{
+"edge": "exec.6",
+"type": "response",
+"label": ""
+}
+],
+"notes": "exit code and last 15 lines"
+}
+]
+},
+{
+"id": "relay",
+"name": "The Builder asks permission",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "The Builder asks permission",
+"caption": "Can you approve the Builder by phone?",
+"notes": ""
+},
+{
+"view": "seq-relay",
+"caption": "The Builder asks to proceed. In the real setup Mattermost refused this card, so the path is unproven.",
+"reveal": [
+"relay.0"
+],
+"edges": [
+"relay.0"
+],
+"packets": [
+{
+"edge": "relay.0",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "permission card (real setup: Mattermost refuses it)"
+},
+{
+"view": "seq-relay",
+"caption": "The relay notices.",
+"reveal": [
+"relay.1"
+],
+"edges": [
+"relay.1"
+],
+"packets": [
+{
+"edge": "relay.1",
+"type": "event",
+"label": ""
+}
+],
+"notes": "message seen in the task room · roomservice/relay.py"
+},
+{
+"view": "seq-relay",
+"caption": "Makes a code.",
+"reveal": [
+"relay.2"
+],
+"edges": [
+"relay.2"
+],
+"packets": [
+{
+"edge": "relay.2",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "open a code for it"
+},
+{
+"view": "seq-relay",
+"caption": "With relay on, a code goes to your phone.",
+"reveal": [
+"relay.3"
+],
+"edges": [
+"relay.3"
+],
+"packets": [
+{
+"edge": "relay.3",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "⚠️ builder asks · ok CODE or no CODE"
+},
+{
+"view": "seq-relay",
+"caption": "You decide.",
+"reveal": [
+"relay.4"
+],
+"edges": [
+"relay.4"
+],
+"packets": [
+{
+"edge": "relay.4",
+"type": "request",
+"label": ""
+}
+],
+"notes": "ok CODE"
+},
+{
+"view": "seq-relay",
+"caption": "Your answer is passed on.",
+"reveal": [
+"relay.5"
+],
+"edges": [
+"relay.5"
+],
+"packets": [
+{
+"edge": "relay.5",
+"type": "response",
+"label": ""
+}
+],
+"notes": "\"yes\" or \"no\" in the thread"
+}
+]
+},
+{
+"id": "pair",
+"name": "Pairing and registration",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Pairing and registration",
+"caption": "How does it learn who you are?",
+"notes": ""
+},
+{
+"view": "seq-pair",
+"caption": "Once: register our programs.",
+"reveal": [
+"pair.0"
+],
+"edges": [
+"pair.0"
+],
+"packets": [
+{
+"edge": "pair.0",
+"type": "write",
+"label": ""
+}
+],
+"notes": "register: POST /agents with registration key · roomservice/cli.py"
+},
+{
+"view": "seq-pair",
+"caption": "Keys are saved.",
+"reveal": [
+"pair.1"
+],
+"edges": [
+"pair.1"
+],
+"packets": [
+{
+"edge": "pair.1",
+"type": "response",
+"label": ""
+}
+],
+"notes": "id and api_key, saved with mode 600 · roomservice/store.py"
+},
+{
+"view": "seq-pair",
+"caption": "A short code appears.",
+"reveal": [
+"pair.2"
+],
+"edges": [
+"pair.2"
+],
+"packets": [
+{
+"edge": "pair.2",
+"type": "write",
+"label": ""
+}
+],
+"notes": "pair: 6 digits, 10 minutes · roomservice/agents/desk.py"
+},
+{
+"view": "seq-pair",
+"caption": "You type it in chat.",
+"reveal": [
+"pair.3"
+],
+"edges": [
+"pair.3"
+],
+"packets": [
+{
+"edge": "pair.3",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@computer pair 123456 in the main chat"
+},
+{
+"view": "seq-pair",
+"caption": "It checks the code.",
+"reveal": [
+"pair.4"
+],
+"edges": [
+"pair.4"
+],
+"packets": [
+{
+"edge": "pair.4",
+"type": "request",
+"label": ""
+}
+],
+"notes": "constant-time compare; 5 misses burn it"
+},
+{
+"view": "seq-pair",
+"caption": "You are now the owner.",
+"reveal": [
+"pair.5"
+],
+"edges": [
+"pair.5"
+],
+"packets": [
+{
+"edge": "pair.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "store sender id and chat"
+},
+{
+"view": "seq-pair",
+"caption": "Done.",
+"reveal": [
+"pair.6"
+],
+"edges": [
+"pair.6"
+],
+"packets": [
+{
+"edge": "pair.6",
+"type": "response",
+"label": ""
+}
+],
+"notes": "🔐 paired"
+},
+{
+"view": "seq-pair",
+"caption": "Gap: the code still works.",
+"reveal": [
+"pair.7"
+],
+"edges": [
+"pair.7"
+],
+"packets": [
+{
+"edge": "pair.7",
+"type": "error",
+"label": ""
+}
+],
+"notes": "gap: code stays valid until it expires"
+}
+]
+},
+{
+"id": "handoff",
+"name": "The handover",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "The handover",
+"caption": "What if the desk program stops?",
+"notes": ""
+},
+{
+"view": "seq-handoff",
+"caption": "The Computer keeps saying: still mine.",
+"reveal": [
+"handoff.0"
+],
+"edges": [
+"handoff.0"
+],
+"packets": [
+{
+"edge": "handoff.0",
+"type": "write",
+"label": ""
+}
+],
+"notes": "renew_lease every 3 s while holding hands · roomservice/agents/desk.py"
+},
+{
+"view": "seq-handoff",
+"caption": "The desk program stops.",
+"reveal": [
+"handoff.1"
+],
+"edges": [
+"handoff.1"
+],
+"packets": [
+{
+"edge": "handoff.1",
+"type": "error",
+"label": ""
+}
+],
+"notes": "desk program stops: renewals stop"
+},
+{
+"view": "seq-handoff",
+"caption": "The backup keeps asking.",
+"reveal": [
+"handoff.2"
+],
+"edges": [
+"handoff.2"
+],
+"packets": [
+{
+"edge": "handoff.2",
+"type": "request",
+"label": ""
+}
+],
+"notes": "every 5 s: list_roles, then assume_role · roomservice/agents/backup.py"
+},
+{
+"view": "seq-handoff",
+"caption": "Not yet.",
+"reveal": [
+"handoff.3"
+],
+"edges": [
+"handoff.3"
+],
+"packets": [
+{
+"edge": "handoff.3",
+"type": "error",
+"label": ""
+}
+],
+"notes": "409 while the lease lives"
+},
+{
+"view": "seq-handoff",
+"caption": "Now it is yours.",
+"reveal": [
+"handoff.4"
+],
+"edges": [
+"handoff.4"
+],
+"packets": [
+{
+"edge": "handoff.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "granted once the lease lapses"
+},
+{
+"view": "seq-handoff",
+"caption": "It tells the rooms. Approvals and queued work do not move across.",
+"reveal": [
+"handoff.5"
+],
+"edges": [
+"handoff.5"
+],
+"packets": [
+{
+"edge": "handoff.5",
+"type": "write",
+"label": ""
+}
+],
+"notes": "🫱 the backup computer took over"
+},
+{
+"view": "seq-handoff",
+"caption": "The screen shows it.",
+"reveal": [
+"handoff.6"
+],
+"edges": [
+"handoff.6"
+],
+"packets": [
+{
+"edge": "handoff.6",
+"type": "event",
+"label": ""
+}
+],
+"notes": "transfer event"
+},
+{
+"view": "seq-handoff",
+"caption": "About eight seconds.",
+"reveal": [
+"handoff.7"
+],
+"edges": [
+"handoff.7"
+],
+"packets": [
+{
+"edge": "handoff.7",
+"type": "response",
+"label": ""
+}
+],
+"notes": "measured once on one Mac: 8.2 s · DECISIONS.md"
+}
+]
+},
+{
+"id": "wrap",
+"name": "Wrap and resume",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Wrap and resume",
+"caption": "How does tomorrow resume?",
+"notes": ""
+},
+{
+"view": "seq-wrap",
+"caption": "You end the day.",
+"reveal": [
+"wrap.0"
+],
+"edges": [
+"wrap.0"
+],
+"packets": [
+{
+"edge": "wrap.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "\"wrap up\""
+},
+{
+"view": "seq-wrap",
+"caption": "Asks for a summary.",
+"reveal": [
+"wrap.1"
+],
+"edges": [
+"wrap.1"
+],
+"packets": [
+{
+"edge": "wrap.1",
+"type": "request",
+"label": ""
+}
+],
+"notes": "summarize in exactly 5 bullets · switch/instructions/concierge.md"
+},
+{
+"view": "seq-wrap",
+"caption": "Asks the Computer to save.",
+"reveal": [
+"wrap.2"
+],
+"edges": [
+"wrap.2"
+],
+"packets": [
+{
+"edge": "wrap.2",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@computer wrap"
+},
+{
+"view": "seq-wrap",
+"caption": "Notes where you stopped.",
+"reveal": [
+"wrap.3"
+],
+"edges": [
+"wrap.3"
+],
+"packets": [
+{
+"edge": "wrap.3",
+"type": "write",
+"label": ""
+}
+],
+"notes": "write state/<task>.json with git head · roomservice/desk/state.py"
+},
+{
+"view": "seq-wrap",
+"caption": "Keeps a diary in the room.",
+"reveal": [
+"wrap.4"
+],
+"edges": [
+"wrap.4"
+],
+"packets": [
+{
+"edge": "wrap.4",
+"type": "write",
+"label": ""
+}
+],
+"notes": "room documents: day-diary, boot-state"
+},
+{
+"view": "seq-wrap",
+"caption": "Saves with your yes; apps stay open.",
+"reveal": [
+"wrap.5"
+],
+"edges": [
+"wrap.5"
+],
+"packets": [
+{
+"edge": "wrap.5",
+"type": "wait",
+"label": ""
+}
+],
+"notes": "commit (code), say, close all (second code; closes nothing after wrap)"
+},
+{
+"view": "seq-wrap",
+"caption": "Tomorrow: resume.",
+"reveal": [
+"wrap.6"
+],
+"edges": [
+"wrap.6"
+],
+"packets": [
+{
+"edge": "wrap.6",
+"type": "request",
+"label": ""
+}
+],
+"notes": "next day: \"resume volt\""
+},
+{
+"view": "seq-wrap",
+"caption": "The project reopens, with extra tabs.",
+"reveal": [
+"wrap.7"
+],
+"edges": [
+"wrap.7"
+],
+"packets": [
+{
+"edge": "wrap.7",
+"type": "response",
+"label": ""
+}
+],
+"notes": "latest saved state; reopen extra tabs"
+}
+]
+},
+{
+"id": "life",
+"name": "Ask the Assistant",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Ask the Assistant",
+"caption": "How does a calendar request travel?",
+"notes": ""
+},
+{
+"view": "seq-life",
+"caption": "You ask for a calendar block.",
+"reveal": [
+"life.0"
+],
+"edges": [
+"life.0"
+],
+"packets": [
+{
+"edge": "life.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "@assistant block nine to eleven"
+},
+{
+"view": "seq-life",
+"caption": "The Assistant hears it.",
+"reveal": [
+"life.1"
+],
+"edges": [
+"life.1"
+],
+"packets": [
+{
+"edge": "life.1",
+"type": "event",
+"label": ""
+}
+],
+"notes": "message event · roomservice/agents/life.py"
+},
+{
+"view": "seq-life",
+"caption": "Passes it on.",
+"reveal": [
+"life.2"
+],
+"edges": [
+"life.2"
+],
+"packets": [
+{
+"edge": "life.2",
+"type": "request",
+"label": ""
+}
+],
+"notes": "POST with X-RoomService-Token, 60 s limit"
+},
+{
+"view": "seq-life",
+"caption": "Uses calendar and mail.",
+"reveal": [
+"life.3"
+],
+"edges": [
+"life.3"
+],
+"packets": [
+{
+"edge": "life.3",
+"type": "write",
+"label": ""
+}
+],
+"notes": "read or create events, read mail, draft · n8n/life.workflow.json"
+},
+{
+"view": "seq-life",
+"caption": "Gets an answer.",
+"reveal": [
+"life.4"
+],
+"edges": [
+"life.4"
+],
+"packets": [
+{
+"edge": "life.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "{reply}"
+},
+{
+"view": "seq-life",
+"caption": "Tells you.",
+"reveal": [
+"life.5"
+],
+"edges": [
+"life.5"
+],
+"packets": [
+{
+"edge": "life.5",
+"type": "response",
+"label": ""
+}
+],
+"notes": "🗓️ reply, or ⛔ n8n not reachable"
+}
+]
+},
+{
+"id": "connect",
+"name": "Staying connected",
+"about": "One flow, step by step",
+"steps": [
+{
+"chapter": "Staying connected",
+"caption": "How does it survive a dropped line?",
+"notes": ""
+},
+{
+"view": "seq-connect",
+"caption": "Look for rooms.",
+"reveal": [
+"connect.0"
+],
+"edges": [
+"connect.0"
+],
+"packets": [
+{
+"edge": "connect.0",
+"type": "request",
+"label": ""
+}
+],
+"notes": "list_rooms every 3 s · roomservice/switch/rooms.py"
+},
+{
+"view": "seq-connect",
+"caption": "Open a line, say where we were.",
+"reveal": [
+"connect.1"
+],
+"edges": [
+"connect.1"
+],
+"packets": [
+{
+"edge": "connect.1",
+"type": "request",
+"label": ""
+}
+],
+"notes": "open WebSocket with saved cursor · roomservice/switch/connection.py"
+},
+{
+"view": "seq-connect",
+"caption": "Messages flow.",
+"reveal": [
+"connect.2"
+],
+"edges": [
+"connect.2"
+],
+"packets": [
+{
+"edge": "connect.2",
+"type": "event",
+"label": ""
+}
+],
+"notes": "connection_state, then events"
+},
+{
+"view": "seq-connect",
+"caption": "Still there?",
+"reveal": [
+"connect.3"
+],
+"edges": [
+"connect.3"
+],
+"packets": [
+{
+"edge": "connect.3",
+"type": "event",
+"label": ""
+}
+],
+"notes": "ping"
+},
+{
+"view": "seq-connect",
+"caption": "Yes.",
+"reveal": [
+"connect.4"
+],
+"edges": [
+"connect.4"
+],
+"packets": [
+{
+"edge": "connect.4",
+"type": "response",
+"label": ""
+}
+],
+"notes": "pong with cursor"
+},
+{
+"view": "seq-connect",
+"caption": "No repeats.",
+"reveal": [
+"connect.5"
+],
+"edges": [
+"connect.5"
+],
+"packets": [
+{
+"edge": "connect.5",
+"type": "event",
+"label": ""
+}
+],
+"notes": "skip old ids, deliver in order"
+},
+{
+"view": "seq-connect",
+"caption": "The line drops.",
+"reveal": [
+"connect.6"
+],
+"edges": [
+"connect.6"
+],
+"packets": [
+{
+"edge": "connect.6",
+"type": "error",
+"label": ""
+}
+],
+"notes": "close or eviction"
+},
+{
+"view": "seq-connect",
+"caption": "Try again, or give up safely.",
+"reveal": [
+"connect.7"
+],
+"edges": [
+"connect.7"
+],
+"packets": [
+{
+"edge": "connect.7",
+"type": "request",
+"label": ""
+}
+],
+"notes": "retry 0.5 to 10 s; 4401/4403/4400 stop"
+}
+]
+}
+]

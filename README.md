@@ -111,6 +111,10 @@ uv run roomservice build-templates # rebuild switch/templates/dist/*.yaml
 | [n8n/README.md](n8n/README.md) | Calendar and email (optional) |
 | [SPEC.md](SPEC.md), [DECISIONS.md](DECISIONS.md) | The build specification and every decision taken against it |
 
+## The Atlas
+
+An explorable, presentable map of the whole project: open `docs/diagrams/index.html`. See [docs/diagrams/README.md](docs/diagrams/README.md).
+
 ## Repository
 
 ```

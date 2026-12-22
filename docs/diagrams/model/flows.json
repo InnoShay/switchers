@@ -1,0 +1,803 @@
+{
+"wake": {
+"title": "Wake-up",
+"participants": [
+"you",
+"switch",
+"ignition",
+"hud",
+"queue",
+"mac"
+],
+"steps": [
+{
+"from": "you",
+"to": "switch",
+"label": "\"Room service, tonight we ship Volt\"",
+"plain": "You say the sentence",
+"files": [
+"roomservice/desk/ignition.py"
+]
+},
+{
+"from": "switch",
+"to": "ignition",
+"label": "message event in the main chat",
+"plain": "Switch delivers it",
+"type": "event"
+},
+{
+"from": "ignition",
+"to": "ignition",
+"label": "owner? wake phrase? 60 s cooldown?",
+"plain": "Is it you, and is it a wake-up?"
+},
+{
+"from": "ignition",
+"to": "hud",
+"label": "ignition event, first visible action",
+"plain": "The screen wakes",
+"type": "event",
+"files": [
+"roomservice/bus.py"
+]
+},
+{
+"from": "ignition",
+"to": "switch",
+"label": "⚡ waking up · opening volt",
+"plain": "It says what it is doing",
+"type": "response",
+"files": [
+"roomservice/desk/receipts.py"
+]
+},
+{
+"from": "ignition",
+"to": "queue",
+"label": "boot volt",
+"plain": "Queues the start",
+"type": "write"
+},
+{
+"from": "queue",
+"to": "mac",
+"label": "editor, terminal, wait for port, tabs, focus, music",
+"plain": "Opens your project",
+"type": "write",
+"files": [
+"roomservice/desk/actions.py"
+]
+},
+{
+"from": "queue",
+"to": "switch",
+"label": "✅ boot volt · editor, 1 terminal, 2 tabs, music · ⚠ focus unsupported · 7.5s",
+"plain": "Sends a receipt",
+"type": "response"
+}
+]
+},
+"task": {
+"title": "A task builds its room",
+"participants": [
+"switch",
+"concierge",
+"computer",
+"builder",
+"scout"
+],
+"steps": [
+{
+"from": "switch",
+"to": "concierge",
+"label": "the same sentence, to the main agent",
+"plain": "The Planner hears you",
+"type": "event",
+"files": [
+"switch/instructions/concierge.md"
+]
+},
+{
+"from": "concierge",
+"to": "switch",
+"label": "run_template(roomservice-mission)",
+"plain": "Creates a room for the task",
+"type": "write",
+"files": [
+"switch/templates/roomservice-mission.template.yaml"
+]
+},
+{
+"from": "switch",
+"to": "computer",
+"label": "kickoff: @desk-laptop task volt-waitlist volt",
+"plain": "The Computer is called in",
+"type": "event"
+},
+{
+"from": "computer",
+"to": "switch",
+"label": "assume_role hands (exclusive)",
+"plain": "It takes the job",
+"type": "write",
+"files": [
+"roomservice/agents/desk.py"
+]
+},
+{
+"from": "computer",
+"to": "switch",
+"label": "✅ task volt-waitlist · computer assumed",
+"plain": "Confirms",
+"type": "response",
+"files": [
+"roomservice/desk/actions.py"
+]
+},
+{
+"from": "concierge",
+"to": "switch",
+"label": "link rooms, post a 3 to 6 step plan",
+"plain": "Writes the plan",
+"type": "write"
+},
+{
+"from": "switch",
+"to": "builder",
+"label": "@builder go",
+"plain": "The Builder starts",
+"type": "event",
+"files": [
+"switch/instructions/builder.md"
+]
+},
+{
+"from": "switch",
+"to": "scout",
+"label": "@researcher, only if useful",
+"plain": "References, if useful",
+"type": "event",
+"files": [
+"switch/instructions/scout.md"
+]
+},
+{
+"from": "concierge",
+"to": "switch",
+"label": "TASK STARTED card in the main chat",
+"plain": "Your phone gets the card",
+"type": "response"
+}
+]
+},
+"shot": {
+"title": "Show me",
+"participants": [
+"you",
+"concierge",
+"computer",
+"adapters",
+"switch"
+],
+"steps": [
+{
+"from": "you",
+"to": "concierge",
+"label": "\"show me\"",
+"plain": "You ask to see it"
+},
+{
+"from": "concierge",
+"to": "computer",
+"label": "@computer shot page",
+"plain": "Asks for a photo",
+"files": [
+"roomservice/desk/grammar.py"
+]
+},
+{
+"from": "computer",
+"to": "computer",
+"label": "Playwright 1440×900 at 2×, 15 s limit",
+"plain": "Photographs the page",
+"files": [
+"roomservice/desk/pageshot.py"
+]
+},
+{
+"from": "computer",
+"to": "adapters",
+"label": "page failed: whole-screen fallback",
+"plain": "If that fails, the screen",
+"type": "error",
+"files": [
+"roomservice/desk/actions.py"
+]
+},
+{
+"from": "computer",
+"to": "switch",
+"label": "upload media with caption",
+"plain": "Sends the picture",
+"type": "write",
+"files": [
+"roomservice/switch/http.py"
+]
+},
+{
+"from": "computer",
+"to": "switch",
+"label": "mirror the picture to the main chat",
+"plain": "Copies it to your phone",
+"type": "response",
+"files": [
+"roomservice/relay.py"
+]
+},
+{
+"from": "switch",
+"to": "you",
+"label": "📸 volt · localhost:5173 · time",
+"plain": "You see it",
+"type": "response"
+}
+]
+},
+"commit": {
+"title": "Commit, with your code",
+"participants": [
+"concierge",
+"computer",
+"approvals",
+"you",
+"projects"
+],
+"steps": [
+{
+"from": "concierge",
+"to": "computer",
+"label": "@computer commit \"waitlist v1\"",
+"plain": "Someone asks to save"
+},
+{
+"from": "computer",
+"to": "approvals",
+"label": "create(commit) → 4-letter code, 5 min",
+"plain": "A code is made",
+"type": "wait",
+"files": [
+"roomservice/desk/approvals.py"
+]
+},
+{
+"from": "computer",
+"to": "you",
+"label": "⚠️ approval needed · ok K7Q3 or no K7Q3",
+"plain": "It waits for you",
+"type": "wait",
+"files": [
+"roomservice/desk/receipts.py"
+]
+},
+{
+"from": "you",
+"to": "approvals",
+"label": "ok K7Q3",
+"plain": "You say yes"
+},
+{
+"from": "approvals",
+"to": "computer",
+"label": "owner id matches, not an agent",
+"plain": "It checks it is you",
+"type": "response",
+"files": [
+"roomservice/agents/desk.py"
+]
+},
+{
+"from": "computer",
+"to": "projects",
+"label": "git add -A, then git commit -m",
+"plain": "Saves the work",
+"type": "write",
+"files": [
+"roomservice/desk/actions.py"
+]
+},
+{
+"from": "computer",
+"to": "you",
+"label": "✅ approved by you",
+"plain": "Receipt",
+"type": "response"
+},
+{
+"from": "approvals",
+"to": "you",
+"label": "no reply in 5 min: ⌛ expired, nothing runs",
+"plain": "No answer: nothing happens",
+"type": "error"
+}
+],
+"frames": [
+{
+"from": 7,
+"to": 7,
+"label": "otherwise"
+}
+]
+},
+"exec": {
+"title": "Any command, with your code",
+"participants": [
+"you",
+"computer",
+"approvals",
+"execcmd",
+"projects"
+],
+"steps": [
+{
+"from": "you",
+"to": "computer",
+"label": "@computer exec \"npm test\"",
+"plain": "You ask for a command"
+},
+{
+"from": "computer",
+"to": "computer",
+"label": "paired human? one line, ≤300 characters",
+"plain": "Only you, and only one line",
+"files": [
+"roomservice/agents/desk.py",
+"roomservice/desk/actions.py"
+]
+},
+{
+"from": "computer",
+"to": "approvals",
+"label": "approval with the exact text",
+"plain": "A code for that exact text",
+"type": "wait"
+},
+{
+"from": "you",
+"to": "approvals",
+"label": "ok CODE",
+"plain": "You say yes"
+},
+{
+"from": "computer",
+"to": "execcmd",
+"label": "bash -lc in the task folder, else projects root or home",
+"plain": "It runs",
+"files": [
+"roomservice/desk/execcmd.py"
+]
+},
+{
+"from": "execcmd",
+"to": "projects",
+"label": "120 s limit; pause kills it",
+"plain": "Stops after two minutes",
+"type": "write"
+},
+{
+"from": "computer",
+"to": "you",
+"label": "exit code and last 15 lines",
+"plain": "You get the output",
+"type": "response"
+}
+]
+},
+"relay": {
+"title": "The Builder asks permission",
+"participants": [
+"builder",
+"switch",
+"relay",
+"approvals",
+"you"
+],
+"steps": [
+{
+"from": "builder",
+"to": "switch",
+"label": "permission card (real setup: Mattermost refuses it)",
+"plain": "The Builder asks to proceed. In the real setup Mattermost refused this card, so the path is unproven",
+"type": "wait"
+},
+{
+"from": "switch",
+"to": "relay",
+"label": "message seen in the task room",
+"plain": "The relay notices",
+"type": "event",
+"files": [
+"roomservice/relay.py"
+]
+},
+{
+"from": "relay",
+"to": "approvals",
+"label": "open a code for it",
+"plain": "Makes a code",
+"type": "wait"
+},
+{
+"from": "relay",
+"to": "you",
+"label": "⚠️ builder asks · ok CODE or no CODE",
+"plain": "With relay on, a code goes to your phone",
+"type": "wait"
+},
+{
+"from": "you",
+"to": "approvals",
+"label": "ok CODE",
+"plain": "You decide"
+},
+{
+"from": "relay",
+"to": "builder",
+"label": "\"yes\" or \"no\" in the thread",
+"plain": "Your answer is passed on",
+"type": "response"
+}
+]
+},
+"pair": {
+"title": "Pairing and registration",
+"participants": [
+"cli",
+"f_pairing",
+"you",
+"computer",
+"f_owners",
+"switch"
+],
+"steps": [
+{
+"from": "cli",
+"to": "switch",
+"label": "register: POST /agents with registration key",
+"plain": "Once: register our programs",
+"type": "write",
+"files": [
+"roomservice/cli.py"
+]
+},
+{
+"from": "switch",
+"to": "cli",
+"label": "id and api_key, saved with mode 600",
+"plain": "Keys are saved",
+"type": "response",
+"files": [
+"roomservice/store.py"
+]
+},
+{
+"from": "cli",
+"to": "f_pairing",
+"label": "pair: 6 digits, 10 minutes",
+"plain": "A short code appears",
+"type": "write",
+"files": [
+"roomservice/agents/desk.py"
+]
+},
+{
+"from": "you",
+"to": "computer",
+"label": "@computer pair 123456 in the main chat",
+"plain": "You type it in chat"
+},
+{
+"from": "computer",
+"to": "f_pairing",
+"label": "constant-time compare; 5 misses burn it",
+"plain": "It checks the code"
+},
+{
+"from": "computer",
+"to": "f_owners",
+"label": "store sender id and chat",
+"plain": "You are now the owner",
+"type": "write"
+},
+{
+"from": "computer",
+"to": "you",
+"label": "🔐 paired",
+"plain": "Done",
+"type": "response"
+},
+{
+"from": "f_pairing",
+"to": "computer",
+"label": "gap: code stays valid until it expires",
+"plain": "Gap: the code still works",
+"type": "error"
+}
+]
+},
+"handoff": {
+"title": "The handover",
+"participants": [
+"computer",
+"switch",
+"backup",
+"hud",
+"you"
+],
+"steps": [
+{
+"from": "computer",
+"to": "switch",
+"label": "renew_lease every 3 s while holding hands",
+"plain": "The Computer keeps saying: still mine",
+"type": "write",
+"files": [
+"roomservice/agents/desk.py"
+]
+},
+{
+"from": "computer",
+"to": "switch",
+"label": "desk program stops: renewals stop",
+"plain": "The desk program stops",
+"type": "error"
+},
+{
+"from": "backup",
+"to": "switch",
+"label": "every 5 s, newest task room: list_roles, assume_role",
+"plain": "The backup keeps asking",
+"files": [
+"roomservice/agents/backup.py"
+]
+},
+{
+"from": "switch",
+"to": "backup",
+"label": "409 while the lease lives",
+"plain": "Not yet",
+"type": "error"
+},
+{
+"from": "switch",
+"to": "backup",
+"label": "granted once the lease lapses",
+"plain": "Now it is yours",
+"type": "response"
+},
+{
+"from": "backup",
+"to": "switch",
+"label": "🫱 the backup computer took over",
+"plain": "It tells the rooms. Approvals and queued work do not move across",
+"type": "write"
+},
+{
+"from": "backup",
+"to": "hud",
+"label": "transfer event",
+"plain": "The screen shows it",
+"type": "event"
+},
+{
+"from": "switch",
+"to": "you",
+"label": "measured once on one Mac: 8.2 s",
+"plain": "About eight seconds",
+"type": "response",
+"files": [
+"DECISIONS.md"
+]
+}
+]
+},
+"wrap": {
+"title": "Wrap and resume",
+"participants": [
+"you",
+"concierge",
+"builder",
+"computer",
+"statemgr",
+"switch"
+],
+"steps": [
+{
+"from": "you",
+"to": "concierge",
+"label": "\"wrap up\"",
+"plain": "You end the day"
+},
+{
+"from": "concierge",
+"to": "builder",
+"label": "summarize in exactly 5 bullets",
+"plain": "Asks for a summary",
+"files": [
+"switch/instructions/concierge.md"
+]
+},
+{
+"from": "concierge",
+"to": "computer",
+"label": "@computer wrap",
+"plain": "Asks the Computer to save"
+},
+{
+"from": "computer",
+"to": "statemgr",
+"label": "write state/<task>.json with git head",
+"plain": "Notes where you stopped",
+"type": "write",
+"files": [
+"roomservice/desk/state.py"
+]
+},
+{
+"from": "concierge",
+"to": "switch",
+"label": "room documents: day-diary, boot-state",
+"plain": "Keeps a diary in the room",
+"type": "write"
+},
+{
+"from": "concierge",
+"to": "computer",
+"label": "commit (code), say, close all (second code; closes nothing after wrap)",
+"plain": "Saves with your yes; apps stay open",
+"type": "wait"
+},
+{
+"from": "you",
+"to": "concierge",
+"label": "next day: \"resume volt\"",
+"plain": "Tomorrow: resume"
+},
+{
+"from": "statemgr",
+"to": "computer",
+"label": "latest saved state; reopen extra tabs",
+"plain": "The project reopens, with extra tabs",
+"type": "response"
+}
+]
+},
+"life": {
+"title": "Ask the Assistant",
+"participants": [
+"you",
+"switch",
+"assistant",
+"n8n",
+"google"
+],
+"steps": [
+{
+"from": "you",
+"to": "switch",
+"label": "@assistant block nine to eleven",
+"plain": "You ask for a calendar block"
+},
+{
+"from": "switch",
+"to": "assistant",
+"label": "message event",
+"plain": "The Assistant hears it",
+"type": "event",
+"files": [
+"roomservice/agents/life.py"
+]
+},
+{
+"from": "assistant",
+"to": "n8n",
+"label": "POST with X-RoomService-Token, 60 s limit",
+"plain": "Passes it on"
+},
+{
+"from": "n8n",
+"to": "google",
+"label": "read or create events, read mail, draft",
+"plain": "Uses calendar and mail",
+"type": "write",
+"files": [
+"n8n/life.workflow.json"
+]
+},
+{
+"from": "n8n",
+"to": "assistant",
+"label": "{reply}",
+"plain": "Gets an answer",
+"type": "response"
+},
+{
+"from": "assistant",
+"to": "switch",
+"label": "🗓️ reply, or ⛔ n8n not reachable",
+"plain": "Tells you",
+"type": "response"
+}
+]
+},
+"connect": {
+"title": "Staying connected",
+"participants": [
+"watcher",
+"switch",
+"connection",
+"base"
+],
+"steps": [
+{
+"from": "watcher",
+"to": "switch",
+"label": "list_rooms every 3 s",
+"plain": "Look for rooms",
+"files": [
+"roomservice/switch/rooms.py"
+]
+},
+{
+"from": "connection",
+"to": "switch",
+"label": "open WebSocket with saved cursor",
+"plain": "Open a line, say where we were",
+"files": [
+"roomservice/switch/connection.py"
+]
+},
+{
+"from": "switch",
+"to": "connection",
+"label": "connection_state, then events",
+"plain": "Messages flow",
+"type": "event"
+},
+{
+"from": "switch",
+"to": "connection",
+"label": "ping",
+"plain": "Still there?",
+"type": "event"
+},
+{
+"from": "connection",
+"to": "switch",
+"label": "pong with cursor",
+"plain": "Yes",
+"type": "response"
+},
+{
+"from": "connection",
+"to": "base",
+"label": "skip old ids, deliver in order",
+"plain": "No repeats",
+"type": "event"
+},
+{
+"from": "switch",
+"to": "connection",
+"label": "close or eviction",
+"plain": "The line drops",
+"type": "error"
+},
+{
+"from": "connection",
+"to": "switch",
+"label": "retry 0.5 to 10 s; 4401/4403/4400 stop",
+"plain": "Try again, or give up safely"
+}
+]
+}
+}

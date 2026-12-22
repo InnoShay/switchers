@@ -1,0 +1,1643 @@
+{
+"commands": {
+"evidence": [
+"roomservice/cli.py"
+],
+"cols": [
+"Command",
+"What it does",
+"Needs Switch"
+],
+"widths": [
+360,
+920,
+200
+],
+"mono": [
+0
+],
+"rows": [
+[
+"roomservice up",
+"The Computer, Control Room, Assistant and scheduler",
+"●"
+],
+[
+"roomservice backup",
+"The backup computer with its own Control Room",
+"●"
+],
+[
+"roomservice register",
+"Register desk-laptop and life; save keys",
+"●"
+],
+[
+"roomservice pair",
+"Print a 6-digit code and wait for the owner",
+"●"
+],
+[
+"roomservice doctor",
+"Check the whole setup, with a fix beside each problem",
+"○"
+],
+[
+"roomservice hud --demo",
+"Control Room with a scripted story",
+"○"
+],
+[
+"roomservice say",
+"Test the voice",
+"○"
+],
+[
+"roomservice spike s0…s8",
+"Probe one behaviour of a real server",
+"●"
+],
+[
+"roomservice build-templates",
+"Rebuild the two room templates",
+"○"
+]
+]
+},
+"verbs": {
+"evidence": [
+"roomservice/desk/grammar.py",
+"roomservice/desk/actions.py",
+"roomservice/agents/desk.py"
+],
+"cols": [
+"Chat command",
+"Does",
+"Code needed",
+"Owner only"
+],
+"widths": [
+380,
+740,
+180,
+180
+],
+"mono": [
+0
+],
+"rows": [
+[
+"boot · resume · task",
+"Open a project (may run its scripts)",
+"–",
+"–"
+],
+[
+"open · close · url · focus",
+"Listed apps and https or local pages",
+"–",
+"–"
+],
+[
+"close all",
+"Quit what the desk opened",
+"●",
+"–"
+],
+[
+"run <script>",
+"A listed script; a code if marked confirm",
+"○",
+"–"
+],
+[
+"shot [screen|page]",
+"Photo of screen or page",
+"–",
+"–"
+],
+[
+"say · lights · release",
+"Speak, light, give up the job",
+"–",
+"–"
+],
+[
+"commit · push",
+"Save and publish code, never forced",
+"●",
+"–"
+],
+[
+"exec \"<command>\"",
+"Any shell command",
+"●",
+"●"
+],
+[
+"status · help · projects · wrap",
+"Report and save",
+"–",
+"–"
+],
+[
+"ok · no <code>",
+"Answer an approval",
+"–",
+"●"
+],
+[
+"pause · unpause",
+"Refuse new commands (status and help still run), kill a running exec",
+"–",
+"●"
+],
+[
+"pair <6 digits>",
+"Become the owner, from the main chat",
+"–",
+"–"
+]
+]
+},
+"features": {
+"evidence": [
+"README.md",
+"DECISIONS.md"
+],
+"cols": [
+"Feature",
+"Status",
+"What is proven"
+],
+"widths": [
+420,
+220,
+840
+],
+"rows": [
+[
+"Wake-up from one sentence",
+"Built",
+"Passed on the real setup: boot in 7.5 s"
+],
+[
+"Task room, plan, team",
+"Built",
+"Template path passed; fallback in the Planner's instructions"
+],
+[
+"Screenshot to the phone",
+"Built",
+"Passed, about 15 s"
+],
+[
+"Approval codes",
+"Built",
+"Unit and contract tests"
+],
+[
+"Open any project folder",
+"Built",
+"Tests; see risk on unapproved scripts"
+],
+[
+"Approved shell commands",
+"Built",
+"Tests"
+],
+[
+"Wrap and resume",
+"Built",
+"Tests"
+],
+[
+"Handover to a backup",
+"Partial",
+"One Mac only, 8.2 s; second machine never tried"
+],
+[
+"Builder approval from the phone",
+"Partial",
+"Code built; blocked by Mattermost in the real setup"
+],
+[
+"Calendar and mail",
+"Partial",
+"Workflow file exists; credentials are set by hand"
+],
+[
+"Windows and Linux",
+"Partial",
+"Tested with mocks only"
+],
+[
+"Submission items (video link, blog, voice log)",
+"Planned",
+"Placeholders remain in the repository"
+]
+]
+},
+"states": {
+"evidence": [
+"roomservice/hud/static/hud.js",
+"roomservice/desk/receipts.py"
+],
+"cols": [
+"Situation",
+"What you see"
+],
+"widths": [
+460,
+1020
+],
+"rows": [
+[
+"Nothing running yet",
+"Control Room: \"no task\", connection dots empty"
+],
+[
+"Screen lost the server",
+"Pill: reconnecting…"
+],
+[
+"Paused",
+"Banner: the computer is not executing, press S to resume"
+],
+[
+"Command not understood",
+"⛔ didn't understand · \"…\" · try: @computer help"
+],
+[
+"Not allowed",
+"⛔ refused · <command> — not on the allowlist"
+],
+[
+"Busy",
+"⏳ queued · <command> (busy with <other>)"
+],
+[
+"n8n down",
+"⛔ life · n8n not reachable at <url>. Start it: docker compose …"
+],
+[
+"Page photo fails",
+"The whole screen is sent, marked (screen fallback)"
+],
+[
+"Nobody answers a code",
+"⌛ expired · <code> · <command>"
+]
+]
+},
+"trace": {
+"evidence": [
+"SPEC.md",
+"DECISIONS.md",
+"tests/unit/test_security.py"
+],
+"cols": [
+"Requirement (SPEC)",
+"Met by",
+"Proof recorded"
+],
+"widths": [
+620,
+500,
+360
+],
+"rows": [
+[
+"Wake sentence boots the desk (A1, A2)",
+"ignition, actions",
+"Passed live"
+],
+[
+"Task room with crew and plan (A3)",
+"Planner, mission template",
+"Passed live"
+],
+[
+"Computer takes the hands role (A4)",
+"desk agent",
+"Passed live"
+],
+[
+"Screenshot on request (A5)",
+"page photo, upload",
+"Passed live"
+],
+[
+"Change and see it (A6)",
+"Builder, relay",
+"Passed after a reset"
+],
+[
+"Builder approval from the phone (A8)",
+"relay",
+"Not demonstrable"
+],
+[
+"Handover to backup (A9)",
+"backup agent",
+"Passed, 8.2 s"
+],
+[
+"Stranger refused (A12)",
+"addressing, owner check",
+"Desk side tested"
+],
+[
+"Only listed actions (A13)",
+"allowlist",
+"Tested"
+],
+[
+"Pause refuses new commands (A14)",
+"desk agent",
+"Tested"
+],
+[
+"Calendar block (A7)",
+"Assistant, n8n",
+"No live proof recorded"
+],
+[
+"Wrap (A10)",
+"desk, Planner",
+"No live proof recorded"
+],
+[
+"Resume (A11)",
+"desk",
+"No live proof recorded"
+]
+]
+},
+"events": {
+"evidence": [
+"roomservice/contracts/events.py",
+"roomservice/hud/static/hud.js"
+],
+"cols": [
+"Event",
+"Published when",
+"Drawn as"
+],
+"widths": [
+320,
+640,
+520
+],
+"mono": [
+0
+],
+"rows": [
+[
+"hello",
+"A screen connects",
+"Snapshot of crew and links"
+],
+[
+"message",
+"Any chat message is seen",
+"Feed line, lit path"
+],
+[
+"ignition",
+"Wake phrase accepted",
+"Flash, ROOM SERVICE ONLINE"
+],
+[
+"mission",
+"A task starts",
+"Title and timer"
+],
+[
+"agent_state",
+"An agent works or rests",
+"Node state"
+],
+[
+"action_start · action_end",
+"A command runs",
+"Chips along the bottom"
+],
+[
+"approval_open · approval_closed",
+"A code is made or settled",
+"Amber panel with countdown"
+],
+[
+"screenshot",
+"A photo is saved",
+"Toast"
+],
+[
+"speak",
+"The desk talks",
+"Large caption"
+],
+[
+"transfer",
+"The backup takes over",
+"Banner"
+],
+[
+"freeze · system",
+"Pause, warnings",
+"Banner, feed"
+]
+]
+},
+"failures": {
+"evidence": [
+"roomservice/switch/http.py",
+"roomservice/switch/connection.py",
+"roomservice/desk/actions.py",
+"roomservice/desk/execcmd.py"
+],
+"cols": [
+"What fails",
+"Limit",
+"Then"
+],
+"widths": [
+460,
+340,
+680
+],
+"rows": [
+[
+"Switch call: network or 5xx",
+"retry 0.3, 1, 2 s",
+"Raise; 4xx is never retried"
+],
+[
+"Room line drops",
+"backoff 0.5 to 10 s",
+"Resume from saved cursor, skip old ids"
+],
+[
+"Bad key or taken over",
+"none",
+"Stops that room and warns on screen"
+],
+[
+"Lease renewal fails",
+"3 in a row",
+"Role counted as lost"
+],
+[
+"Git command",
+"120 s",
+"refused, showing git's last line"
+],
+[
+"Approved shell",
+"120 s",
+"Killed, exit 124"
+],
+[
+"Waiting for a dev server",
+"45 s",
+"Note added, or a Terminal is opened"
+],
+[
+"n8n request",
+"60 s",
+"one line: n8n not reachable"
+],
+[
+"Same message twice",
+"last 2000 ids",
+"Dropped"
+],
+[
+"Commands arrive together",
+"one at a time",
+"Queued, with a ⏳ note"
+],
+[
+"Too many commands",
+"5 a message, 20 a minute",
+"first 5 run and the rest are refused; over the minute limit is refused"
+],
+[
+"A task while another desk holds the job",
+"exclusive role",
+"refused: computer is busy with <holder>; no task starts"
+],
+[
+"Backup checks for the job",
+"every 5 s, newest task room",
+"lease mode tries while held; explicit mode waits"
+],
+[
+"A code answered from another room",
+"either room",
+"runs for the room that asked; the result is posted in both"
+]
+]
+},
+"datamap": {
+"evidence": [
+"roomservice/store.py",
+"roomservice/agents/desk.py",
+"roomservice/log.py"
+],
+"cols": [
+"Data",
+"Class",
+"Kept",
+"Deleted by"
+],
+"widths": [
+380,
+240,
+460,
+400
+],
+"rows": [
+[
+"Agent keys, registration key",
+"Secret",
+"until overwritten",
+"nobody"
+],
+[
+"n8n token and encryption key",
+"Secret",
+"until edited",
+"nobody"
+],
+[
+"Paired identities",
+"Personal",
+"until edited",
+"nobody"
+],
+[
+"Pairing code",
+"Secret",
+"valid 10 minutes",
+"5 wrong tries; an expired file stays"
+],
+[
+"Screenshots",
+"Personal",
+"forever",
+"nobody ▲"
+],
+[
+"Logs (redacted, clipped to 400)",
+"Internal",
+"forever, no rotation",
+"nobody ▲"
+],
+[
+"Task notes",
+"Personal",
+"forever",
+"nobody"
+],
+[
+"Open approvals, queue",
+"Internal",
+"in memory",
+"restart"
+],
+[
+"Chat history, room documents",
+"Personal",
+"held by Switch",
+"outside this repository"
+]
+]
+},
+"api": {
+"evidence": [
+"roomservice/hud/server.py",
+"roomservice/switch/http.py",
+"roomservice/agents/life.py"
+],
+"cols": [
+"Endpoint",
+"Owned by",
+"Sends",
+"Protected by"
+],
+"widths": [
+560,
+200,
+420,
+300
+],
+"mono": [
+0
+],
+"rows": [
+[
+"GET / · /static",
+"this repo",
+"the page",
+"loopback only"
+],
+[
+"GET /api/state",
+"this repo",
+"crew, task, links",
+"loopback only ▲"
+],
+[
+"GET /shots/{file}",
+"this repo",
+"one PNG",
+"name pattern"
+],
+[
+"POST /api/freeze",
+"this repo",
+"{on}",
+"loopback + Origin"
+],
+[
+"WS /ws",
+"this repo",
+"events",
+"loopback + Origin"
+],
+[
+"GET /health",
+"Switch",
+"nothing",
+"none"
+],
+[
+"POST /agents",
+"Switch",
+"agent profile",
+"registration key"
+],
+[
+"GET /agents/{id}/ops",
+"Switch",
+"nothing",
+"agent key"
+],
+[
+"POST /agents/{id}/ops/{name}",
+"Switch",
+"op arguments",
+"agent key"
+],
+[
+"POST /agents/{id}/message",
+"Switch",
+"room, text",
+"agent key"
+],
+[
+"POST /agents/{id}/rooms/{room}/media",
+"Switch",
+"PNG, caption",
+"agent key"
+],
+[
+"POST /agents/{id}/typing · /leases/renew",
+"Switch",
+"room or line id",
+"agent key"
+],
+[
+"WS /agents/{id}/connection/ws",
+"Switch",
+"pong, cursor",
+"agent key"
+],
+[
+"POST /webhook/roomservice-life",
+"n8n",
+"request text",
+"shared token"
+]
+]
+},
+"integrations": {
+"evidence": [
+"roomservice/switch/http.py",
+"roomservice/agents/life.py",
+"roomservice/desk/actions.py",
+"n8n/life.workflow.json"
+],
+"cols": [
+"Integration",
+"We send",
+"We receive",
+"When it is down"
+],
+"widths": [
+280,
+400,
+360,
+440
+],
+"rows": [
+[
+"Switch server",
+"receipts, photos, role calls",
+"messages, room list",
+"retries; nothing can be asked"
+],
+[
+"Telegram, Mattermost",
+"nothing directly",
+"nothing directly",
+"Switch bridges them"
+],
+[
+"n8n",
+"text, sender, room, task, time",
+"{reply}",
+"one ⛔ line"
+],
+[
+"Google (inside n8n)",
+"events, drafts",
+"events, unread mail",
+"Assistant reports it"
+],
+[
+"Language models",
+"via Console and n8n only",
+"replies",
+"agents stop; Computer works"
+],
+[
+"Light webhook",
+"a GET",
+"status",
+"logged"
+],
+[
+"GitHub (git push)",
+"commits, after a code",
+"result",
+"⛔ with the reason"
+],
+[
+"Google Fonts",
+"font request from the screen",
+"fonts",
+"system font used"
+]
+]
+},
+"rights": {
+"evidence": [
+"roomservice/agents/desk.py",
+"roomservice/desk/approvals.py",
+"roomservice/desk/actions.py"
+],
+"cols": [
+"Action",
+"Owner",
+"Builder or Planner",
+"Stranger",
+"Enforced where"
+],
+"widths": [
+380,
+150,
+250,
+150,
+550
+],
+"rows": [
+[
+"Send ordinary commands",
+"●",
+"●",
+"▲",
+"Switch addressing only"
+],
+[
+"boot any folder",
+"●",
+"▲",
+"▲",
+"Switch addressing only"
+],
+[
+"ok / no a code",
+"●",
+"✕",
+"✕",
+"approvals + desk"
+],
+[
+"exec",
+"●",
+"✕",
+"✕",
+"desk, then code"
+],
+[
+"pause / unpause",
+"●",
+"✕",
+"✕",
+"desk"
+],
+[
+"commit / push",
+"●",
+"○",
+"▲",
+"code from the owner"
+],
+[
+"pair",
+"●",
+"✕",
+"▲",
+"code, main chat, humans only"
+],
+[
+"pause / unpause from the screen",
+"●",
+"▲",
+"✕",
+"any program or localhost page on this machine"
+],
+[
+"Builder commits or runs shell by itself",
+"–",
+"●",
+"✕",
+"nothing: it runs with permissions bypassed"
+]
+]
+},
+"threats": {
+"evidence": [
+"SPEC.md",
+"roomservice/agents/desk.py",
+"roomservice/hud/server.py",
+"roomservice/log.py"
+],
+"cols": [
+"STRIDE threat",
+"Control",
+"Exists"
+],
+"widths": [
+560,
+720,
+200
+],
+"rows": [
+[
+"Spoofing: a display name pretends to be you",
+"participant id captured at pairing",
+"●"
+],
+[
+"Spoofing: a stranger pairs",
+"6-digit code, 5 tries, main chat only; code stays reusable",
+"▲"
+],
+[
+"Tampering: chat text reaches a shell",
+"argument lists; one approved exception",
+"●"
+],
+[
+"Tampering: a project's own scripts run",
+"no approval on boot",
+"✕"
+],
+[
+"Repudiation: who approved?",
+"chat receipt names the approver; not written to the log",
+"▲"
+],
+[
+"Disclosure: keys in logs",
+"redaction filter",
+"●"
+],
+[
+"Disclosure: command output in chat",
+"none",
+"✕"
+],
+[
+"Disclosure: screen data to other pages",
+"Origin check on socket and pause only",
+"▲"
+],
+[
+"Denial: message loop",
+"ignores auto-replies; 30 a minute valve",
+"●"
+],
+[
+"Denial: command flood",
+"20 a minute, 5 a message",
+"●"
+],
+[
+"Elevation: an agent approves itself",
+"agents cannot approve or pair",
+"●"
+],
+[
+"Elevation: hostile email steers the model",
+"no send tool; no filter",
+"▲"
+],
+[
+"Elevation: the Builder is not bound by codes",
+"instructions only",
+"✕"
+]
+]
+},
+"secrets": {
+"evidence": [
+".env.example",
+"roomservice/store.py",
+"infra/docker-compose.n8n.yml",
+"scripts/setup_switch_server.sh"
+],
+"cols": [
+"Secret",
+"Lives in",
+"Used by"
+],
+"widths": [
+520,
+520,
+440
+],
+"mono": [
+1
+],
+"rows": [
+[
+"Switch registration key",
+".env",
+"register, once"
+],
+[
+"Agent API keys",
+"~/.roomservice/agents.json (600)",
+"every Switch call"
+],
+[
+"n8n webhook token",
+".env and n8n credential",
+"Assistant"
+],
+[
+"n8n encryption key",
+"infra/.env",
+"n8n container"
+],
+[
+"Switch server passwords",
+"~/switch-server/.env",
+"you, in the browser"
+],
+[
+"Telegram bot token",
+"Switch Console only",
+"bridge"
+],
+[
+"Google OAuth",
+"n8n volume",
+"workflow"
+],
+[
+"Model sign-in",
+"Switch Console and n8n",
+"agents"
+]
+]
+},
+"network": {
+"evidence": [
+"infra/docker-compose.n8n.yml",
+"roomservice/hud/server.py",
+"scripts/setup_switch_server.sh",
+"docs/power.md"
+],
+"cols": [
+"Port",
+"Service",
+"Reachable from"
+],
+"widths": [
+240,
+720,
+520
+],
+"rows": [
+[
+"7777 (7778 backup)",
+"Control Room",
+"this machine only"
+],
+[
+"8000",
+"Switch API",
+"this machine only (from DECISIONS)"
+],
+[
+"3000",
+"Switch Gateway",
+"this machine only (from DECISIONS)"
+],
+[
+"8065",
+"Mattermost",
+"this machine (from setup script)"
+],
+[
+"5678",
+"n8n",
+"every interface ▲"
+],
+[
+"5173",
+"Volt dev server",
+"this machine"
+],
+[
+"outbound",
+"Telegram, Google, models",
+"internet, via Switch, n8n, Console"
+]
+]
+},
+"observe": {
+"evidence": [
+"roomservice/log.py",
+"roomservice/doctor.py",
+"roomservice/cli.py"
+],
+"cols": [
+"Question",
+"Answered by",
+"Gap"
+],
+"widths": [
+480,
+620,
+380
+],
+"rows": [
+[
+"What happened?",
+"logs/runtime.jsonl, redacted",
+"no rotation ▲"
+],
+[
+"What is happening now?",
+"Control Room; terminal table every 60 s",
+"–"
+],
+[
+"Is the setup right?",
+"roomservice doctor",
+"–"
+],
+[
+"Tell me when it breaks",
+"on-screen warnings only",
+"no alerting ✕"
+],
+[
+"How often, how slow?",
+"per-receipt timing only",
+"no metrics ✕"
+]
+]
+},
+"spof": {
+"evidence": [
+"infra/docker-compose.n8n.yml",
+"roomservice/store.py",
+"roomservice/switch/rooms.py"
+],
+"cols": [
+"Weak point",
+"If lost",
+"Recovery today"
+],
+"widths": [
+460,
+520,
+500
+],
+"rows": [
+[
+"Switch server (one machine)",
+"nothing can be asked or approved",
+"restart the stack"
+],
+[
+"The Mac",
+"no actions, and no Switch server if it runs here",
+"none; a backup only covers the desk program stopping"
+],
+[
+"~/.roomservice",
+"keys and pairing gone",
+"register --overwrite, then pair ▲ no backup"
+],
+[
+"Switch server data, n8n volume",
+"history and credentials gone",
+"none ✕ no backup"
+],
+[
+"Switch Console",
+"the three agents stop",
+"reopen it"
+],
+[
+"Scale limit",
+"30 room lines per agent",
+"older task rooms are not heard"
+],
+[
+"Cost driver",
+"model tokens (agents, Assistant)",
+"not measured"
+]
+]
+},
+"tests": {
+"evidence": [
+"tests/conftest.py",
+".github/workflows/ci.yml"
+],
+"cols": [
+"Layer",
+"Covers",
+"Result"
+],
+"widths": [
+320,
+860,
+300
+],
+"rows": [
+[
+"Unit",
+"grammar, allowlist, approvals, actions, state, relay, adapters, HUD",
+"CI"
+],
+[
+"Contract",
+"a fake Switch server: desk flow, relay loop, handover, chaos",
+"CI"
+],
+[
+"Live",
+"needs a real server",
+"empty ▲"
+],
+[
+"This audit",
+"uv run pytest -m \"not live\"",
+"514 passed, 1 skipped"
+],
+[
+"Coverage percentage",
+"not measured",
+"–"
+],
+[
+"Screen (JavaScript)",
+"no browser test in the repo",
+"gap ▲"
+]
+]
+},
+"repo": {
+"evidence": [
+".github/CODEOWNERS"
+],
+"cols": [
+"Folder",
+"Holds",
+"Owner"
+],
+"widths": [
+420,
+760,
+300
+],
+"mono": [
+0
+],
+"rows": [
+[
+"roomservice/desk, switch, relay, desk + backup agents",
+"the Computer and its Switch client",
+"Lakshay"
+],
+[
+"roomservice/hud, life agent, scheduler",
+"screen and Assistant",
+"Yash"
+],
+[
+"roomservice/contracts",
+"frozen shared shapes",
+"both"
+],
+[
+"switch, n8n, infra, demo, docs",
+"room content and setup",
+"Yash"
+],
+[
+"tests",
+"unit and contract tests",
+"no owner listed"
+],
+[
+"scripts",
+"install and demo start",
+"no owner listed"
+]
+]
+},
+"roadmap": {
+"evidence": [
+"SPEC.md",
+"DECISIONS.md",
+"docs/blog.md"
+],
+"cols": [
+"Next",
+"Status",
+"Source"
+],
+"widths": [
+860,
+240,
+380
+],
+"rows": [
+[
+"Approval (or trust list) before running a folder's scripts",
+"Proposed",
+"this audit, F1"
+],
+[
+"Delete the pairing code after use",
+"Proposed",
+"this audit, F2"
+],
+[
+"Own owner check for ordinary commands",
+"Proposed",
+"this audit, F3"
+],
+[
+"Stop started servers on wrap and exit",
+"Proposed",
+"this audit, F7"
+],
+[
+"Try a second machine (spike S0)",
+"Planned",
+"DECISIONS"
+],
+[
+"30 real voice-log rows, video link, blog screenshots",
+"Planned",
+"SPEC §26"
+]
+]
+},
+"decisions": {
+"evidence": [
+"DECISIONS.md"
+],
+"cols": [
+"Decision",
+"Why"
+],
+"widths": [
+660,
+820
+],
+"rows": [
+[
+"The product acts only through Switch",
+"the hackathon judges how central Switch is"
+],
+[
+"Ignition does not wait for a model",
+"a physical reaction within three seconds"
+],
+[
+"One shell exception: exec",
+"free-form commands, behind a code"
+],
+[
+"Any folder can be opened by name",
+"no config needed for a new project"
+],
+[
+"Plain words on screen",
+"Planner and Computer instead of concierge and hands"
+],
+[
+"Screen is a live network map",
+"shows the path each message travels"
+],
+[
+"Self-hosted Docker server",
+"Console's own server has no place to make a key"
+],
+[
+"Builder runs with permissions bypassed",
+"Mattermost refused its permission card"
+],
+[
+"Desk ignores auto-replies",
+"a 240-message loop happened once"
+]
+]
+},
+"ai": {
+"evidence": [
+"switch/templates/roomservice-crew.template.yaml",
+"switch/instructions/concierge.md",
+"n8n/life.workflow.json",
+"DECISIONS.md"
+],
+"cols": [
+"AI part",
+"Model chosen in",
+"Can do",
+"Held back by"
+],
+"widths": [
+220,
+340,
+460,
+460
+],
+"rows": [
+[
+"Planner",
+"Console",
+"create rooms, post, command the Computer",
+"instructions only"
+],
+[
+"Builder",
+"Console (bypass on)",
+"run any command and edit any file your user can",
+"instructions only; approval codes do not bind it"
+],
+[
+"Researcher",
+"Console",
+"add references",
+"instructions only"
+],
+[
+"Assistant",
+"n8n: Claude Sonnet 4.5",
+"read calendar and mail, create events and drafts",
+"no send tool, 10-message memory"
+],
+[
+"The Computer",
+"no model",
+"a fixed grammar",
+"allowlist, codes"
+],
+[
+"Evaluation of answers",
+"–",
+"none exists",
+"✕"
+]
+]
+},
+"identity": {
+"evidence": [
+"roomservice/agents/desk.py",
+"roomservice/store.py",
+"roomservice/agents/life.py",
+"roomservice/hud/server.py"
+],
+"cols": [
+"Who",
+"Proves it with",
+"Checked by",
+"Then may"
+],
+"widths": [
+280,
+460,
+360,
+380
+],
+"rows": [
+[
+"You",
+"6-digit code once, then participant id",
+"the Computer",
+"approve, exec, pause"
+],
+[
+"Our programs",
+"API key from registration",
+"Switch server",
+"connect, post, take roles"
+],
+[
+"The registrar",
+"registration key",
+"Switch server",
+"create agents"
+],
+[
+"Assistant to n8n",
+"shared token header",
+"n8n webhook",
+"run the workflow"
+],
+[
+"The screen",
+"being on this machine; a localhost or missing Origin",
+"HUD server",
+"pause and unpause"
+],
+[
+"n8n to Google",
+"OAuth grant",
+"Google",
+"read and write calendar, mail drafts"
+]
+]
+},
+"mirror": {
+"evidence": [
+"roomservice/relay.py"
+],
+"cols": [
+"From a task room",
+"Reaches your main chat",
+"Limit or filter"
+],
+"widths": [
+520,
+520,
+440
+],
+"rows": [
+[
+"The Planner's plan",
+"yes",
+"6 a minute per task room"
+],
+[
+"The Builder's done lines",
+"yes",
+"extra ones become a summary of how many"
+],
+[
+"A Builder permission request",
+"yes, with a code",
+"real setup: Mattermost refuses the card"
+],
+[
+"Builder request with relay off (ROOMSERVICE_RELAY_APPROVALS)",
+"a notice: approve on the laptop",
+"no code is made"
+],
+[
+"Approval requests, screenshots, wrap",
+"yes",
+"over 30 a minute in all: mirroring stops"
+],
+[
+"Your own messages",
+"no",
+"never mirrored"
+],
+[
+"Automatic replies from machines",
+"no",
+"ignored"
+],
+[
+"@ mentions inside copied text",
+"defused",
+"so a copy wakes nobody"
+]
+]
+},
+"jobs": {
+"evidence": [
+"roomservice/scheduler.py",
+"config/desk.example.yaml"
+],
+"cols": [
+"Scheduled job",
+"When (example config)",
+"Condition",
+"What it does"
+],
+"widths": [
+300,
+400,
+330,
+450
+],
+"rows": [
+[
+"morning-brief",
+"08:55, Monday to Saturday",
+"the Assistant is running",
+"Assistant asks n8n and posts a brief"
+],
+[
+"wrap-nudge",
+"23:00, every day",
+"a task is active; up --no-life turns both jobs off",
+"posts and speaks: say \"wrap up\""
+]
+]
+},
+"findings": {
+"evidence": [
+"roomservice/agents/desk.py",
+"roomservice/desk/actions.py",
+"DECISIONS.md"
+],
+"cols": [
+"Finding",
+"What to do (proposed)"
+],
+"widths": [
+620,
+860
+],
+"rows": [
+[
+"F1 opening a folder runs its scripts",
+"ask for a code, or keep a trust list"
+],
+[
+"F2 pairing code works twice",
+"delete it after use"
+],
+[
+"F3 only Switch keeps strangers out",
+"check the owner in the desk too"
+],
+[
+"F8 command output posted raw",
+"redact before posting"
+],
+[
+"F14 Builder skips the codes",
+"turn bypass off once approvals relay"
+],
+[
+"F5 n8n open to the network",
+"bind to 127.0.0.1"
+],
+[
+"F6 mail text can steer the model",
+"ask before creating events"
+],
+[
+"F7 dev servers never stopped",
+"stop them on wrap and exit"
+],
+[
+"F9 screen data readable",
+"check Host and Origin"
+],
+[
+"F13 no backups or alerts",
+"back up the home folder and volumes"
+]
+]
+}
+}

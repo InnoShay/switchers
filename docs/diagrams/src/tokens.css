@@ -1,0 +1,19 @@
+/* All design tokens live here. Obsidian is the default edition, Ivory the second. */
+:root {
+  --canvas: #0c0b0a; --surface: #14120f; --raised: #1d1a15; --hairline: #3a342a;
+  --text: #f1ebdf; --muted: #a39b8c; --line: #6f6759;
+  --accent: #97a3d8;      /* request and focus: the product's blue, softened to ink-lapis */
+  --response: #93ae96; --event: #b79bb0; --write: #cf8b66; --error: #e2705d; --wait: #c9a96a;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", "Avenir Next", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --in: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme="ivory"] {
+  --canvas: #f4f0e7; --surface: #fbf9f3; --raised: #ece6da; --hairline: #cbc1ad;
+  --text: #171512; --muted: #5c5549; --line: #857b69;
+  --accent: #2f3c86; --response: #416148; --event: #6e4867; --write: #934523; --error: #9e2a1f;
+  --wait: #76581f;
+  --shadow: rgba(60, 45, 20, 0.18);
+}
